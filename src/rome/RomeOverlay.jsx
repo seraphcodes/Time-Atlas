@@ -88,10 +88,15 @@ function Sheet({ m, onClose }) {
   const ref = useRef()
   const st = useSyncExternalStore(subscribeState, getState)
   useEffect(() => {
+    const from = document.activeElement
     ref.current?.focus()
     const esc = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', esc)
-    return () => window.removeEventListener('keydown', esc)
+    return () => {
+      window.removeEventListener('keydown', esc)
+      // Closing the card hands focus back to whatever opened it.
+      if (from && from !== document.body && document.contains(from) && !from.closest('[aria-hidden="true"]')) from.focus({ preventScroll: true })
+    }
   }, [m, onClose])
   return (
     <div className="sheet rome-sheet" ref={ref} tabIndex={-1} role="dialog" aria-labelledby="sheet-title">
@@ -99,7 +104,7 @@ function Sheet({ m, onClose }) {
         <span className={`tag tag-${m.status.replace(/\s+/g, '-').toLowerCase()}`}>{m.era === 'now' ? STATUS_TODAY[m.status] : `${m.status} in AD 100`}</span>
         <span className={`tag tag-${m.evidence.toLowerCase()}`}>{m.evidence}</span>
       </p>
-      <h3 id="sheet-title">{m.title}</h3>
+      <h2 id="sheet-title">{m.title}</h2>
       {m.when && <p className="sheet-when">{m.when}</p>}
       {m.actions?.length > 0 && (
         <p className="sheet-actions">
@@ -252,6 +257,16 @@ export function RomeOverlay() {
             Replay
           </button>
         </div>
+      </nav>
+
+      <nav className="rome-list" aria-label="All places on the map" hidden={!view.orbit}>
+        <ul>
+          {MARKERS.filter((x) => (x.era === 'now') === now).map((x) => (
+            <li key={x.id}>
+              <button type="button" onClick={() => openMarker(x.id)}>{x.title}</button>
+            </li>
+          ))}
+        </ul>
       </nav>
     </div>
   )

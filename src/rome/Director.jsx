@@ -12,6 +12,11 @@ import { PLACES } from './world/layout'
 import { getState } from './state'
 
 const DEG = Math.PI / 180
+// Phones get a smaller shadow map that is redrawn less often from high up, where a
+// shadow is only a soft hint. (?q=high / ?q=low force a tier, as in the world files.)
+const FORCED = new URLSearchParams(window.location.search).get('q')
+const PHONE = FORCED === 'low' || (window.matchMedia('(pointer: coarse)').matches && FORCED !== 'high')
+const SHADOW_SIZE = PHONE ? 1024 : 2048
 const SKY = {
   early: { zenith: '#3A6496', horizon: '#C9C3B4', glow: '#EFCB98', sun: '#FFD9AA', sunI: 2.9, amb: 0.9 },
   day: { zenith: '#4A7CB3', horizon: '#CDD0CB', glow: '#F1DDB6', sun: '#FFEDD2', sunI: 3.3, amb: 1.05 },
@@ -60,7 +65,7 @@ export function Director() {
   const { camera, scene, gl, size } = useThree()
   const sun = useRef()
   const hemi = useRef()
-  const k = useMemo(() => ({ pos: new THREE.Vector3(), look: new THREE.Vector3(), focus: new THREE.Vector3(), sunFlat: new THREE.Vector2() }), [])
+  const k = useMemo(() => ({ pos: new THREE.Vector3(), look: new THREE.Vector3(), focus: new THREE.Vector3(), sunFlat: new THREE.Vector2(), shadowTick: 99 }), [])
   const pal = useMemo(() => {
     const c = (o) => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, typeof v === 'string' ? new THREE.Color(v) : v]))
     return { early: c(SKY.early), day: c(SKY.day) }
@@ -112,6 +117,8 @@ export function Director() {
     camera.updateMatrixWorld()
     projectMarkers(camera, size, t, v.orbit > 0.5)
     window.__camera = camera
+    window.__gl = gl
+    window.__scene = scene
 
     // Sun, sky and haze.
     const el = v.sunEl * DEG, az = SUN_AZ * DEG
@@ -147,20 +154,29 @@ export function Director() {
       s = 70
     }
     focus.y = 0
-    sun.current.position.copy(focus).addScaledVector(atmos.uSunDir.value, 3000)
-    sun.current.target.position.copy(focus)
-    sun.current.target.updateMatrixWorld()
-    const sc = sun.current.shadow.camera
-    sc.left = -s; sc.right = s; sc.top = s; sc.bottom = -s
-    sc.near = 100; sc.far = 6500
-    sc.updateProjectionMatrix()
-    sun.current.shadow.normalBias = 1.5 * ((2 * s) / sun.current.shadow.mapSize.x)
+    // From high up on a phone the shadow map is redrawn every few frames, camera and
+    // map together, so the shadows stay in place and only lag a little.
+    const every = !PHONE || s <= 70 ? 1 : height > 300 ? 4 : height > 90 ? 2 : 1
+    const sh = sun.current.shadow
+    sh.autoUpdate = false
+    if (++k.shadowTick >= every) {
+      k.shadowTick = 0
+      sh.needsUpdate = true
+      sun.current.position.copy(focus).addScaledVector(atmos.uSunDir.value, 3000)
+      sun.current.target.position.copy(focus)
+      sun.current.target.updateMatrixWorld()
+      const sc = sh.camera
+      sc.left = -s; sc.right = s; sc.top = s; sc.bottom = -s
+      sc.near = 100; sc.far = 6500
+      sc.updateProjectionMatrix()
+      sh.normalBias = 1.5 * ((2 * s) / sh.mapSize.x)
+    }
   })
 
   return (
     <>
       <hemisphereLight ref={hemi} groundColor="#9C8A6C" />
-      <directionalLight ref={sun} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} />
+      <directionalLight ref={sun} castShadow shadow-mapSize={[SHADOW_SIZE, SHADOW_SIZE]} shadow-bias={-0.0004} />
     </>
   )
 }

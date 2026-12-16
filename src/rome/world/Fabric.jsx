@@ -242,7 +242,9 @@ function roofMaterial() {
 
 const unitBox = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)
 
-function Instances({ items, geometry, material, shadows = true }) {
+// One tile of instances. Each tile has its own bounds, so the renderer can skip
+// the tiles that are behind you or beyond the screen edge.
+function Tile({ items, geometry, material, shadows }) {
   const ref = useRef()
   useLayoutEffect(() => {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color()
@@ -257,10 +259,26 @@ function Instances({ items, geometry, material, shadows = true }) {
     if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true
     ref.current.computeBoundingSphere()
   }, [items])
-  return <instancedMesh ref={ref} args={[geometry, material, items.length]} castShadow={shadows} receiveShadow frustumCulled={false} />
+  return <instancedMesh ref={ref} args={[geometry, material, items.length]} castShadow={shadows} receiveShadow />
 }
 
-// ---------- trees ----------
+// 500 m tiles: coarse enough to keep the draw calls low, fine enough that at
+// street level most of the city is culled.
+const TILE = 500
+function Instances({ items, geometry, material, shadows = true }) {
+  const tiles = useMemo(() => {
+    const by = new Map()
+    for (const it of items) {
+      const k = Math.floor(it[0] / TILE) * 4096 + Math.floor(it[2] / TILE)
+      let a = by.get(k)
+      if (!a) by.set(k, (a = []))
+      a.push(it)
+    }
+    return [...by.entries()]
+  }, [items])
+  return tiles.map(([k, list]) => <Tile key={k} items={list} geometry={geometry} material={material} shadows={shadows} />)
+}
+
 function treeGeometries() {
   const tint = (g, hex) => {
     const geo = g.toNonIndexed()

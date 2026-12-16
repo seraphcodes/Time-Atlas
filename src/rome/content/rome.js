@@ -580,7 +580,7 @@ export const NOW_MARKERS = [
   {
     id: 'viaFori', place: 'viaFori', y: 6, range: 2200, era: 'now',
     title: 'Via dei Fori Imperiali', when: 'Opened 1932', status: 'Built later', evidence: 'Documented',
-    text: 'Mussolini’s parade road, opened as the Via dell’Impero on 28 October 1932, runs straight from Piazza Venezia to the Colosseum. To build it, the Alessandrino quarter of the 1500s, with its houses, churches and convents, was pulled down, and the Velia, the ridge between the Forum and the Colosseum valley, was cut away. It runs over the forums of Caesar, Augustus, Nerva and Trajan.',
+    text: 'Mussolini’s parade road, opened in 1932 as the Via dell’Impero (its dedication plaque is dated 28 October), runs straight from Piazza Venezia to the Colosseum. To build it, the Alessandrino quarter of the 1500s, with its houses, churches and convents, was pulled down, and the Velia, the ridge between the Forum and the Colosseum valley, was cut away. The road covers the forums of Nerva and Vespasian and cuts those of Augustus and Trajan off from the Roman Forum and Caesar’s forum.',
     note: 'The width (about 30 m) is our estimate. The ground here is still drawn as it was in AD 100, so the road rides over the Velia that it removed.',
     sources: ['Turismo Roma, “Via dei Fori Imperiali”', 'Wanted in Rome, “The prehistoric elephant and Rome’s lost hill” (2023)'],
     view: { radius: 600, az: 135, pol: 48 },

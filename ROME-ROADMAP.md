@@ -1,6 +1,6 @@
 # TimeAtlas: Rome, 100 AD — roadmap
 
-Status: sessions 1–8 done (25 Nov 2026), **milestone 2 reached**, plus session 8: free walking anywhere and the Then/Now switch (Forum, Colosseum, the Velia and the Circus, with later buildings). Next: session 9 on Sonnet 5.5, then an Opus audit (polish, phone performance, accessibility, share image, final fact-check, release checklist). See HANDOFF.md.
+Status: sessions 1–9 done (session 9 on 16 Dec 2026): polish, phone performance, accessibility, share image, final fact-check, release checklist. Milestones 1 and 2 reached; milestone 3 is waiting for Sayed's phone check and the Opus audit. See HANDOFF.md and RELEASE-ROME.md.
 Destination: `/experience/rome-100-ad`. Giza stays untouched.
 
 ## Two standards that apply to every session

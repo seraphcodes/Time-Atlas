@@ -104,5 +104,5 @@ Built after AD 100, shown only in "today":
 | Temple of Venus and Roma | dedicated 135 | platform 145 × 100 m (Inferred); apses; bell tower of Santa Francesca Romana (height Invented) | Encyclopaedia Romana; Open University |
 | Arch of Constantine | 315 | 21 × 25.9 × 7.4 m; bays 11.5 × 6.5 and 7.4 × 3.4 m | Britannica; World History Encyclopedia |
 | Pantheon (Hadrian) | c. 113–125 | rotunda 43 m, porch of 16 columns facing north | Platner & Ashby; Encyclopaedia Romana |
-| Via dei Fori Imperiali | opened 28 Oct 1932 | about 30 m wide (estimate); the Velia's removal is not modelled in the terrain | Turismo Roma; Wanted in Rome |
+| Via dei Fori Imperiali | opened 1932 (plaque 28 Oct; ribbon cut 9 Apr per Wikipedia) | about 30 m wide (estimate); the Velia's removal is not modelled in the terrain | Turismo Roma; Wanted in Rome |
 | Vittoriano | 1885–1935 (opened 1911) | 135 × 130 × 70 m (81 with quadrigas) | Turismo Roma; VIVE Vittoriano |

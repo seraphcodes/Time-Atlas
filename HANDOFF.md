@@ -139,8 +139,40 @@ Read with: `ROME-ROADMAP.md` (sessions), `HISTORY.md` (status of every landmark)
 - Ruin outlines are simplified; the Colosseum's break line is a smooth cut.
 - Walking passes through monuments; the crowd does not move out of your way.
 
-## Next session (9): Sonnet 5.5, then an Opus audit
-Polish, phone performance pass, accessibility, share image, final fact-check, release checklist (milestone 3). Sayed switches the model first.
+## Session 9 (Sonnet 5.5, 16 Dec 2026) — done: polish, phone performance, accessibility, share image, fact-check, release checklist
+Everything was measured in headless Chrome with software GL (no GPU), so only before/after comparisons mean anything. Real-phone numbers are still missing.
+
+**Performance** (`world/Fabric.jsx`, `Director.jsx`)
+- **Tiled instances.** Houses, roofs and trees were each one huge instanced mesh that could never be culled. They are now 500 m tiles with their own bounds, so what is behind you or off the screen edge is skipped (street level: about 25% fewer triangles; aerial about 20%). Draw calls rise from about 34 to about 80–190, which is fine for a phone.
+- **Shadow map.** On phones (coarse pointer, or `?q=low`) it is 1024 instead of 2048, and from high up it is redrawn only every 2nd or 4th frame (camera and map updated together, so shadows do not slide). In the street and on desktop it is drawn every frame at full size. Together with the tiling this cut the frame cost by about 16–20% in the software test (aerial 417 → 350 ms, street 250 → 200 ms per frame); the tiling alone gave only 4–7%, so most of the gain is the shadow map.
+- Tried and dropped: replacing drei's `PerformanceMonitor` (saved 1 kB; the big chunk is three.js itself).
+- Load: about 580 kB over 15 requests; the rest is the CPU building the city (about 2 s at 4x throttle, in one block). First load at 4x CPU and slow 4G was about 7 s in the headless test, almost all of it software rendering and building; a real phone should be faster, but this is the number to watch. Not changed: staging the build over several frames would stop the freeze but not shorten it.
+- `window.__gl` and `window.__scene` are exposed for testing (like the other `window.__` handles).
+
+**Accessibility** (`RomeOverlay.jsx`, `rome.css`)
+- axe-core (WCAG 2.2 AA + best practice): 0 violations on the field guide, hero, orbit view, open card, Today. The one finding (card heading level) is fixed (h3 → h2).
+- A hidden list of every place (`.rome-list`) for keyboards and screen readers; it shows as a panel when a button inside has focus. Closing a card returns focus to what opened it. Chips are darker (contrast), the date switch is 44 px on touch screens, the destination ring does not pulse under reduced motion.
+- Checked by hand: Tab → list → Enter opens a card → Escape closes it and focus returns (reduced motion on).
+
+**Share image.** `public/og-rome.jpg` (1200×630, our own render of the Colosseum plus the title, same style as Giza's). Both Rome pages use it, with alt text. It is served from the production address, so link previews only work after the merge.
+
+**Fact-check** (`FACT-CHECK-ROME.md`, "Session 9"): Lateran doors, obelisk, Via dei Fori and the Colosseum axis re-checked from sources. One claim was too broad and was changed: the Via dei Fori card said the road runs over the forums of Caesar, Augustus, Nerva and Trajan; it now says it covers Nerva's and Vespasian's and cuts Augustus's and Trajan's off from the Roman Forum. The opening date now says 1932 and gives the plaque date (Wikipedia says the ribbon was cut on 9 April).
+
+**Release checklist:** `RELEASE-ROME.md` (what to test on your phone, merge, roll back).
+
+Tested: build passes; 8 pages × phone and desktop with no console errors; walking in the Subura and the Forum then and today; keyboard path; reduced motion.
+
+## Still open after session 9
+- **A real phone has not run this.** Frame rate in Today mode and the first-load time are the two things to look at.
+- The first load builds the whole city in one block (staging it would stop the freeze).
+- The Palatine's ruins are not modelled (outline only); the Theatre of Marcellus, the Pantheon's piazza and other survivors outside the centre are outlines.
+- The terrain is AD 100 ground: the Velia, removed in 1932, is still under the road (said on the card).
+- Walking passes through monuments; the crowd does not move out of your way; the crowd is thin in places.
+- Claridge (2010) and Coarelli (2014) were never read directly; the Colosseum's axis is good to about 10°.
+- The width of the Via dei Fori Imperiali (30 m) is our estimate.
+
+## Next: the Opus audit (Sayed switches the model first)
+Read `RELEASE-ROME.md`, then audit with fresh eyes: the fact-check against sources (Claridge and Coarelli if they can be reached), the cards' wording for anything unsourced, the code paths for tap, walk and era switch, anything that could trap a visitor, and Sayed's phone notes. Then the release.
 
 ## (Old plan for session 3, kept for reference)
 1. Survey plan of the Forum (Digitales Forum Romanum, Coarelli) and re-place every building in `layout.js` within a few metres.

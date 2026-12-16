@@ -450,7 +450,8 @@ input:focus-visible {
 .sheet:focus {
   outline: none;
 }
-.sheet h3 {
+.sheet h3,
+.rome-sheet h2 {
   margin: 0 0 0.45em;
   font-family: var(--display);
   font-weight: 400;

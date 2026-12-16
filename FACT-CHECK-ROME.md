@@ -162,8 +162,24 @@ Legend: ✅ confirmed · ✏️ confirmed, wording changed · ⚠️ simplified 
 | Temple of Venus and Roma dedicated 135, built over the Golden House vestibule | ✅ | Encyclopaedia Romana; Open University; HISTORY.md (session 1) |
 | Arch of Constantine 315: 21 × 25.9 × 7.4 m; bays 11.5 × 6.5 and 7.4 × 3.4 m; reused reliefs of Trajan, Hadrian, Marcus Aurelius | ✅ | Wikipedia; World History Encyclopedia |
 | Hadrian's Pantheon faces north; Agrippa's orientation debated | ✅ / ⚠️ | Platner & Ashby; the AD 100 card keeps its "Invented" placeholder |
-| Via dell'Impero opened 28 Oct 1932; Alessandrino quarter demolished; the Velia cut away | ✅ | Turismo Roma; Wanted in Rome; Wikipedia. Width "about 30 m" is our estimate |
+| Via dell'Impero opened 1932 (plaque 28 Oct); Alessandrino quarter demolished; the Velia cut away | ✅ / ⚠️ | Turismo Roma; Wanted in Rome; Wikipedia (which says Mussolini cut the ribbon on 9 April 1932; the card now says only 1932 and gives the plaque date). Width "about 30 m" is our estimate. See session 9 for the forums it covers |
 | Vittoriano 1885–1935, opened 1911; 135 × 130 × 70 m, 81 m with quadrigas | ✅ | Turismo Roma; VIVE; Wikipedia |
 | Circus obelisk of AD 100 now in Piazza del Popolo, moved in the 1500s | ✅ | Session 6 record (moved 1589) |
 | Grey blocks outside the park | Invented | Stand-ins for the modern city, said on the today cards and the field guide |
 | Walking: houses block you, monuments do not | Design | Said in the walk hint |
+
+## Session 9: final fact-check (16 December 2026)
+
+Sources checked again this session (searched, not from memory). Claridge 2010 and Coarelli 2014 were still not read directly; every card that cites them also cites a source we did read.
+
+| Claim | Status | What the check found |
+|---|---|---|
+| Curia doors: the originals went to St John Lateran, the Curia's doors are a copy | ✅ | Platner & Ashby (Heidelberg digital edition: "removed to the Lateran by Borromini a few years later" than 1654); Encyclopaedia Romana (mid-17th century); Royal Collection Trust (1656 removal) and Lonely Planet. The year varies by source (1656 or 1660), so the card says "in the 1600s" |
+| Augustus's obelisk: Seti I and Ramesses II, brought to Rome in 10 BC, now in Piazza del Popolo (moved 1589) | ✅ | Turismo Roma; Wikipedia; Pleiades; University of Manchester. About 24 m without its base (36.5 m with) |
+| Via dei Fori Imperiali: "runs over the forums of Caesar, Augustus, Nerva and Trajan" | ✏️ | Too broad. The University of Washington Rome programme says the road covers the forums of Nerva and Vespasian and divides those of Trajan and Augustus from the Roman Forum and Caesar's forum; Wikipedia does not list which forums lie under it. The card now says that, and no more |
+| Via dell'Impero opening date | ✏️ | Wikipedia: ribbon cut on 9 April 1932. The dedication plaque (Historical Marker Database) and Turismo Roma: 28 October 1932. The card says "opened in 1932" and gives the plaque date |
+| Colosseum long axis about 20° south of east | ⚠️ | the-colosseum.net gives WNW–ESE on one page and WSW–ENE on another, so one of them is a slip. WNW–ESE agrees with the 20° we use. Still ±10° until a survey plan is checked, which needs Claridge or a published plan |
+| Temple of Saturn: fire of 283 or about 360 | ✅ | Unchanged: the card gives both |
+| Pantheon, Palatine ruins, Velia | ⚠️ | Unchanged: said on the cards as outline only, or as AD 100 ground under the modern road |
+
+Not re-verified this session, and still marked as such: the width of the Via dei Fori Imperiali ("about 30 m", our estimate), crowd sizes, the colours and roof forms (disclosed as ours on the cards).

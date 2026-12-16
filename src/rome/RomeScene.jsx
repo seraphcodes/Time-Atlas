@@ -2,6 +2,7 @@
 import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { walk } from './rig'
+import { calm } from '../design/calm'
 import { groundAt } from './world/terrain'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
@@ -38,7 +39,7 @@ function DestRing() {
     if (!walk.dest) return
     const [x, z] = walk.dest
     m.position.set(x, groundAt(x, z) + 0.08, z)
-    m.scale.setScalar(1 + 0.12 * Math.sin(clock.elapsedTime * 5))
+    m.scale.setScalar(calm ? 1 : 1 + 0.12 * Math.sin(clock.elapsedTime * 5))
   })
   return (
     <mesh ref={ref} material={mat} rotation-x={-Math.PI / 2} visible={false} renderOrder={3}>
