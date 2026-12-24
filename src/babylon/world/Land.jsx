@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { NOISE_GLSL, SKY_GLSL, atmos } from '../../design/glsl'
 import { patchStandard } from '../../design/patch'
-import { heightAt, riverEdge, LITE, WATER_Y, CITY, PRECINCT, canalEdge, moatEdge, streetEdge, clamp } from './plan'
+import { heightAt, riverEdge, LITE, WATER_Y, CITY, PRECINCT, canalEdge, moatEdge, streetEdge, clamp, sunk } from './plan'
 
 // Grid lines: close together over the city, further apart towards the horizon.
 function lines(from, to, fine, end) {
@@ -28,7 +28,7 @@ function landGeometries() {
   let p = 0
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
     const x = xs[i], z = zs[j]
-    pos[p] = x; pos[p + 1] = heightAt(x, z); pos[p + 2] = z
+    pos[p] = x; pos[p + 1] = heightAt(x, z) - sunk(x, z); pos[p + 2] = z
     // how near is water, how near a street: read by the shader
     const w = Math.min(riverEdge(x, z), canalEdge(x, z), moatEdge(x, z))
     info[p] = clamp(w, -60, 240); info[p + 1] = clamp(streetEdge(x, z), -5, 60)
@@ -89,17 +89,17 @@ const landMaterial = () => patchStandard(new THREE.MeshStandardMaterial({ color:
     vec2 warp = P + 60.0 * (vec2(vnoise(P * 0.0021), vnoise(P * 0.0021 + 7.0)) - 0.5);
     float a = floor(hash21(floor(warp / 760.0)) * 3.0) * 0.42 - 0.35;
     vec2 F = mat2(cos(a), -sin(a), sin(a), cos(a)) * warp;
-    vec2 cell = F / vec2(58.0, 330.0); cell.y += floor(cell.x) * 0.37;
+    vec2 cell = F / vec2(46.0, 270.0); cell.y += floor(cell.x) * 0.37;
     float crop = hash21(floor(cell) + 3.0), tone = hash21(floor(cell) + 19.0);
-    vec3 stubble = mix(vec3(0.56, 0.42, 0.20), vec3(0.65, 0.52, 0.28), tone);
-    vec3 green = mix(vec3(0.17, 0.215, 0.075), vec3(0.27, 0.30, 0.115), tone);
+    vec3 stubble = mix(vec3(0.50, 0.385, 0.20), vec3(0.58, 0.46, 0.26), tone);
+    vec3 green = mix(vec3(0.20, 0.225, 0.095), vec3(0.30, 0.31, 0.14), tone);
     vec3 fallow = mix(vec3(0.38, 0.28, 0.17), vec3(0.47, 0.355, 0.22), tone);
     vec3 field = crop < 0.44 ? stubble : crop < 0.72 ? green : fallow;
     float furrow = 0.5 + 0.5 * sin(F.x * 3.4);
     field *= mix(1.0, 0.82 + 0.26 * furrow, mid * (1.0 - smoothstep(0.35, 1.0, fw)));
     field *= 0.84 + 0.30 * fbm(P * 0.05);
     // dykes with a ditch between the plots
-    vec2 fc = fract(cell); vec2 e = min(fc, 1.0 - fc) * vec2(58.0, 330.0);
+    vec2 fc = fract(cell); vec2 e = min(fc, 1.0 - fc) * vec2(46.0, 270.0);
     float ed = min(e.x, e.y);
     float dyke = 1.0 - smoothstep(1.2, 2.4 + fw, ed);
     field = mix(field, vec3(0.24, 0.245, 0.10), dyke * 0.75);
@@ -185,10 +185,9 @@ void main(){
   return m
 }
 
-export function Land() {
+export function Land({ water }) {
   const tiles = useMemo(landGeometries, [])
   const mat = useMemo(landMaterial, [])
-  const water = useMemo(waterMaterial, [])
   return (
     <group>
       {tiles.map((g, i) => <mesh key={i} geometry={g} material={mat} receiveShadow />)}

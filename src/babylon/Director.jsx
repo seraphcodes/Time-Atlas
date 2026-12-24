@@ -17,8 +17,8 @@ const DEG = Math.PI / 180
 const PHONE = LITE
 const SHADOW_SIZE = PHONE ? 1024 : 2048
 const SKY = {
-  late: { zenith: '#3F6C9C', horizon: '#D8C6A4', glow: '#F6CB90', sun: '#FFCB92', sunI: 4.1, amb: 0.62 },
-  day: { zenith: '#4577AE', horizon: '#D3D2C4', glow: '#F3E2BE', sun: '#FFEBCB', sunI: 4.0, amb: 0.75 },
+  late: { zenith: '#3F6C9C', horizon: '#D8C6A4', glow: '#F6CB90', sun: '#FFD7A8', sunI: 4.0, amb: 0.95 },
+  day: { zenith: '#4577AE', horizon: '#D3D2C4', glow: '#F3E2BE', sun: '#FFEBCB', sunI: 3.9, amb: 1.0 },
 }
 
 // Marker world positions, worked out once.
@@ -70,7 +70,7 @@ export function Director() {
 
   useLayoutEffect(() => {
     scene.fog = new THREE.FogExp2('#D7BFA0', 0.00015)
-    gl.toneMappingExposure = 0.92
+    gl.toneMappingExposure = 1.02
     camera.near = 2
     camera.far = 60000
     camera.updateProjectionMatrix()

@@ -169,6 +169,8 @@ function landAt(x, z) {
   if (r > 3800) h += (noise(x * 0.0009, z * 0.0009) - 0.4) * 5 * smoothstep(3800, 9000, r)
   return h
 }
+// The ground mesh is kept a little below paved streets and courts.
+export const sunk = (x, z) => ((Math.abs(x - WAY.x) < 24 && z > -1170 && z < 226) || (x > PALACE.x0 - 4 && x < 640 && z > -962 && z < -520) ? 0.7 : 0)
 export function heightAt(x, z) {
   let h = landAt(x, z)
   // the Processional Way on its long ramp
@@ -183,11 +185,9 @@ export function heightAt(x, z) {
     if (edge < bank) h = lerp(depth, h, smoothstep(-bank * 0.8, bank, edge))
   }
   cut(moatEdge(x, z), -7, 7)
-  if (canalEdgeNear(x, z)) cut(canalEdge(x, z), -4.6, 4)
   cut(riverEdge(x, z), -8, 15)
   return h
 }
-const canalEdgeNear = (x, z) => x > 1440 || x < -1400 || z < -1200 || z > 1200
 const FLATS = [
   [PRECINCT.x0 - 6, PRECINCT.z0 - 6, 326, 232, 2.6, 14],
   [-120, 200, 120, 372, 2.6, 14],

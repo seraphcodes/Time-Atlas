@@ -10,7 +10,7 @@ import { MATS, bands, relief } from './materials'
 import { GATE, LITE, WAY, wayY, addSolid } from './plan'
 import reliefs from '../img/reliefs.json'
 
-export const BLUE = '#183A66', STREET_BLUE = '#1E4F77', OCHRE = '#C79A5A', BAKED = '#B58A5C', MUD = '#C39A68'
+export const BLUE = '#23538A', STREET_BLUE = '#29648F', BAKED = '#B8946C', MUD = '#BFA27E'
 const X = WAY.x
 
 // ---------- the animals ----------
@@ -152,8 +152,8 @@ function build() {
     }
   }
   const yF = wayY(-742), yM = 15
-  gate(GATE.front[0], GATE.front[1], 28, yF, 13.2, 15, 9.6, 9.3, 2.6, 6)
-  gate(GATE.main[0], GATE.main[1], 30, yM, 18.4, 21, 11, 10, 3.2, 9)
+  gate(GATE.front[0], GATE.front[1], 28, yF, 13.2, 15, 9.6, 8.9, 2.6, 6)
+  gate(GATE.main[0], GATE.main[1], 30, yM, 18.4, 21, 11, 9.9, 3.2, 9)
   // side walls closing the 4 m court between the two gates
   for (const side of [-1, 1]) {
     const xa = X + side * 9, xb = X + side * 14

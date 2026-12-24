@@ -6,8 +6,11 @@ import { calm } from '../design/calm'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import { Director } from './Director'
-import { Land } from './world/Land'
+import { Land, waterMaterial } from './world/Land'
 import { Gate } from './world/Gate'
+import { Walls } from './world/Walls'
+import { Sacred } from './world/Ziggurat'
+import { Palace } from './world/Palace'
 import { Sky } from '../world/Sky'
 
 const COARSE = window.matchMedia('(pointer: coarse)').matches
@@ -53,6 +56,7 @@ function Ready({ onReady }) {
 export default function BabylonScene({ onReady }) {
   const [step, setStep] = useState(START)
   const last = useRef(0)
+  const water = useMemo(waterMaterial, [])
   const move = (by) => {
     const now = performance.now()
     if (FORCED || now - last.current < 5000) return
@@ -69,8 +73,11 @@ export default function BabylonScene({ onReady }) {
       <PerformanceMonitor flipflops={3} onDecline={() => move(1)} onIncline={() => move(-1)} />
       <Director />
       <Sky />
-      <Land />
+      <Land water={water} />
       <Gate />
+      <Walls water={water} />
+      <Sacred />
+      <Palace />
       <DestRing />
       <Ready onReady={onReady} />
     </Canvas>
