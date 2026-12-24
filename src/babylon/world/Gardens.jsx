@@ -2,7 +2,7 @@
 // card, which explains why nobody knows whether it existed. The form follows
 // Diodorus and Strabo: rising terraces on vaults, a wall behind, trees on top,
 // water lifted from the river. Invented from top to bottom.
-import { useMemo, useSyncExternalStore } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import * as THREE from 'three'
 import { batches, shade } from './build'
 import { MATS, bands } from './materials'
@@ -80,5 +80,13 @@ function Wing() {
 
 export function Gardens(props) {
   const on = useSyncExternalStore(subscribeState, () => getState().gardens)
-  return on ? <Garden {...props} /> : <Wing />
+  // built once, then only shown or hidden, so switching never leaves anything behind
+  const [seen, setSeen] = useState(on)
+  if (on && !seen) setSeen(true)
+  return (
+    <>
+      <group visible={!on}><Wing /></group>
+      {seen && <group visible={on}><Garden {...props} /></group>}
+    </>
+  )
 }
