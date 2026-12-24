@@ -1,3 +1,36 @@
+# Handoff: Babylon, 575 BC (24 Dec 2026, overnight session, Opus 5.6)
+
+Branch `babylon-575-bc`, on top of `rome-100-ad` session 9. **Nothing is pushed, merged or deployed.** The Rome handoff follows below.
+Read with: `HISTORICAL_SOURCES.md` (evidence), `ASSET_REGISTRY.md` (assets and licences), `QUALITY_REPORT.md` (tests, cost, limits), `OVERNIGHT_PLAN.md` (checklist).
+
+## Run it
+`npm install`, `npm run dev`, open `/experience/babylon-575-bc/`. `?q=low` forces the phone tier, `?q=high` the desktop tier, `?today` opens the ruins, `?cam=x,y,z,lookx,looky,lookz,fov[,sunAz,sunEl]` fixes the camera.
+
+## What is there
+- Arrival flight, 31 places with cards (23 in 575 BC, 8 today), free walking with stairs, terraces, one house and its roof.
+- Ishtar Gate, North Gate and lion walls; double city wall, moat, river wall, bridge; Etemenanki (climbable) with precinct; Esagila; six smaller temples; Summer Palace.
+- South Palace with courts and throne room; North Palace; about 3,700 houses; Merkes market; enterable house; potters' yard; quay; farm.
+- People, guards, priests, animals, boats, smoke, fire, dust, birds, procedural sound (off until tapped).
+- Then and now; the Hanging Gardens as a switch marked as imagined, off by default.
+- Destination page, Explore and Timeline entries, footer link, sources on the About page, share image.
+
+## Where things live
+- `src/babylon/world/plan.js`: all measured positions, terrain, river, streets, walkable solids. Change positions only here.
+- `src/babylon/world/build.js`: shape builder; every box can also register as a solid for walking.
+- `src/babylon/world/*.jsx`: one file per area. `many.jsx`: instanced houses, trees, people parts with near and far detail.
+- `src/babylon/rig.js`: camera, touch, walking. `content/babylon.js`: all card texts and views.
+- `tools/babylon/*.py`: draw the relief animals, bands and plants. Glaze colours must match `Gate.jsx`.
+- Model axes follow the city's own grid, 15 degrees off true north; y = 0 is the excavators' zero.
+
+## Next steps
+1. Sayed's phone check: smoothness, touch, readability, and sound (never listened to).
+2. Fact-check pass over the 31 cards against `HISTORICAL_SOURCES.md` by a fresh reader.
+3. Visual: ground close-ups, richer courts and doors, throne-room lions with raised tails, cloth variety.
+4. Decide on push, merge and deploy (Sayed only).
+5. Athens, c. 430 BC: not started. See `OVERNIGHT_PLAN.md`.
+
+---
+
 # Handoff — Rome, AD 100
 
 Branch `rome-100-ad`. Giza and the rest of the site are untouched apart from one new entry in `vite.config.js`.

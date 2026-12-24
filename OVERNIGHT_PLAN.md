@@ -6,14 +6,14 @@ Design: own folder `src/babylon/`, same engine and controls as Rome. Model axes 
 Light: late afternoon in early summer, because the gate faces north and only then does the sun rake across it.
 
 - [x] Audit, research, sources file
-- [ ] 1 Relief animals and glazed ornament textures (tools/babylon/)
-- [ ] 2 Terrain, Euphrates, walls, moat, arrival camera
-- [ ] 3 Ishtar Gate, Processional Way
-- [ ] 4 Etemenanki (climbable), precinct, Esagila, temples
-- [ ] 5 South Palace with courts and throne room
-- [ ] 6 City fabric, Merkes street and house, market, pottery, quay, boats, bridge, farms
-- [ ] 7 People, animals, smoke, dust, sound
-- [ ] 8 Cards, chips, free walk, site pages
-- [ ] 9 Then and now; Hanging Gardens: history or legend?
+- [x] 1 Relief animals and glazed ornament textures (tools/babylon/)
+- [x] 2 Terrain, Euphrates, walls, moat, arrival camera
+- [x] 3 Ishtar Gate, Processional Way
+- [x] 4 Etemenanki (climbable), precinct, Esagila, temples
+- [x] 5 South Palace with courts and throne room
+- [x] 6 City fabric, Merkes street and house, market, pottery, quay, boats, bridge, farms
+- [x] 7 People, animals, smoke, dust, sound
+- [x] 8 Cards, chips, free walk, site pages
+- [x] 9 Then and now; Hanging Gardens: history or legend?
 - [ ] 10 Visual review rounds, tests, QUALITY_REPORT.md, preview, morning report
 Athens only if all of the above is genuinely good.

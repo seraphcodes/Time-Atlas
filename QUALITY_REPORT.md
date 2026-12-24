@@ -17,7 +17,7 @@ All checks ran in a cloud workspace **without a graphics card** (Chrome with sof
 |---|---|---|
 | Triangles per frame with shadows, at the gate | about 2.0 million | about 0.97 million |
 | Air view | about 2.3 million | about 0.81 million |
-| Market | about 1.9 million | about 0.83 million |
+| Market | about 1.5 million | about 0.80 million |
 | Draw calls | 110 to 260 | 115 to 170 |
 | New pictures downloaded | about 0.5 MB | the same |
 
@@ -34,8 +34,8 @@ Rome's phone tier was 0.7 to 0.9 million, so phones should feel similar. That is
 - Two palace views started under the floor; stairs, a roof hatch, a city gate and the house door were blocked
 
 ## Known limits
-- Stylised, not photoreal. People are simple figures without real faces or hands.
-- Flights between places pass through walls.
+- Stylised, not photoreal. People have simple modelled faces and hands, no skin or cloth textures.
+- Jumps into rooms and between streets now fade; long flights from the air can still brush past walls.
 - The throne-room lions reuse the street lion (the originals raise their tails).
 - Hero lines such as "about 120 lions" are Koldewey's calculation; our street shows 60 a side.
 - Line of the outer wall, farm canals, Summer Palace position and today's river are simplified.
