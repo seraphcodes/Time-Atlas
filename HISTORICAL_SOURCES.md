@@ -1,3 +1,25 @@
+# Evidence for Athens, 430 BC
+
+Snapshot: summer of 430 BC, chosen by Sayed. Scenes show a typical day; the cards and the flight say plainly that there was war and that the plague began in this year.
+Every card in `src/athens/content/athens.js` carries its own sources and one mark: Documented, Inferred, Disputed. The guide page has a ledger of 27 claims with Documented, Inferred, Invented. Boards with links: `docs/reference-boards/athens.md`.
+
+**Opened during the work:** see "Opened" in the boards and on the About page. **Named only:** standard books and articles known through summaries; they still need a check page by page.
+
+| Decision | Why |
+|---|---|
+| No Erechtheion, Nike temple, Stoa of Zeus, Stoa of Attalos, stone theatre, temple of Zeus | begun or built after 430 BC |
+| Hephaisteion as a building site | begun about 449, roof finished about 421-415 |
+| Propylaia with bosses, without gable figures | work stopped in 432 |
+| Pnyx as a bare slope facing north-east | first phase |
+| Straight wooden benches in the theatre | post-holes and early seats; still debated |
+| Law court in the walled enclosure | old identification; card says it is disputed |
+| Who could vote | cards state that women, resident foreigners and enslaved people were excluded; slavery is named in the house, court, fountain, workshops, wine shop |
+| Socrates | shown, about forty; no words are given to him |
+| Debate and play | written by us, labelled as invented in the card |
+| 7,000 houses | texts speak of over 10,000 in the whole city (Xenophon, Memorabilia 3.6.14); placement invented |
+
+Known simplifications: some streets are traced from one plan; the Areopagus, Pnyx and cliffs are shaped by hand; Lycabettus and the far hills come from a coarse grid; statues in the sanctuaries are repeated types; the frieze shows no chariots; the modern city is generic.
+
 # Babylon c. 575 BC: evidence behind the model
 
 Main source, read in extracts through the open PDF: **Olof Pedersén, *Babylon: The Great City* (Zaphon, Münster 2021)**, called P below. It publishes the German (Koldewey 1899–1917) and Iraqi excavations with map coordinates.

@@ -10,7 +10,7 @@ export const intro = {
   lead: 'See the Acropolis at first light, climb the ramp to a Parthenon that is two years old, stand before Athena in gold and ivory, and go down to the square where Socrates is asking questions.',
   cta: 'Enter Athens, 430 BC',
   note: 'A guided flight, then free exploration in 3D. Made for phones and laptops. It is a big scene, so it takes a moment to load.',
-  part: 'The land is the real land, from a European elevation model. The public buildings stand where excavated plans put them. Around them we built some four thousand houses, the walls, olive groves and the people.',
+  part: 'The land is the real land, from a European elevation model. The public buildings stand where excavated plans put them. Around them we built some seven thousand houses, the walls, olive groves and the people.',
   facts: [
     ['Parthenon', '69.5 × 30.9 m, 46 outer columns'],
     ['Athena Parthenos', 'about 11.5 m of gold and ivory'],

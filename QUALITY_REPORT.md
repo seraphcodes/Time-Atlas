@@ -1,3 +1,26 @@
+# Quality report: Athens (24 Dec 2026)
+
+Tested in headless Chrome with software graphics. **No real phone, no real graphics card, and nobody has listened to the sound.**
+
+| Test | Result |
+|---|---|
+| Production build | passes |
+| 13 addresses on phone and desktop size (26 loads; Giza, Rome, Babylon included) | no console errors, no sideways scrolling |
+| 25 walking routes (gate, Parthenon and its rooms, stoas, house, workshops, theatre, Pnyx, Odeion, Dipylon) | all pass |
+| axe accessibility check: title, exploring, card, today | 0 violations; colour contrast over 3D cannot be judged by the tool |
+| Switching between 430 BC and today five times | memory steady |
+| Download | 3.05 MB before compression of the page by the host (people and statues 1.97 MB) |
+| Build of the scene, processor slowed 4 times | longest pauses 1.8, 1.1 and 0.8 s (Babylon: 1.7 and 0.7 s) |
+| Triangles per frame, phone tier | 0.4 to 1.6 million (Babylon: 0.8 to 1.0) |
+| Triangles per frame, desktop tier | 1 to 6 million; highest in the procession |
+
+## Known limits
+- The phone tier is heavier than Babylon's inside the Parthenon and in the Agora. Whether it runs smoothly on Sayed's phone is not known.
+- Leaves, rock and ground are plain at arm's length; faces are simple; tools do not always sit in the hands.
+- Walkers can pass through each other and, rarely, through a stall.
+- Tiled roofs seen flat from far away can shimmer on small screens.
+- The picture is stylised. It is not photorealistic.
+
 # Babylon: quality report (24 December 2026)
 
 All checks ran in a cloud workspace **without a graphics card** (Chrome with software rendering). No real phone or laptop has run this yet. Frame times here only compare builds with each other.

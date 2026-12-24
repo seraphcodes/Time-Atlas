@@ -1,4 +1,4 @@
-// The town inside the walls: some four thousand houses of mudbrick on stone
+// The town inside the walls: some seven thousand houses of mudbrick on stone
 // footings, each built round a small court, along crooked lanes; the city wall
 // with its towers and gates; olives and pines on the hills and in the plain.
 // Where each house stands is invented; the main streets and walls are not.

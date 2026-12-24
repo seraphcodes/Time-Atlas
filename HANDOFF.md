@@ -1,3 +1,31 @@
+# Handoff: Athens, 430 BC (24 Dec 2026, Opus 5.6)
+
+Branch `athens-430-bc`, on top of `babylon-575-bc`. **Nothing is pushed, merged or deployed.** The Babylon and Rome handoffs follow below.
+Read with: `DEVELOPMENT_PLAN.md` (state and next steps), `docs/reference-boards/athens.md`, `HISTORICAL_SOURCES.md`, `ASSET_REGISTRY.md`, `QUALITY_REPORT.md`.
+
+## Run it
+`npm install`, `npm run dev`, open `/experience/athens-430-bc/`. `?q=low` phone tier, `?q=high` desktop tier, `?today` opens the present, `?t=0..3.6` freezes the flight, `?cam=x,y,z,lookx,looky,lookz,fov[,sunAz,sunEl]` fixes the camera.
+
+## What is there
+- Arrival flight at sunrise, 42 cards (32 in 430 BC, 10 today), free walking in and out of buildings.
+- Real terrain; Acropolis with walls; Parthenon with interior, Athena, frieze, metopes, gables; Propylaia; Promachos; altars and precincts.
+- Agora with Royal Stoa, Painted Stoa, Tholos, council house, court, fountain, Hephaisteion as a building site, stalls, Simon's shop with Socrates.
+- About 7,000 houses, city wall, Dipylon, Long Walls, tombs, groves. One enterable house, potters' yard with turning wheels, sculptors, founders, wine shop.
+- Pnyx (3,600 seated people on desktop, 1,100 on phones) with a staged debate and vote; wooden theatre with a dancing chorus; Odeion; festival procession with the ship cart.
+- Guide page, Explore and Timeline entry, About sources, share image.
+
+## Where things live
+- `src/athens/world/plan.js`: positions, terrain, streets, walls, solids. x = east, z = south, y = metres above sea level, origin = centre of the Parthenon. Buildings have their own turned frames (`frame`, `inFrame`).
+- `world/build.js` shapes and columns; `world/greek.js` Doric beams, steps; `world/materials.js`; `world/figures.js` people and statue shaders; `world/meshes.js` reads the packed people and statues.
+- `world/Parthenon.jsx, Acropolis.jsx, Agora.jsx, City.jsx, Quarter.jsx, Pnyx.jsx, Theatre.jsx, Life.jsx, Air.jsx, Today.jsx`.
+- `content/athens.js`: every card, view and staged line. `state.js`: the switches (vote, procession, play, today).
+- `tools/athens/`: `dem_raw.txt` (elevation with checksums), `sculpt.py` (shape library), `people.py`, `statues.py`, `frieze.py`, `paintings.py`, `export.py <img dir>` (packs everything). Needs numpy, scikit-image, pyfqmr, opencv.
+
+## Exact stopping point
+All planned steps except Piraeus and the visitor's own vote are in place, tested and committed. Continue with "Next" in `DEVELOPMENT_PLAN.md`.
+
+---
+
 # Handoff: Babylon, 575 BC (24 Dec 2026, overnight session, Opus 5.6)
 
 Branch `babylon-575-bc`, on top of `rome-100-ad` session 9. **Nothing is pushed, merged or deployed.** The Rome handoff follows below.
@@ -28,7 +56,7 @@ Read with: `HISTORICAL_SOURCES.md` (evidence), `ASSET_REGISTRY.md` (assets and l
 2. Fact-check pass over the 32 cards against `HISTORICAL_SOURCES.md` by a fresh reader.
 3. Visual: ground close-ups, richer courts and doors, cloth variety.
 4. Decide on push, merge and deploy (Sayed only).
-5. Athens: researched only as a plan, nothing built. See `ATHENS-PLAN.md`; Sayed chooses the date first.
+5. Athens: built on 24 Dec 2026, see above.
 
 ---
 
