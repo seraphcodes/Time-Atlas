@@ -5,7 +5,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { atmos } from '../design/glsl'
 import { advance, cameraAt, journey, ORBIT_FROM } from './journey'
-import { attachRig, applyOrbit, picking, framing, walk, sun as sunState } from './rig'
+import { attachRig, applyOrbit, picking, framing, walk, sun as sunState, setSun } from './rig'
 import { groundAt, LITE } from './world/plan'
 import { MARKERS } from './content/babylon'
 import { skyEnvironment } from './world/skyEnv'
@@ -18,6 +18,7 @@ const PHONE = LITE
 const SHADOW_SIZE = PHONE ? 1024 : 2048
 const SKY = {
   late: { zenith: '#34679F', horizon: '#D8C6A4', glow: '#F6CB90', sun: '#FFDFBA', sunI: 3.9, amb: 0.95 },
+  dawn: { zenith: '#3E5C8C', horizon: '#E2B48C', glow: '#FFB768', sun: '#FFB26B', sunI: 3.1, amb: 0.8 },
   day: { zenith: '#4577AE', horizon: '#D3D2C4', glow: '#F3E2BE', sun: '#FFEBCB', sunI: 3.1, amb: 0.72 },
 }
 
@@ -65,7 +66,7 @@ export function Director() {
   const k = useMemo(() => ({ pos: new THREE.Vector3(), look: new THREE.Vector3(), focus: new THREE.Vector3(), sunFlat: new THREE.Vector2(), shadowTick: 99 }), [])
   const pal = useMemo(() => {
     const c = (o) => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, typeof v === 'string' ? new THREE.Color(v) : v]))
-    return { early: c(SKY.late), day: c(SKY.day) }
+    return { dawn: c(SKY.dawn), late: c(SKY.late), early: c(SKY.late), day: c(SKY.day) }
   }, [])
 
   useLayoutEffect(() => {
@@ -82,7 +83,14 @@ export function Director() {
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.1)
     advance(dt)
-    {
+    // on the way in, the hour of the day follows the scroll
+    if (journey.v.orbit < 0.02 && !journey.debugCam) {
+      sunState.az = journey.v.sunAz
+      sunState.el = journey.v.sunEl
+      sunState.want = [sunState.az, sunState.el]
+      sunState.moving = true
+    } else {
+      if (sunState.moving) { sunState.moving = false; setSun() }
       const e = 1 - Math.exp(-(calmSun(sunState) ? 9 : 1.6) * dt)
       sunState.az += (sunState.want[0] - sunState.az) * e
       sunState.el += (sunState.want[1] - sunState.el) * e
@@ -94,7 +102,9 @@ export function Director() {
     cameraAt(t, pos, look)
     // On a tall phone screen the camera stands a little further back.
     const aspect = size.width / size.height
-    if (aspect < 1) pos.addScaledVector(v3.copy(pos).sub(look).normalize(), 160 * (1 - aspect) * (1 - THREE.MathUtils.smoothstep(t, 2, 2.9)))
+    if (aspect < 1) pos.addScaledVector(v3.copy(pos).sub(look).normalize(), 160 * (1 - aspect) * THREE.MathUtils.smoothstep(t, 0.1, 0.6) * (1 - THREE.MathUtils.smoothstep(t, 2, 2.9)))
+    // on a wide screen the title stands left of the ziggurat
+    else look.z -= 95 * Math.min(1, aspect - 1) * (1 - THREE.MathUtils.smoothstep(t, 0.05, 0.6))
     applyOrbit(dt, v.orbit, pos, look)
     // never below the roofs, except when standing in a street
     pos.y = Math.max(pos.y, groundAt(pos.x, pos.z) + 1.2)
@@ -133,6 +143,10 @@ export function Director() {
     const el = sunState.el * DEG, az = sunState.az * DEG
     atmos.uSunDir.value.set(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az))
     const d = THREE.MathUtils.smoothstep(sunState.el, 25, 36)
+    // a low sun colours everything: blend towards dawn under about 18 degrees
+    const lowSun = 1 - THREE.MathUtils.smoothstep(sunState.el, 8, 20)
+    for (const n of ['zenith', 'horizon', 'glow', 'sun']) pal.early[n].lerpColors(pal.late[n], pal.dawn[n], lowSun)
+    for (const n of ['sunI', 'amb']) pal.early[n] = THREE.MathUtils.lerp(pal.late[n], pal.dawn[n], lowSun)
     atmos.uZenith.value.lerpColors(pal.early.zenith, pal.day.zenith, d)
     atmos.uHorizon.value.lerpColors(pal.early.horizon, pal.day.horizon, d)
     atmos.uGlow.value.lerpColors(pal.early.glow, pal.day.glow, d)

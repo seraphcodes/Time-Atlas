@@ -11,3 +11,9 @@
 /* a short fade when the visitor jumps into a room or to another street */
 .bab-blink { position: absolute; inset: 0; background: #101418; opacity: 0; pointer-events: none; animation: bab-blink 0.95s ease-in-out; }
 @keyframes bab-blink { 0% { opacity: 0; } 30% { opacity: 1; } 48% { opacity: 1; } 100% { opacity: 0; } }
+/* a seven-letter name with a descender: smaller on phones, and room below the y */
+.babylon .hero-place { font-size: clamp(4.4rem, 20vw, 17rem); }
+.babylon .hero-sub { margin: clamp(0.95em, 2.1vw, 2.2em) 0 0 0.35em; }
+@media (max-width: 720px) { .babylon .hero-place { font-size: 26vw; } }
+@media (max-width: 720px) { .babylon .hero-sub { margin-top: 1.15em; } }
+@media (max-height: 520px) { .babylon .hero-place { font-size: 16vw; } .babylon .hero-sub { margin-top: 1.75em; } }

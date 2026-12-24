@@ -17,7 +17,7 @@ export const babylon = {
   captions: [
     {
       at: [0.5, 1.0],
-      title: 'The largest city of its age',
+      title: 'Perhaps the largest city on Earth',
       text: 'Nebuchadnezzar II has ruled for thirty years. The Euphrates runs through the middle of his capital, between double walls and a moat about 80 metres wide. Outside lie date gardens and barley fields, watered by canals.',
       note: 'The great buildings stand where surveyed coordinates place them. The ordinary houses, the fields and the people are our reconstruction.',
     },
@@ -51,7 +51,7 @@ export const MARKERS = [
     id: 'gate', at: [337, 34, -736], range: 2600, near: 260, pick: [30, 30, 50], box: [337, 25, -718], pair: 'gateNow',
     title: 'The Ishtar Gate', when: 'Third and last version, late in the reign', status: 'Standing', evidence: 'Inferred',
     text: 'The main way into the city from the north. It was a double gate about 50 metres long, dedicated to Ishtar, goddess of love and war. Nebuchadnezzar kept raising the street, and rebuilt the gate at each new level: first in plain brick, then partly glazed, and at last entirely in blue. Statues of the great gods passed through here at the New Year festival.',
-    note: 'The plan, the 4.6-metre doorway and the glazed animals are excavated. The heights (about 15 and 20 metres), the arches and the battlements are inferred. ' + STREET,
+    note: 'The plan, the 4.6-metre doorway and the glazed animals are excavated. The heights (about 15 and 20 metres), the arches and the battlements are inferred. The all-blue version may have been finished a few years after 575 BC. ' + STREET,
     sources: [P, KOL, SMB],
     view: { stand: [337, -795], az: 180, pol: 97 },
   },
@@ -106,7 +106,7 @@ export const MARKERS = [
   },
   {
     id: 'lions', at: [327.5, 17.5, -850], range: 700, near: 90, pick: [6, 6, 150], box: [328, 13, -840], pair: 'streetNow',
-    title: 'The Processional Way', when: '“May the enemy not pass”', status: 'Standing', evidence: 'Documented',
+    title: 'The Processional Way', when: 'Its name is often translated “May the enemy not pass”', status: 'Standing', evidence: 'Documented',
     text: 'About 120 lions, the animal of Ishtar, once walked along these walls, sixty on each side and each about two metres long. The street is 20 metres wide and rises to the gate at a slope of about three in a hundred. White limestone slabs run down the middle, with red-and-white breccia beside them. Many slabs carry the king’s name on the edge, where nobody could read it.',
     note: 'Koldewey worked out the number of lions from the panels; the lion here is drawn from its measurements. The height of the walls above the lions is not known. ' + STREET,
     sources: [P, KOL, SMB],
@@ -131,7 +131,7 @@ export const MARKERS = [
   {
     id: 'throne', at: [152.5, 20.5, -541], range: 260, near: 40, pick: [8, 9, 3],
     title: 'Before the king', when: 'The throne room', status: 'Standing', evidence: 'Inferred',
-    text: 'The largest room of the palace: 52 by 17 metres, behind walls up to six metres thick. A deep niche faces the middle door, so the king on his throne could be seen from the court. A story set in a hall like this one tells of a hand that wrote on the wall at Belshazzar’s feast, forty years from now.',
+    text: 'The largest room of the palace: 52 by 17 metres, behind walls up to six metres thick. A deep niche faces the middle door, so the king on his throne could be seen from the court. A story set in a hall like this one tells of a hand that wrote on the wall at Belshazzar’s feast, thirty-six years from now.',
     note: 'The room, the niche and the white plaster are excavated. The ceiling follows beam holes found in the palace. The throne, rugs, hangings, braziers and people are invented.',
     sources: [P, KOL, 'Book of Daniel 5'],
     view: { indoor: true, stand: [152.5, -555.2, 12.2], az: 180, pol: 93 },

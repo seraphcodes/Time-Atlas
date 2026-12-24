@@ -208,7 +208,7 @@ export function BabylonOverlay() {
         <p className="hero-sub">In the reign of Nebuchadnezzar II</p>
         <p className="hero-hint">
           <span className="hero-line" aria-hidden="true" />
-          Scroll to descend
+          Scroll to begin
         </p>
       </section>
 

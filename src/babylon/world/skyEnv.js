@@ -6,7 +6,8 @@ import { atmos, SKY_GLSL } from '../../design/glsl'
 let pmrem, env, target
 let last = [999, 999]
 export function skyEnvironment(gl, scene, sun) {
-  if (Math.abs(sun.az - last[0]) < 6 && Math.abs(sun.el - last[1]) < 4) return
+  const far = sun.moving ? 4 : 1 // on the flight in, only a few redraws
+  if (Math.abs(sun.az - last[0]) < 6 * far && Math.abs(sun.el - last[1]) < 4 * far) return
   const settled = Math.abs(sun.want[0] - sun.az) < 6
   if (target && !settled) return // wait until the sun has arrived
   last = [sun.az, sun.el]

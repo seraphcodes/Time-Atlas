@@ -1,7 +1,8 @@
 // The Babylon journey: one number (t) says where the visitor is.
-// 0-1 high over the fields and palm groves north-west of the city, 1-2 across
-// the Euphrates towards the citadel, 2-3 down over the North Palace into the
-// Processional Way, 3-3.4 standing before the Ishtar Gate. Then the visitor
+// 0-1 on the Euphrates at sunrise, then up over the western city, 1-2 past the
+// ziggurat and across the river, 2-3 over the citadel and down into the
+// Processional Way, 3-3.4 standing before the Ishtar Gate. The day passes on
+// the way: sunrise at the river, late afternoon at the gate. Then the visitor
 // takes the camera (free exploration).
 import * as THREE from 'three'
 import { calm } from '../design/calm'
@@ -31,12 +32,13 @@ export function track(keys) {
 
 // The camera rail: positions and look-at points, smoothed with a spline.
 const KEYS = [
-  [0.0, [-1850, 640, -2750], [150, 0, -150]],
-  [0.7, [-1500, 520, -2050], [140, 10, -100]],
-  [1.2, [-1000, 350, -1500], [130, 20, -60]],
-  [1.7, [-420, 210, -1220], [150, 30, -120]],
-  [2.15, [60, 135, -1190], [240, 24, -420]],
-  [2.6, [300, 62, -1085], [330, 24, -640]],
+  [0.0, [-262, 11, 60], [60, 46, -10]],
+  [0.55, [-420, 60, 330], [0, 34, -10]],
+  [1.0, [-640, 175, 190], [10, 14, -90]],
+  [1.45, [-430, 118, -190], [0, 44, -30]],
+  [1.85, [-250, 120, -620], [90, 30, -330]],
+  [2.2, [-70, 135, -1010], [190, 20, -600]],
+  [2.6, [250, 74, -1130], [328, 24, -700]],
   [2.95, [337, 19.5, -905], [337, 24, -742]],
   [3.35, [337, 17.2, -806], [337, 23.2, -742]],
   [3.6, [337, 17.0, -794], [337, 23.4, -742]],
@@ -54,7 +56,10 @@ export function cameraAt(t, pos, look) {
 const tracks = {
   day: track([[0, 0], [1.4, 0.55], [3, 1]]),
   fog: track([[0, 0.000062], [1.2, 0.00007], [3, 0.0001]]),
-  fov: track([[0, 40], [1.1, 42], [2.6, 50], [3.05, 52], [3.6, 52]]),
+  fov: track([[0, 46], [0.6, 42], [1.1, 42], [2.6, 50], [3.05, 52], [3.6, 52]]),
+  // the sun: azimuth in the model (0 east, 90 south, 180 west) and height
+  sunAz: track([[0, 0], [0.55, 10], [1.0, 62], [1.4, 160], [2.2, 192], [2.95, 210]]),
+  sunEl: track([[0, 7], [0.55, 14], [1.0, 50], [1.4, 48], [2.2, 34], [2.95, 24]]),
   orbit: track([[ORBIT_FROM, 0], [T_END, 1]]),
 }
 

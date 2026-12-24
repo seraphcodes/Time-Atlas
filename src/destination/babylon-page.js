@@ -7,7 +7,7 @@ export const intro = {
   place: 'Babylon',
   date: '575 BC',
   region: 'Mesopotamia, the reign of Nebuchadnezzar II',
-  lead: 'Fly in over the Euphrates, walk between the lions to the Ishtar Gate, climb the ziggurat, stand before the king, and lose yourself in a market street.',
+  lead: 'Fly in over the Euphrates at sunrise, walk between the lions to the Ishtar Gate, climb the ziggurat, stand before the king, and lose yourself in a market street.',
   cta: 'Enter Babylon, 575 BC',
   note: 'A guided flight, then free exploration in 3D. Made for phones and laptops. It is a big scene, so it takes a moment to load.',
   part: 'The great buildings stand where surveyed coordinates put them. Around them we built some 3,700 houses, the river, the walls, date gardens and fields, and gave the streets their people.',
@@ -22,7 +22,7 @@ export const intro = {
 export const stops = [
   {
     title: 'Over the river',
-    text: 'You begin above the date gardens north-west of the city. The Euphrates runs through the middle of it, between double walls and a moat about 80 metres wide.',
+    text: 'You begin on the Euphrates at sunrise, with the ziggurat black against the light, then rise over the roofs. The river runs through the middle of the city, between double walls and a moat about 80 metres wide.',
     marks: [['documented', 'Walls, moat and the old course of the river'], ['invented', 'The fields and every ordinary house']],
   },
   {
