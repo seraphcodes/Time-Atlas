@@ -28,7 +28,7 @@ Read with: `HISTORICAL_SOURCES.md` (evidence), `ASSET_REGISTRY.md` (assets and l
 2. Fact-check pass over the 32 cards against `HISTORICAL_SOURCES.md` by a fresh reader.
 3. Visual: ground close-ups, richer courts and doors, cloth variety.
 4. Decide on push, merge and deploy (Sayed only).
-5. Athens, c. 430 BC: not started. See `OVERNIGHT_PLAN.md`.
+5. Athens: researched only as a plan, nothing built. See `ATHENS-PLAN.md`; Sayed chooses the date first.
 
 ---
 

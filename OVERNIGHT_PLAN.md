@@ -15,5 +15,5 @@ Light: late afternoon in early summer, because the gate faces north and only the
 - [x] 7 People, animals, smoke, dust, sound
 - [x] 8 Cards, chips, free walk, site pages
 - [x] 9 Then and now; Hanging Gardens: history or legend?
-- [ ] 10 Visual review rounds, tests, QUALITY_REPORT.md, preview, morning report
-Athens only if all of the above is genuinely good.
+- [x] 10 Visual review rounds, tests, QUALITY_REPORT.md, preview, morning report
+Athens: only `ATHENS-PLAN.md` was written. Babylon's last gate, a test on a real phone, is Sayed's.
