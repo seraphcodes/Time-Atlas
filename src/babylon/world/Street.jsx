@@ -7,7 +7,7 @@ import { useMemo } from 'react'
 import { batches, shade } from './build'
 import { MATS } from './materials'
 import { FARM, LITE, MERKES, POTTERS, QUAY, WATER_Y, addSolid, heightAt, rng } from './plan'
-import { door } from './mass'
+import { door, minus } from './mass'
 import { tuft, palm, plantMaterial } from './City'
 import { Many } from './many'
 
@@ -89,10 +89,12 @@ export function buildStreet() {
   // saw-tooth front
   for (let i = 0; i < 7; i++) { const a = x0 + ((x1 - x0) * i) / 7, c = x0 + ((x1 - x0) * (i + 1)) / 7; if (a < 491 && c > 489) continue; b.mud.quad([a, hy - 1, z1 + 0.02], [c, hy - 1, z1 + 0.45], [c, hy + h + 0.4, z1 + 0.45], [a, hy + h + 0.4, z1 + 0.02], W); b.mud.quad([c, hy - 1, z1 + 0.45], [c, hy - 1, z1], [c, hy + h + 0.4, z1], [c, hy + h + 0.4, z1 + 0.45], W); b.mud.tri([a, hy + h + 0.4, z1], [c, hy + h + 0.4, z1 + 0.45], [c, hy + h + 0.4, z1], W) }
   // roofs of palm beams, matting and mud, open over the court
+  const HATCH = [461.8, -240, 463.6, -231.6] // the stair comes out here
   for (const [a, p, c, q] of [[x0, z0, x1, e0], [x0, e1, x1, z1], [x0, e0, c0, e1], [c1, e0, x1, e1]]) {
-    b.mud.box(a, p, c, q, hy + h - 0.28, hy + h, '#CDB998', { top: '#C9B38E', faces: 'nsewt' }); b.plain.box(a + T, p + (p === z0 ? T : 0), c - T, q - (q === z1 ? T : 0), hy + h - 0.34, hy + h - 0.28, shade('#A88C5C', 0.6), { solid: false, faces: 'b' })
+    for (const s of minus([a, p, c, q], [HATCH])) { b.mud.box(...s, hy + h - 0.28, hy + h, '#CDB998', { top: '#C9B38E', faces: 'nsewt' }) }
+    for (const s of minus([a, p, c, q], [HATCH])) b.plain.box(...s, hy + h - 0.34, hy + h - 0.28, shade('#A88C5C', 0.6), { solid: false, faces: 'b' })
     const long = c - a > q - p
-    for (let k = (long ? a : p) + 0.8; k < (long ? c : q) - 0.5; k += 0.85) long ? b.wood.box(k - 0.09, p + 0.2, k + 0.09, q - 0.2, hy + h - 0.54, hy + h - 0.34, shade('#6B4B2C', 0.7), { solid: false, faces: 'bew' }) : b.wood.box(a + 0.2, k - 0.09, c - 0.2, k + 0.09, hy + h - 0.54, hy + h - 0.34, shade('#6B4B2C', 0.7), { solid: false, faces: 'bns' })
+    for (let k = (long ? a : p) + 0.8; k < (long ? c : q) - 0.5; k += 0.85) if (long && p === z0 && k < 464) continue; else long ? b.wood.box(k - 0.09, p + 0.2, k + 0.09, q - 0.2, hy + h - 0.54, hy + h - 0.34, shade('#6B4B2C', 0.7), { solid: false, faces: 'bew' }) : b.wood.box(a + 0.2, k - 0.09, c - 0.2, k + 0.09, hy + h - 0.54, hy + h - 0.34, shade('#6B4B2C', 0.7), { solid: false, faces: 'bns' })
   }
   // the street door: a wooden leaf standing open; lintel painted red against evil
   b.wood.box(489.2, z1 - 1.2, 489.3, z1 - 2.6, hy, hy + 2.4, '#5A3B22', { faces: 'nsewt' }); b.plain.cbox(490, hy + 2.5, z1 + 0.03, 1.9, 0.22, 0.1, '#7C2F2A')
@@ -145,10 +147,10 @@ export function buildStreet() {
   const g = rng(8)
   for (let i = 0; i < 10; i++) for (let j = 0; j < 3; j++) {
     const px = F.x0 + 6 + i * 21, pz = F.z0 + 8 + j * 72, kind = (i * 3 + j * 5) % 4
-    for (const [a, c, q, e] of [[px - 1, pz - 1, px + 20, pz - 0.2], [px - 1, pz - 1, px - 0.2, pz + 69]]) b.plain.box(a, c, q, e, 0, fy(px, pz) + 0.35, '#7C6546', N)
+    for (const [a, c, q, e] of [[px - 1, pz - 1, px + 20, pz - 0.2], [px - 1, pz - 1, px - 0.2, pz + 69]]) b.plain.box(a, c, q, e, 0, fy(px, pz) + 0.35, '#6A5C46', N)
     if (kind === 0) continue
     const n = LITE ? 90 : 430
-    for (let k = 0; k < n; k++) { const x = px + 1 + g() * 17, z = pz + 1 + g() * 65; plants.push([x, fy(x, z) - 0.03, z, 0.85 + g() * 0.5, (kind === 2 ? 0.7 : 1) * (0.8 + g() * 0.4), 0.85 + g() * 0.5, g() * 3, kind === 1 ? [0.95, 0.93, 0.85] : kind === 2 ? [0.62, 0.86, 0.5] : [0.92, 0.85, 0.72], 0]) }
+    for (let k = 0; k < n; k++) { const x = px + 1 + g() * 17, z = pz + 1 + g() * 65; plants.push([x, fy(x, z) - 0.03, z, 0.85 + g() * 0.5, (kind === 2 ? 0.7 : 1) * (0.8 + g() * 0.4), 0.85 + g() * 0.5, g() * 3, kind === 1 ? [0.95, 0.93, 0.85] : kind === 2 ? [0.60, 0.74, 0.52] : [0.92, 0.85, 0.72], 0]) }
   }
   // shadufs: a pole on a post with a bucket and a mud counterweight
   for (const [x, z] of [[-470, -1564], [-440, -1560], [-505, -1572]]) { const gy = fy(x, z); b.mud.cyl(x, gy - 0.3, z, 0.35, 0.28, 2.2, '#A08664', 7); const A = [x, gy + 1.95, z]; for (let k = 0; k < 14; k++) { const t = k / 13 - 0.32; b.wood.cbox(A[0], A[1] + t * 2.4, A[2] - t * 5.2, 0.1, 0.12, 0.45, '#7A5C3A') } b.mud.cbox(x, A[1] - 0.95, A[2] + 1.75, 0.6, 0.5, 0.6, '#8A7459'); b.plain.cbox(x, A[1] + 0.1, A[2] - 3.5, 0.03, 1.5, 0.03, '#CDB98C'); b.plain.lathe(x, A[1] - 0.3, A[2] - 3.5, BOWL, '#7F5B38', 7, 1.5) }

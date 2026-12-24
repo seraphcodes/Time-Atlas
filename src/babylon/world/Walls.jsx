@@ -162,8 +162,8 @@ function build() {
   b.mud.box(300, -742, 327, -729, 0, 25.5, MUD, { top: ROOF }); b.mud.box(347, -742, 372, -729, 0, 25.5, MUD, { top: ROOF })
   // moat quays: a baked-brick face where the city meets the water
   const g = MOAT.gap - 1
-  b.baked.box(700, z0 - g - 3, x1 + g + 3, z0 - g, -8, 3, BAKED); b.baked.box(x1 + g, z0 - g - 3, x1 + g + 3, z1 + g + 3, -8, 3, BAKED); b.baked.box(riverX(z1 + g, 1) - 2, z1 + g, x1 + g + 3, z1 + g + 3, -8, 3, BAKED)
-  b.baked.box(x0 - g - 3, z0 - g - 3, riverX(z0 - g, -1) + 2, z0 - g, -8, 3, BAKED); b.baked.box(x0 - g - 3, z0 - g - 3, x0 - g, z1 + g + 3, -8, 3, BAKED); b.baked.box(x0 - g - 3, z1 + g, riverX(z1 + g, -1) + 2, z1 + g + 3, -8, 3, BAKED)
+  b.baked.box(700, z0 - g - 3, x1 + g + 3, z0 - g, -8, 2.5, BAKED); b.baked.box(x1 + g, z0 - g - 3, x1 + g + 3, z1 + g + 3, -8, 2.5, BAKED); b.baked.box(riverX(z1 + g, 1) - 2, z1 + g, x1 + g + 3, z1 + g + 3, -8, 2.5, BAKED)
+  b.baked.box(x0 - g - 3, z0 - g - 3, riverX(z0 - g, -1) + 2, z0 - g, -8, 2.5, BAKED); b.baked.box(x0 - g - 3, z0 - g - 3, x0 - g, z1 + g + 3, -8, 2.5, BAKED); b.baked.box(x0 - g - 3, z1 + g, riverX(z1 + g, -1) + 2, z1 + g + 3, -8, 2.5, BAKED)
   // the Libil-hegalla canal: a narrow brick channel south of the palace
   const H = HEGALLA
   for (const k of [-1, 1]) b.baked.box(H.x0, H.z + k * (H.w / 2 + 0.6) - 0.6, H.x1, H.z + k * (H.w / 2 + 0.6) + 0.6, -5, 4.1, BAKED, { faces: 'nst', solid: true })

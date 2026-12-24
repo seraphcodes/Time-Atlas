@@ -163,6 +163,10 @@ const plantTex = (() => {
   return t
 })()
 export const plantMaterial = new THREE.MeshStandardMaterial({ map: plantTex, alphaTest: 0.42, vertexColors: true, roughness: 0.85, side: THREE.DoubleSide })
+// Leaves are lit the same from both sides, so the shaded half does not go black.
+plantMaterial.onBeforeCompile = (s) => {
+  s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
+}
 class Leafy {
   constructor() { this.pos = []; this.nrm = []; this.uv = []; this.col = [] }
   tri(P, N, U, C) { for (let i = 0; i < 3; i++) { this.pos.push(...P[i]); this.nrm.push(...N[i]); this.uv.push(...U[i]); this.col.push(...C) } }
@@ -198,7 +202,7 @@ export function palm(seed, near) {
     for (let k = 0; k < S; k++) for (const s of near ? [-1, 1] : [0]) {
       const u0 = k / S, u1 = (k + 1) / S, V = (s2) => 1 - (80 + s2 * 78) / 512, nn = [ca * 0.35, 0.9, sa * 0.35], N = [nn, nn, nn, nn]
       if (near) g.quad([P(k, 0, 0), P(k + 1, 0, 0), P(k + 1, s, 0.16), P(k, s, 0.16)], N, [[u0, V(0)], [u1, V(0)], [u1, V(s)], [u0, V(s)]], col)
-      else g.quad([P(k, -1, 0.1), P(k + 1, -1, 0.1), P(k + 1, 1, 0.1), P(k, 1, 0.1)], N, [[u0, V(-1)], [u1, V(-1)], [u1, V(1)], [u0, V(1)]], [col[0] * 1.5, col[1] * 1.45, col[2] * 1.4])
+      else g.quad([P(k, -1, 0.1), P(k + 1, -1, 0.1), P(k + 1, 1, 0.1), P(k, 1, 0.1)], N, [[u0, V(-1)], [u1, V(-1)], [u1, V(1)], [u0, V(1)]], [col[0] * 1.15, col[1] * 1.12, col[2] * 1.1])
     }
   }
   if (near) for (let i = 0; i < 5; i++) {
@@ -212,7 +216,7 @@ export function tuft(kind, h, w) {
   const g = new Leafy(), u = kind === 'reed' ? [0.02, 0.48] : [0.52, 0.99], v = [1 - 424 / 512, 1 - 170 / 512]
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI, c = (Math.cos(a) * w) / 2, s = (Math.sin(a) * w) / 2, N = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]]
-    g.quad([[-c, 0, -s], [c, 0, s], [c, h, s], [-c, h, -s]], N, [[u[0], v[0]], [u[1], v[0]], [u[1], v[1]], [u[0], v[1]]], kind === 'reed' ? [0.62, 0.70, 0.42] : [1.12, 1.06, 0.80])
+    g.quad([[-c, 0, -s], [c, 0, s], [c, h, s], [-c, h, -s]], N, [[u[0], v[0]], [u[1], v[0]], [u[1], v[1]], [u[0], v[1]]], kind === 'reed' ? [0.62, 0.70, 0.42] : [0.82, 0.78, 0.62])
   }
   return g.geometry()
 }

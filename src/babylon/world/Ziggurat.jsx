@@ -32,7 +32,7 @@ function ziggurat(b, s) {
     for (const [x0, z0, x1, z1] of [[-r - e, -r - e, r + e, -r + 0.3], [-r - e, r - 0.3, r + e, r + e], [-r - e, -r, -r + 0.3, r], [r - 0.3, -r, r + e, r]]) {
       const gap = i === 0 && z0 === r - 0.3 // the stairs arrive in the middle of the south side
       if (gap) {
-        b.baked.box(x0, z0, -10.5, z1, t - 1.2, t + 1.1, col); b.baked.box(10.5, z0, x1, z1, t - 1.2, t + 1.1, col); b.baked.box(-10.5, z0, 10.5, z1, t - 1.2, t, col)
+        b.baked.box(x0, z0, -10.5, z1, t - 1.2, t + 1.1, col); b.baked.box(10.5, z0, x1, z1, t - 1.2, t + 1.1, col); b.baked.box(-10.5, z0, 10.5, z1, t - 1.2, t, col, { solid: false })
       } else b.baked.box(x0, z0, x1, z1, t - (i < 2 ? 1.2 : 0.6), t + 1.1, col)
     }
     y += h
