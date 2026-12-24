@@ -52,9 +52,9 @@ function side(b, axis, a0, a1, c, out, gates) {
     for (const [v0, v1, top] of [[c - out * 1.5, c + out * 6.5, 17], [c + out * 13.7, c + out * 18, 11.5]])
       b.mud.archWall(axis, g - 2.4, g + 2.4, Math.min(v0, v1), Math.max(v0, v1), yg, top, g, 4.4, top === 17 ? 8 : 6.5, MUD, { top: ROOF, seg: 12 })
     // the causeway over the moat
-    const mv = c + out * (MOAT.gap - 6), mw = c + out * (MOAT.gap + MOAT.w + 6)
-    P(g - 5, g + 5, mv, mw, -8, 2.6, BAKED)
-    for (const k of [-1, 1]) P(g + k * 5 - 0.3, g + k * 5 + 0.3, mv, mw, 2.6, 3.5, BAKED)
+    const mv = c + out * 18, mw = c + out * (MOAT.gap + MOAT.w + 6)
+    P(g - 5, g + 5, mv, mw, -8, 1.85, BAKED)
+    for (const k of [-1, 1]) P(g + k * 5 - 0.3, g + k * 5 + 0.3, mv, mw, 1.8, 2.75, BAKED)
   }
   // baked-brick quay along the inside of the moat
 }

@@ -389,4 +389,5 @@ if (typeof window !== 'undefined') {
   window.__orbit = orbit
   window.__walk = walk
   window.__sun = sun
+  window.__plan = { floorAt, blocked, groundAt }
 }

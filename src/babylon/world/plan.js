@@ -117,6 +117,8 @@ export const STREETS = [
   { name: 'road north', pts: [[337, -940], [400, -1300], [900, -2100], [1100, -2700]], w: 9 },
   { name: 'road east', pts: [[1520, -230], [2200, -420], [3000, -560]], w: 8 },
   { name: 'road south', pts: [[372, 1190], [430, 1700], [330, 2540]], w: 8 },
+  { name: 'Processional Way', pts: [[337, -690], [337, 212]], w: 25 },
+  { name: 'bridge street', pts: [[337, 212], [-170, 212]], w: 20 },
 ]
 export function streetEdge(x, z) {
   let d = 1e9

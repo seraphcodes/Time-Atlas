@@ -144,11 +144,15 @@ function layOut() {
     grove(c.pts[i][0] + (c.pts[i + 1][0] - c.pts[i][0]) * t + s * 55, c.pts[i][1] + (c.pts[i + 1][1] - c.pts[i][1]) * t, 50 + r() * 40, 24)
   }
   grove(-980, -1320, 200, 420); grove(-420, -1130, 130, 210); grove(-1420, -1500, 170, 260); grove(-640, -1700, 150, 220); grove(980, -1180, 200, 190); grove(620, -1290, 120, 90); grove(-760, -1010, 120, 90); grove(-1220, -1800, 170, 120)
+  // round the citadel, along the moat and beside the road to the north
+  grove(120, -1090, 130, 90); grove(-150, -960, 60, 34); grove(560, -1110, 150, 130); grove(860, -960, 130, 110); grove(1220, -980, 190, 170); grove(200, -1290, 160, 150); grove(-1150, -960, 160, 130)
+  for (let z = -990; z > -2050; z -= 11) for (const s of [-1, 1]) { const f = clampT((-940 - z) / 360), x = z > -1300 ? 337 + 63 * f : 400 + ((-1300 - z) / 800) * 500; if (r() < 0.8) palms.push([x + s * (12 + r() * 3), heightAt(x + s * 13, z) - 0.1, z, 0.85 + r() * 0.35]) }
   // palms inside the city along the river wall
   for (let z = 440; z < 1040; z += 16) { const x = riverXAt(z) + 30 + r() * 10; if (r() < 0.6) palms.push([x, heightAt(x, z), z, 0.85 + r() * 0.3]) }
   for (const [x, z] of [[-70, -200], [-60, -170], [200, -206], [214, -28], [208, 14], [-72, 60], [-68, 96], [196, 184], [320, -470], [300, -480]]) palms.push([x, heightAt(x, z), z, 0.95])
   return { houses, palms }
 }
+const clampT = (t) => Math.min(1, Math.max(0, t))
 const riverXAt = (z) => { for (let x = -120; x > -300; x -= 2) if (riverEdge(x, z) < 1) return x; return -170 }
 
 // ---------- plants ----------
@@ -194,7 +198,7 @@ export function palm(seed, near) {
     for (let k = 0; k < S; k++) for (const s of near ? [-1, 1] : [0]) {
       const u0 = k / S, u1 = (k + 1) / S, V = (s2) => 1 - (80 + s2 * 78) / 512, nn = [ca * 0.35, 0.9, sa * 0.35], N = [nn, nn, nn, nn]
       if (near) g.quad([P(k, 0, 0), P(k + 1, 0, 0), P(k + 1, s, 0.16), P(k, s, 0.16)], N, [[u0, V(0)], [u1, V(0)], [u1, V(s)], [u0, V(s)]], col)
-      else g.quad([P(k, -1, 0.1), P(k + 1, -1, 0.1), P(k + 1, 1, 0.1), P(k, 1, 0.1)], N, [[u0, V(-1)], [u1, V(-1)], [u1, V(1)], [u0, V(1)]], [col[0] * 1.05, col[1] * 1.05, col[2] * 1.05])
+      else g.quad([P(k, -1, 0.1), P(k + 1, -1, 0.1), P(k + 1, 1, 0.1), P(k, 1, 0.1)], N, [[u0, V(-1)], [u1, V(-1)], [u1, V(1)], [u0, V(1)]], [col[0] * 1.5, col[1] * 1.45, col[2] * 1.4])
     }
   }
   if (near) for (let i = 0; i < 5; i++) {

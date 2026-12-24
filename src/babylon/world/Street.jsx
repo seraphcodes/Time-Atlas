@@ -46,6 +46,7 @@ export function buildStreet() {
   const stalls = []
   for (let i = 0; i < 24; i++) {
     const north = i % 2 === 0, x = 380 + Math.floor(i / 2) * 15 + r() * 4, z = north ? -201 + r() * 1.2 : -183.5 - r() * 1.2
+    if (north && Math.abs(x - 490) < 5) continue // keep the house door free
     const [kind, cols] = goods[i % goods.length], w = 3.4 + r() * 1.4, d = 2.6
     awning(x, y, z, w, d, 2.35 + r() * 0.3, pick(['#CBB079', '#BFA36C', '#D2BC8C', '#8A3A30', '#3C5876', '#D9CDB2']))
     mat(x, y, z, w - 0.4, d - 0.3)

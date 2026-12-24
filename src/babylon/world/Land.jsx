@@ -125,7 +125,12 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
     // inside or outside the inner walls
     float city = smoothstep(-34.0, -6.0, vInfo.z);
     float skirts = smoothstep(-200.0, -40.0, vInfo.z);
-    vec3 col = mix(mix(field, dirt, skirts * 0.6), dirt, city);
+    // bare trodden ground round the citadel and beside the roads
+    vec2 cq = abs(P - vec2(300.0, -870.0)) - vec2(380.0, 140.0);
+    float worn = 1.0 - smoothstep(0.0, 130.0, max(cq.x, cq.y) + 70.0 * (n1 - 0.5));
+    worn = max(worn, 0.85 * (1.0 - smoothstep(2.0, 26.0, vInfo.y + 16.0 * (n2 - 0.5))));
+    if (uNow > 0.5) worn = 0.0;
+    vec3 col = mix(mix(field, dirt, max(skirts * 0.6, worn * 0.92)), dirt, city);
     // green and dark near water, wet mud at the edge
     float wd = vInfo.x;
     float bank = (1.0 - smoothstep(8.0, 70.0, wd + 26.0 * (n1 - 0.5))) * (1.0 - city * 0.55);

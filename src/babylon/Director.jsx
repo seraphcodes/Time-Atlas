@@ -40,7 +40,7 @@ function projectMarkers(camera, size, t, orbiting) {
     }
     const dist = camera.position.distanceTo(markerPos[i])
     // standing in a street, only what is near (or the street's own places) is labelled
-    const wanted = orbiting ? dist < (walk.path ? Math.min(m.range, m.near || 120) : m.range) : JOURNEY_MARKERS.has(m.id) && t > 3.0 && t < ORBIT_FROM + 0.05
+    const wanted = orbiting ? dist < (walk.path ? Math.min(m.range, m.near || 120) : camera.position.y - groundAt(camera.position.x, camera.position.z) < 26 ? Math.min(m.range, (m.near || 120) * 1.6) : m.range) : JOURNEY_MARKERS.has(m.id) && t > 3.0 && t < ORBIT_FROM + 0.05
     slot.wanted = orbiting || wanted
     if (!wanted) {
       slot.on = false
