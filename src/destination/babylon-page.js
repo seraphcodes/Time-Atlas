@@ -22,7 +22,7 @@ export const intro = {
 export const stops = [
   {
     title: 'Over the river',
-    text: 'You begin on the Euphrates at sunrise, with the ziggurat black against the light, then rise over the roofs. The river runs through the middle of the city, between double walls and a moat about 80 metres wide.',
+    text: 'You begin on the Euphrates at sunrise, with the ziggurat dark against the light, then rise over the roofs. The river runs through the middle of the city, between double walls and a moat about 80 metres wide.',
     marks: [['documented', 'Walls, moat and the old course of the river'], ['invented', 'The fields and every ordinary house']],
   },
   {
