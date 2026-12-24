@@ -36,10 +36,14 @@ function houseShapes(p, far) {
       for (const [x, z, s] of [[(x0 * 2 + x1) / 3, z0, 'n'], [(x0 + 2 * x1) / 3, z0, 'n'], [(x0 + x1) / 2, z1, 's'], [x0, (z0 + z1) / 2, 'w'], [x1, (z0 + z1) / 2, 'e']]) for (const y of up ? [2.0, 3.9] : [2.05]) { const w = 0.34, d = 0.03; if (s === 'n' || s === 's') { const c = s === 'n' ? -1 : 1; b.box(x - w, z, x + w, z + c * d, y, y + 0.6, DK, { solid: false, faces: 'nsewt' }); b.box(x - w - 0.09, z, x + w + 0.09, z + c * 0.07, y + 0.6, y + 0.7, WD, { solid: false, faces: 'nsewtb' }) } else { const c = s === 'w' ? -1 : 1; b.box(x, z - w, x + c * d, z + w, y, y + 0.6, DK, { solid: false, faces: 'nsewt' }); b.box(x, z - w - 0.09, x + c * 0.07, z + w + 0.09, y + 0.6, y + 0.7, WD, { solid: false, faces: 'nsewtb' }) } }
     }
   }
-  for (const [x0, z0, x1, z1, h] of p.walls) { b.box(x0, z0, x1, z1, far ? -2.5 : -3.2, h, W1, { solid: false, faces: 'nsewt' }); t.gable(x0 - 0.12, z0 - 0.12, x1 + 0.12, z1 + 0.12, h, 0.2, x1 - x0 > z1 - z0 ? 'x' : 'z', T2, { thick: 0.08 }) }
+  for (const [x0, z0, x1, z1, h] of p.walls) { if (!far) b.box(x0 - 0.04, z0 - 0.04, x1 + 0.04, z1 + 0.04, -3.2, 0.7, ST, { solid: false, faces: 'nsewt' }); b.box(x0, z0, x1, z1, far ? -2.5 : -3.2, h, W1, { solid: false, faces: 'nsewt' }); t.gable(x0 - 0.12, z0 - 0.12, x1 + 0.12, z1 + 0.12, h, 0.2, x1 - x0 > z1 - z0 ? 'x' : 'z', T2, { thick: 0.08 }) }
   const [dx, dz] = p.door
   b.box(dx - 0.62, dz, dx + 0.62, dz + 0.05, 0, 2.05, [0.17, 0.095, 0.05], { solid: false, faces: 'sewt' })
   if (!far) { b.box(dx - 0.78, dz, dx + 0.78, dz + 0.1, 2.05, 2.22, WD, { solid: false, faces: 'sewtb' }); b.box(dx - 0.9, dz, dx + 0.9, dz + 0.5, -2, 0.1, ST, { solid: false }); for (let i = 0; i < 6; i++) b.cbox(dx - 0.5 + (i % 2), 0.4 + Math.floor(i / 2) * 0.6, dz + 0.06, 0.05, 0.05, 0.03, [0.3, 0.2, 0.09]) }
+  if (!far) { // by the door: a stone bench, a water jar, sometimes a herm
+    b.box(dx + 1.15, dz, dx + 2.45, dz + 0.42, -1.5, 0.46, ST, { solid: false }); b.cyl(dx - 1.25, 0, dz + 0.32, 0.12, 0.23, 0.42, [0.46, 0.225, 0.13], 9, { cap: false }); b.cyl(dx - 1.25, 0.42, dz + 0.32, 0.23, 0.08, 0.24, [0.46, 0.225, 0.13], 9, { cap: false }); b.cyl(dx - 1.25, 0.66, dz + 0.32, 0.09, 0.11, 0.07, [0.46, 0.225, 0.13], 9, { top: DK })
+    if (Math.abs(p.rooms.length * 7 + dx) % 2 < 1) { b.box(dx - 2.1, dz + 0.12, dx - 1.88, dz + 0.34, -1, 1.22, [0.9, 0.9, 0.92], { solid: false }); b.cyl(dx - 1.99, 1.22, dz + 0.23, 0.07, 0.1, 0.13, [0.9, 0.9, 0.92], 7); b.cyl(dx - 1.99, 1.35, dz + 0.23, 0.1, 0.06, 0.13, [0.55, 0.36, 0.22], 7) }
+  }
   if (p.porch && !far) { const [x0, z0, x1, z1] = p.porch; t.shed(x0, z0, x1, z1, 2.5, 3.0, 'n', T2, { thick: 0.1 }); for (let i = 0; i < 3; i++) b.cyl(x0 + 0.3 + ((x1 - x0 - 0.6) * i) / 2, 0, z1 - 0.2, 0.11, 0.09, 2.45, WD, 6) }
   // the floor of the court
   b.box(-6.2, -6.2, 6.2, 6.2, -2.6, 0.03, ST, { solid: false, faces: 't' })

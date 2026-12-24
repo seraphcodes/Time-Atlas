@@ -1,6 +1,6 @@
 # Quality report: Athens (24 Dec 2026)
 
-Tested in headless Chrome with software graphics. **No real phone, no real graphics card, and nobody has listened to the sound.**
+Tested in headless Chrome with software graphics. The preview was also opened in Chrome on Sayed's laptop: flight, Athena, Agora and Pnyx loaded and moved there, but frames per second were not measured. **No real phone was used, and nobody has listened to the sound.**
 
 | Test | Result |
 |---|---|

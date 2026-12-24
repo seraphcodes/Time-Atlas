@@ -108,6 +108,8 @@ if (flr) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55, 0.47, 0.35), 0.45 *
 // Lime plaster over mudbrick: town houses. Rubble or stone socle at the foot is
 // given by its own shapes. Where plaster has fallen, bricks of 45 x 10 cm show.
 export const plaster = surface({ roughness: 0.96 }, {
+  // the stone footing of town houses is marked by its vertex colour (see City.jsx)
+  vertexPars: 'varying float vSt;', vertexMain: 'vSt = 1.0 - step(0.012, abs(color.r - 0.62));', pars: 'varying float vSt;',
   color: /* glsl */ `${FW}
 float hand = fbm(q * vec2(0.9, 1.5)), big = fbm(q * 0.16 + 3.0);
 diffuseColor.rgb *= 0.86 + 0.24 * big;
@@ -117,8 +119,12 @@ if (!flr) diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.76,
 float bare = flr ? 0.0 : smoothstep(0.62, 0.66, fbm(q * 0.5 + 31.0)) * smoothstep(0.42, 0.55, big);
 vec3 mb = bricks(q, vec2(0.45, 0.11)); float mj = 1.0 - smoothstep(0.004, 0.018, mb.x);
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.30, 0.195) * (0.8 + 0.3 * hash21(mb.yz)) * (1.0 - 0.35 * mj * nr), bare * fa);
-diffuseColor.rgb *= mix(1.0, 0.94 + 0.12 * vnoise(q * 34.0), nr);`,
-  normal: 'normal = bumpN(normal, hand * 0.02 * md + vnoise(q * 25.0) * 0.0018 * nr - bare * nr * (0.008 + 0.01 * mj));',
+diffuseColor.rgb *= mix(1.0, 0.94 + 0.12 * vnoise(q * 34.0), nr);
+vec2 rq = q + 0.10 * (vec2(vnoise(q * 2.3), vnoise(q * 2.3 + 9.0)) - 0.5); vec3 rb = bricks(rq, vec2(0.52, 0.255)); float rj = 1.0 - smoothstep(0.008, 0.035 + fw, rb.x), rid = hash21(rb.yz + 4.0);
+vec3 rub = mix(vec3(0.36, 0.305, 0.225), vec3(0.54, 0.475, 0.37), rid) * (0.78 + 0.4 * vnoise(q * 9.0)) * (1.0 - 0.5 * rj);
+if (flr) rub = vec3(0.46, 0.38, 0.27) * (0.8 + 0.3 * hand);
+diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.44, 0.385, 0.295), rub, md), vSt);`,
+  normal: 'normal = bumpN(normal, hand * 0.02 * md + vnoise(q * 25.0) * 0.0018 * nr - bare * nr * (0.008 + 0.01 * mj) * (1.0 - vSt) + vSt * md * (0.010 * rid - 0.014 * rj));',
 })
 // Roof tiles: rows of pans with cover tiles over the joints, laid down the slope.
 const tilesOf = (w, l, o = {}) => surface({ roughness: o.rough ?? 0.92 }, {

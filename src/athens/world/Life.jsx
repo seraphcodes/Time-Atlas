@@ -111,7 +111,7 @@ function cast() {
   for (const [x, z, a, k] of [[-346, -478, 1, 'donkey'], [-286, -440, 2, 'donkey'], [-268, -372, 0.4, 'ox'], [-240, -442, 3, 'donkey'], [-330, -300, 2, 'dog'], [-362, -396, 0.7, 'dog'], [-306, -446, 4, 'dog'], [-296, -482, 2.2, 'horse']]) stand(k, x, z, a); for (let i = 0; i < 10; i++) stand('goat', -236 + r() * 7, -452 + r() * 6, r() * 6.28)
 
   // ---------- streets ----------
-  STREETS.slice(1).forEach((s, i) => walk(new Path(s.pts, s.w * 0.34), [...crowd, 'donkey'], [30, 26, 40][i] || 13))
+  STREETS.slice(1).forEach((s, i) => walk(new Path(s.pts, s.w * 0.34), [...crowd, 'donkey'], [34, 30, 44][i] || 20))
   // ---------- the house ----------
   put(HOUSE, 'woman', -8.6, -6.2, 180); put(HOUSE, 'seatedwoman', -8.2, -5.4, 100, { h: 0.12 }); put(HOUSE, 'seatedwoman', -6.5, -4.9, -40, { h: 0.12 }); put(HOUSE, 'woman', -5.4, -6.1, 180); put(HOUSE, 'matron', -7.2, -3.9, 160); put(HOUSE, 'seatedwoman', -1.2, -5.2, 90, { h: 0.12 }); put(HOUSE, 'woman', 5.4, -6.6, 180); put(HOUSE, 'hydria', -1.4, 4.2, -100); put(HOUSE, 'child', 2.6, 1.6, 200); put(HOUSE, 'child', 3.4, 2.2, 250); put(HOUSE, 'citizen', 1.05, 1.9, 0); put(HOUSE, 'worker', -7.0, 5.6, 200); put(HOUSE, 'donkey', -7.6, 6.2, 90); put(HOUSE, 'dog', 0.4, 6.4, 30)
   // ---------- potters ----------
