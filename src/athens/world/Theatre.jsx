@@ -25,7 +25,7 @@ export function benches() { // [x, y, z, facing] for spectators
   return out
 }
 function build() {
-  const q = pile('lime', 'wood', 'plain', 'marble', 'tiles', 'plaster', 'cloth', 'paint', 'gold', 'plaster', 'bronze', 'sway'), cols = [], st = {}, r = rng(17)
+  const q = pile('lime', 'wood', 'plain', 'marble', 'tiles', 'plaster', 'cloth', 'paint', 'gold', 'plaster', 'bronze', 'sway', 'earth'), cols = [], st = {}, r = rng(17)
   const put = (name, mat, a) => { const k = name + mat; (st[k] ||= { name, material: { paint: paintedStatue, stone: stoneStatue }[mat], at: [], range: 260 }).at.push(a) }
   for (const [deg, , w] of BANKS) inFrame(benchFrame(deg), () => {
     for (let i = 0; i < ROWS; i++) {
@@ -39,7 +39,7 @@ function build() {
   })
   inFrame(T, () => {
     // the dancing floor: beaten earth, roughly rectangular; altar of Dionysos in the middle; seats of honour
-    q.plain.box(-13, -12.5, 13, 9.4, -0.02, 0.03, '#B79F78', { solid: false, faces: 't' }); q.lime.cyl(0, 0, 0, 0.75, 0.62, 0.85, '#CDBB95', 14, { solid: true }); q.lime.cyl(0, 0.85, 0, 0.8, 0.8, 0.12, '#D9CBA9', 14)
+    q.earth.box(-13, -12.5, 13, 9.4, -0.02, 0.03, '#B79F78', { solid: false, faces: 't' }); q.lime.cyl(0, 0, 0, 0.75, 0.62, 0.85, '#CDBB95', 14, { solid: true }); q.lime.cyl(0, 0.85, 0, 0.8, 0.8, 0.12, '#D9CBA9', 14)
     for (let i = 0; i < 13; i++) if (i !== 6) { const x = -7.2 + i * 1.2; q.wood.box(x - 0.36, -14.5, x + 0.36, -14.0, 0, 0.46, '#7A4E2C'); q.wood.box(x - 0.36, -14.6, x + 0.36, -14.5, 0.46, 1.05, '#7A4E2C', { solid: false }) }
     // the wooden stage building: painted panels, a wide middle door, a flat roof for gods to speak from
     const h = 4.0, z0 = 9.6, z1 = 14.0, g = 11.5

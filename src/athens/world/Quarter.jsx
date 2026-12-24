@@ -37,8 +37,8 @@ function loom(q, x, z, axis = 'x') {
 function familyHouse(q, put) {
   inFrame(HOUSE, () => {
     const h = 3.0, r = rng(20)
-    q.lime.box(-10.3, -8.8, 10.3, 8.8, -4, 0.0, '#B8A88A', { solid: true }); q.plain.box(-10, -8.5, 10, 8.5, 0, 0.02, '#A89474', { solid: false, faces: 't' })
-    q.lime.box(-4, 0, 4.9, 6.9, 0.0, 0.035, '#B9AA8C', { solid: false, faces: 't' }) // paved court
+    q.lime.box(-10.3, -8.8, 10.3, 8.8, -4, 0.0, '#B8A88A', { solid: true }); q.earth.box(-10, -8.5, 10, 8.5, 0, 0.02, '#A89474', { solid: false, faces: 't' })
+    q.lime.box(-4, 0, 4.9, 6.9, 0.0, 0.035, '#A89C84', { solid: false, faces: 't' }) // paved court
     // outer walls; the street is towards +z
     wall(q, 'x', 8.3, -10, 10, h, [[-1.7, -0.3, 2.2]]); wall(q, 'x', -8.3, -10, 10, 5.7); wall(q, 'z', -9.8, -8.3, 8.3, 5.7 - 2.7); wall(q, 'z', 9.8, -8.3, 8.3, h); q.plaster.box(-10.02, -8.5, -9.58, -2.6, 3, 5.7, WALL, { faces: 'nsewt' }); q.plaster.box(9.58, -8.5, 10.02, -2.6, 3, 5.7, WALL, { faces: 'nsewt' })
     // north range: loom room, hearth room, bath and kitchen; bedrooms above
@@ -89,7 +89,7 @@ function kiln(q, x, z, s, open) {
 function pottery(q) {
   inFrame(KERAMEIKOS, () => {
     const r = rng(31), h = 3.1
-    q.lime.box(-17, -14.5, 17, 14.5, -3, 0, '#A89474', { solid: true }); q.plain.box(-16.8, -14.3, 16.8, 14.3, 0, 0.02, '#A08765', { solid: false, faces: 't' })
+    q.lime.box(-17, -14.5, 17, 14.5, -3, 0, '#A89474', { solid: true }); q.earth.box(-16.8, -14.3, 16.8, 14.3, 0, 0.02, '#A08765', { solid: false, faces: 't' })
     wall(q, 'x', -14, -16.6, 16.6, 2.4); wall(q, 'z', -16.4, -14, 14, 2.4); wall(q, 'z', 16.4, -14, 14, h); wall(q, 'x', 14, -16.6, 2.2, 2.4, [[-8, -5.6, 2.3]]); wall(q, 'x', 14, 2.2, 16.6, h, [[4.2, 7.6, 2.3, 0.85], [9.0, 10.0, 2.2], [11.4, 14.8, 2.3, 0.85]])
     // 1 clay: heap, soaking tanks, settling basins
     for (let i = 0; i < 46; i++) { const a = r() * 6.28, d = r() ** 0.7 * 2.1; q.plain.cbox(-13.4 + Math.cos(a) * d, 0, 9.8 + Math.sin(a) * d * 0.8, 0.5 + r() * 0.5, Math.max(0.12, 1.15 - d * 0.5) * (0.6 + r() * 0.6), 0.5 + r() * 0.5, shade('#A9623E', 0.8 + r() * 0.4)) } addSolid(-15, 8.6, -11.9, 11, 0, 1)
@@ -114,7 +114,7 @@ function pottery(q) {
 
 function yards(q, put) {
   inFrame(SCULPTOR, () => { // marble workers
-    const r = rng(12); q.lime.box(-9.8, -8.8, 9.8, 8.8, -4, 0, '#A89474', { solid: true }); q.plain.box(-9.6, -8.6, 9.6, 8.6, 0, 0.02, '#C2B79F', { solid: false, faces: 't' })
+    const r = rng(12); q.lime.box(-9.8, -8.8, 9.8, 8.8, -4, 0, '#A89474', { solid: true }); q.earth.box(-9.6, -8.6, 9.6, 8.6, 0, 0.02, '#C2B79F', { solid: false, faces: 't' })
     wall(q, 'x', -8.4, -9.6, 9.6, 3.2); wall(q, 'z', -9.4, -8.4, 8.4, 3.0); wall(q, 'z', 9.4, -8.4, 8.4, 3.0); wall(q, 'x', 8.4, -9.6, 9.6, 2.6, [[-3.4, 3.4, 3]]); for (const x of [-6, 0, 6]) q.wood.cyl(x, 0, -2.6, 0.14, 0.12, 3.0, WOODC, 8, { solid: true }); q.tiles.shed(-9.9, -8.9, 9.9, -2.0, 3.0, 4.4, 'n', TILE)
     const wk = (n, x, z, s, y, m = 'stone') => { q.wood.box(x - 0.6, z - 0.5, x + 0.6, z + 0.5, 0, y, '#7A4E2C'); put(n, m, placeStatue(x, y, z, s, 0)) }
     wk('stand_f', -6.6, -5.6, 1.15, 0.45); wk('fight_m', -2.6, -5.8, 1.1, 0.4); wk('sit_f', 1.8, -5.4, 1.15, 0.35); wk('stride_f', 6.4, -5.8, 1.05, 0.4, 'paint'); q.marble.box(3.6, 2.2, 5.0, 3.4, 0, 2.1, '#E2D6BF'); put('stand_f', 'stone', { ...placeStatue(4.3, 1.45, 2.95, 1.0, 0) }); wk('horsehead', -7.4, 2.6, 1.5, 0.3)
@@ -122,7 +122,7 @@ function yards(q, put) {
     for (let i = 0; i < 130; i++) { const a = r() * 6.28, d = r() ** 0.6 * 3; q.marble.cbox(3.6 + Math.cos(a) * d, 0.0, 3.2 + Math.sin(a) * d, 0.04 + r() * 0.14, 0.03 + r() * 0.05, 0.04 + r() * 0.12, PENTELIC) } for (let i = 0; i < 7; i++) q.marble.cbox(-6 + i * 1.3, 0, 6.6 + (i % 2) * 0.5, 0.9, 0.4 + r() * 0.5, 0.6, '#E2D6BF', { solid: true }); q.wood.box(-3.4, -8.0, 0.4, -7.5, 0.8, 0.86, '#8A6238', { solid: false, faces: 'nsewtb' }); for (let i = 0; i < 12; i++) q.bronze.beam([-3.2 + i * 0.29, 0.88, -7.95], [-3.18 + i * 0.29, 0.88, -7.65], 0.03, 0.03, ['#6A6258', '#8E6A3C'][i % 2])
   })
   inFrame(FOUNDRY, () => { // bronze casters
-    const r = rng(14); q.lime.box(-9.8, -8.8, 9.8, 8.8, -4, 0, '#8E7B60', { solid: true }); q.plain.box(-9.6, -8.6, 9.6, 8.6, 0, 0.02, '#7D6A50', { solid: false, faces: 't' })
+    const r = rng(14); q.lime.box(-9.8, -8.8, 9.8, 8.8, -4, 0, '#8E7B60', { solid: true }); q.earth.box(-9.6, -8.6, 9.6, 8.6, 0, 0.02, '#7D6A50', { solid: false, faces: 't' })
     wall(q, 'x', -8.4, -9.6, 9.6, 3.2); wall(q, 'z', -9.4, -8.4, 8.4, 3.0); wall(q, 'z', 9.4, -8.4, 8.4, 3.0); wall(q, 'x', 8.4, -9.6, 9.6, 2.6, [[1, 7, 3]]); for (const x of [-6, 0, 6]) q.wood.cyl(x, 0, -1.6, 0.14, 0.12, 3.3, WOODC, 8, { solid: true }); q.tiles.shed(-9.9, -8.9, 9.9, -1.0, 3.2, 4.6, 'n', TILE2)
     // shaft furnace with bellows, casting pit with a leg mould, finished pieces
     q.plaster.cyl(-4.5, 0, -5.6, 0.85, 0.55, 2.2, '#8E5A40', 14, { solid: true, top: '#120D0A' }); q.glow.box(-4.78, -4.86, -4.22, -4.8, 0.1, 0.62, '#FF7A28', { solid: false, faces: 's' }); for (const s of [-1, 1]) { q.cloth.cyl(-4.5 + s * 1.25, 0.12, -6.2, 0.32, 0.26, 0.5, '#6B4426', 10); q.wood.beam([-4.5 + s * 1.25, 0.3, -6.1], [-4.5 + s * 0.5, 0.3, -5.8], 0.1, 0.1, '#8E5A40') }
@@ -131,7 +131,7 @@ function yards(q, put) {
     q.lime.box(-1.0, 1.2, 0.0, 1.9, 0, 0.55, '#8E877A'); q.bronze.cbox(-0.5, 0.55, 1.55, 0.3, 0.14, 0.24, '#6A6258'); for (let i = 0; i < 40; i++) q.plain.cbox(-8.6 + r() * 2, 0, -3.4 + r() * 2, 0.12, 0.05 + r() * 0.5, 0.12, '#1E1A16'); for (let i = 0; i < 6; i++) q.bronze.cyl(7.4 + (i % 2) * 0.7, 0.02 + (i >> 1) * 0.05, 1 + (i >> 1) * 0.1, 0.45, 0.42, 0.04, '#B9853B', 16)
   })
   inFrame(TAVERN, () => { // a wine shop
-    const r = rng(15); q.lime.box(-7.8, -7.8, 7.8, 7.8, -4, 0, '#A89474', { solid: true }); q.plain.box(-7.6, -7.6, 7.6, 7.6, 0, 0.02, '#A89474', { solid: false, faces: 't' })
+    const r = rng(15); q.lime.box(-7.8, -7.8, 7.8, 7.8, -4, 0, '#A89474', { solid: true }); q.earth.box(-7.6, -7.6, 7.6, 7.6, 0, 0.02, '#A89474', { solid: false, faces: 't' })
     wall(q, 'x', -7.4, -7.6, 7.6, 3.0); wall(q, 'z', -7.4, -7.4, 7.4, 3.0); wall(q, 'z', 7.4, -7.4, 7.4, 3.0); wall(q, 'x', 0.2, -7.6, 7.6, 3.0, [[-6, -2.2, 2.3, 0.9], [-1.2, 0, 2.15], [2, 5.6, 2.3, 0.9]], { col: IN }); q.tiles.gable(-8, -8, 8, 0.7, 3.0, 1.4, 'x', TILE, { gable: WALL, gableTo: q.plaster }); wall(q, 'x', 7.4, -7.6, -3, 1.2); wall(q, 'x', 7.4, 3, 7.6, 1.2)
     for (let i = 0; i < 24; i++) pot(q.plain, -6.8 + (i % 12) * 0.56, 0, -6.8 + Math.floor(i / 12) * 0.55, 'store', 1.05, 3); for (const x of [-4.1, 3.8]) { q.wood.box(x - 1.9, -0.2, x + 1.9, 0.75, 0.9, 0.97, '#7A4E2C', { solid: false, faces: 'nsewtb' }); for (let i = 0; i < 5; i++) pot(q.plain, x - 1.4 + i * 0.7, 0.97, 0.45, ['jug', 'cup', 'cup', 'jug', 'krater'][i], 0.95, 2) }
     for (const [x, z] of [[-4.4, 3.8], [0.6, 4.6], [4.8, 3.6]]) { tableLow(q, x, z, 1.2, 0.7, 0.6); addSolid(x - 0.6, z - 0.35, x + 0.6, z + 0.35, 0, 0.65); pot(q.plain, x - 0.3, 0.65, z, 'jug', 0.9, 2); pot(q.plain, x + 0.25, 0.65, z + 0.1, 'cup', 0.9, 2); for (const s of [-1, 1]) q.wood.box(x - 0.7, z + s * 0.85 - 0.16, x + 0.7, z + s * 0.85 + 0.16, 0.38, 0.44, '#8A6238', { solid: false, faces: 'nsewtb' }) }
@@ -140,7 +140,7 @@ function yards(q, put) {
 }
 export function Quarter() {
   const d = useMemo(() => {
-    const q = pile('marble', 'paint', 'tiles', 'wood', 'gold', 'bronze', 'plain', 'lime', 'plaster', 'cloth', 'sway', 'water', 'glow'), st = {}
+    const q = pile('marble', 'paint', 'tiles', 'wood', 'gold', 'bronze', 'plain', 'lime', 'plaster', 'cloth', 'sway', 'water', 'glow', 'earth'), st = {}
     const put = (name, mat, a) => { const k = name + mat; (st[k] ||= { name, material: { paint: paintedStatue, bronze: bronzeStatue, stone: stoneStatue }[mat], at: [], range: 160 }).at.push(a) }
     familyHouse(q, put); pottery(q); yards(q, put)
     return { geo: Object.entries(q).filter(([, b]) => b.n).flatMap(([k, b]) => b.chunks(300).map((g) => [k, g])), groups: Object.values(st) }

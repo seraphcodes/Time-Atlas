@@ -127,6 +127,7 @@ float id = hash21(ti + 3.0), cov = 1.0 - smoothstep(0.10, 0.17, abs(tf.x - 0.5))
 float vis = 1.0 - smoothstep(0.10, 0.42, fw), old = fbm(q * 0.23 + 4.0);
 diffuseColor.rgb *= mix(1.0, 0.74 + 0.46 * id, vis * ${(o.vary ?? 1).toFixed(2)}) * (0.84 + 0.28 * old);
 diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.72, 0.74, 0.66), ${(o.moss ?? 0.5).toFixed(2)} * smoothstep(0.5, 0.75, old));
+if (normalize(vN).y < -0.05) vis = 0.0;
 float edge = smoothstep(0.17, 0.12, abs(tf.x - 0.5)) - smoothstep(0.12, 0.05, abs(tf.x - 0.5));
 diffuseColor.rgb *= mix(0.93, 1.0 - 0.38 * edge - 0.30 * lap + 0.05 * cov, vis);`,
   normal: 'normal = bumpN(normal, vis * (0.055 * sqrt(max(0.0, cov * (1.0 - pow(abs(tf.x - 0.5) * 6.0, 2.0)))) + 0.018 * tf.y));',
@@ -181,5 +182,8 @@ export const swayCloth = (() => {
   }
   return m
 })()
+// beaten earth of courts and yards
+export const earth = surface({ roughness: 1 }, { color: `${FW} float e1 = fbm(q * 0.45), e2 = vnoise(q * 3.3), e3 = vnoise(q * 23.0), e4 = vnoise(q * 71.0); diffuseColor.rgb *= (0.78 + 0.36 * e1) * mix(1.0, 0.86 + 0.2 * e2, md) * mix(1.0, 0.82 + 0.22 * e3 + 0.14 * e4, nr + 0.6 * (1.0 - nr) * md);
+vec2 pc = q * 4.4, pi_ = floor(pc); float pr = hash21(pi_ + 5.0); vec2 po = fract(pc) - 0.5 - 0.5 * (vec2(hash21(pi_ + 1.0), hash21(pi_ + 2.0)) - 0.5); float peb = step(0.62, pr) * (1.0 - smoothstep(0.05, 0.10 + 0.06 * pr, length(po) + 0.06 * (e3 - 0.5))) * md; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * mix(0.72, 1.35, hash21(pi_ + 9.0)), peb * 0.8);`, normal: 'normal = bumpN(normal, md * (e2 * 0.012 + peb * 0.008) + nr * (e3 * 0.006 + e4 * 0.002));' })
 const glow = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
-Object.assign(MATS, { sway: swayCloth, water: basin, glow })
+Object.assign(MATS, { sway: swayCloth, water: basin, glow, earth })

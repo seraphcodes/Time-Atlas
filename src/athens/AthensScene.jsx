@@ -14,6 +14,8 @@ import { City } from './world/City'
 import { Quarter } from './world/Quarter'
 import { Pnyx } from './world/Pnyx'
 import { Theatre } from './world/Theatre'
+import { Life } from './world/Life'
+import { Air } from './world/Air'
 import { Parthenon } from './world/Parthenon'
 import { Picks } from './world/Picks'
 import { useNow } from './world/era'
@@ -96,6 +98,8 @@ export default function AthensScene({ onReady }) {
         <Quarter />
         <Pnyx />
         <Theatre />
+        <Life />
+        <Air />
       </group>
       <Picks />
       <DestRing />
