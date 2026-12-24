@@ -4,7 +4,7 @@
 // long hair, a band round the head, a staff) and Neo-Babylonian reliefs. Women's
 // dress is known only poorly. Colours are ours.
 import * as THREE from 'three'
-import { atmos } from '../../design/glsl'
+import { NOISE_GLSL, atmos } from '../../design/glsl'
 
 export const ROLE = { robe: 0, skin: 1, hair: 2, trim: 3, prop: 4 }
 class Fig {
@@ -135,14 +135,14 @@ export function figureMaterial() {
   m.onBeforeCompile = (s) => {
     s.uniforms.uTime = atmos.uTime
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec2 aRole; attribute vec4 aVar; attribute vec3 aTrim; uniform float uTime;
+      varying vec4 vFig; attribute vec2 aRole; attribute vec4 aVar; attribute vec3 aTrim; uniform float uTime;
       mat3 rx(float a){ float c = cos(a), s = sin(a); return mat3(1.0,0.0,0.0, 0.0,c,s, 0.0,-s,c); }
       mat3 ry(float a){ float c = cos(a), s = sin(a); return mat3(c,0.0,-s, 0.0,1.0,0.0, s,0.0,c); }`)
       .replace('#include <color_vertex>', `
-      vColor = vec4(color, 1.0);
+      vColor = vec4(color, 1.0); vFig = vec4(position, aRole.x < 0.5 || (aRole.x > 2.5 && aRole.x < 3.5) ? aVar.x + 1.0 : 0.0);
       { float role = aRole.x;
         if (role < 0.5) vColor.rgb *= instanceColor;
-        else if (role < 1.5) vColor.rgb *= mix(vec3(0.50, 0.29, 0.17), vec3(0.30, 0.165, 0.09), aVar.z);
+        else if (role < 1.5) vColor.rgb *= mix(vec3(0.36, 0.205, 0.125), vec3(0.19, 0.105, 0.062), aVar.z);
         else if (role < 2.5) vColor.rgb *= mix(vec3(0.030, 0.022, 0.018), vec3(0.34, 0.31, 0.28), aVar.w);
         else if (role < 3.5) vColor.rgb *= aTrim; }`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
@@ -158,6 +158,16 @@ export function figureMaterial() {
       .replace('#include <begin_vertex>', `vec3 transformed = L * (position - pv0) + pv0;
       if (aRole.y > 4.5 && aRole.y < 5.5) { float k = clamp(1.0 - position.y / 0.95, 0.0, 1.0); transformed.z += k * k * sw * 0.13 * sign(position.x + 0.0001) * smoothstep(0.0, 0.12, abs(position.x)); transformed.x += k * k * 0.02 * sin(uTime * 2.0 + aVar.x * 9.0); }
       transformed.y += abs(cos(ph)) * 0.035 * aVar.y;`)
+    // folds and weave in the cloth
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec4 vFig; ${NOISE_GLSL}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      float fold = 0.0;
+      if (vFig.w > 0.5) { float a = atan(vFig.x, vFig.z); fold = vnoise(vec2(a * 5.5 + vFig.w * 50.0, vFig.y * 1.6)) * 0.7 + vnoise(vec2(a * 12.0 + vFig.y * 2.0, vFig.y * 2.5 + vFig.w * 9.0)) * 0.3;
+        fold *= smoothstep(1.45, 1.0, vFig.y); diffuseColor.rgb *= 0.72 + 0.46 * fold; float fp = fwidth(vFig.y); diffuseColor.rgb *= mix(1.0, 0.93 + 0.14 * vnoise(vFig.xy * 160.0), 1.0 - smoothstep(0.002, 0.006, fp)); }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      if (vFig.w > 0.5) { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); float hh = fold * 0.035;
+        normal = normalize(abs(det) * normal - sign(det) * (dFdx(hh) * r1 + dFdy(hh) * r2)); }`)
   }
   return m
 }

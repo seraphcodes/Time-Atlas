@@ -8,6 +8,7 @@ import * as THREE from 'three'
 import { batches, fillInstances, shade } from './build'
 import { MATS, bands, relief } from './materials'
 import { GATE, LITE, WAY, wayY, addSolid } from './plan'
+import { ghosts } from './ghosts'
 import reliefs from '../img/reliefs.json'
 
 export const BLUE = '#1F4B7C', STREET_BLUE = '#265C84', BAKED = '#B59778', MUD = '#BEA587'
@@ -38,11 +39,11 @@ function reliefGeometry(name, flip) {
   return g
 }
 // items: [x, y, z, facing] facing: angle the wall looks (0 = +z)
-export function Reliefs({ name, flip, items }) {
+export function Reliefs({ name, flip, items, material = relief }) {
   const ref = useRef()
   const geo = useMemo(() => reliefGeometry(name, flip), [name, flip])
   useLayoutEffect(() => fillInstances(ref.current, items.map(([x, y, z, a]) => [x, y, z, 1, 1, 1, a])), [items])
-  return <instancedMesh ref={ref} args={[geo, relief, items.length]} receiveShadow />
+  return <instancedMesh ref={ref} args={[geo, material, items.length]} receiveShadow />
 }
 
 // ---------- strips of painted ornament ----------
@@ -238,6 +239,7 @@ function build() {
 export function Gate() {
   const d = useMemo(build, [])
   const geos = useMemo(() => Object.entries(d.b).map(([k, v]) => [k, v.geometry()]), [d])
+  if (!ghosts.gate) { ghosts.gate = true; ghosts.push(geos.find(([k]) => k === 'glaze')[1]) }
   if (typeof window !== 'undefined') window.__gateAnimals = d.count
   return (
     <group>

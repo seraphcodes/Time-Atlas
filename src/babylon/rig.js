@@ -9,7 +9,7 @@ import { calm } from '../design/calm'
 import { groundAt, floorAt, blocked, openSpot } from './world/plan'
 
 const DEG = Math.PI / 180
-export const HOME = { target: [150, 8, -330], radius: 1250, az: 318, pol: 64 }
+export const HOME = { target: [150, 8, -330], radius: 1150, az: 214, pol: 63 }
 const LIMITS = { rMin: 14, rMax: 5200, polMin: 0.1, polMax: 1.5, reach: 3300, centre: [200, -200] }
 
 export const orbit = {
@@ -133,6 +133,7 @@ export function flyTo(view, target) {
   }
   walk.path = null
   const t = new THREE.Vector3(...target)
+  orbit.lift = Math.max(4, t.y - groundAt(t.x, t.z))
   const radius = view.radius
   orbit.goal = {
     target: t,
@@ -197,6 +198,7 @@ export function attachRig(canvasless = window) {
     const k = orbit.radius * 0.0016
     const s = Math.sin(orbit.az), c = Math.cos(orbit.az)
     // screen right = (cos az, 0, -sin az); screen up (on the ground) = (-sin az, 0, -cos az)
+    orbit.lift = 4
     orbit.target.x += (-dx * c - dy * s) * k
     orbit.target.z += (dx * s - dy * c) * k
   }
@@ -372,7 +374,7 @@ export function applyOrbit(dt, w, pos, look) {
     walk.want.set(x, walk.y ?? groundAt(x, z) + EYE, z)
     walk.eye.lerp(walk.want, 1 - Math.exp(-6 * dt))
     orbit.target.copy(walk.eye).addScaledVector(look, AHEAD)
-  } else if (!orbit.goal) orbit.target.y += (groundAt(orbit.target.x, orbit.target.z) + 4 - orbit.target.y) * (1 - Math.exp(-3 * dt))
+  } else if (!orbit.goal) orbit.target.y += (groundAt(orbit.target.x, orbit.target.z) + (orbit.lift ?? 4) - orbit.target.y) * (1 - Math.exp(-3 * dt))
 
   const sp = Math.sin(orbit.pol)
   const ox = orbit.target.x + orbit.radius * sp * Math.sin(orbit.az)

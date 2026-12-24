@@ -2,10 +2,8 @@
 // building itself opens it (not only a tap on the small marker).
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { PLACES } from './layout'
 import { useNow } from './era'
-import { MARKERS } from '../content/rome'
-import { heightAt } from './terrain'
+import { MARKERS } from '../content/babylon'
 import { picking } from '../rig'
 
 export function Picks() {
@@ -14,9 +12,8 @@ export function Picks() {
   const boxes = useMemo(
     () =>
       MARKERS.map((m) => {
-        const p = PLACES[m.place]
-        const [w, h, d] = p.pick
-        return { id: m.id, era: m.era, x: p.at[0], y: heightAt(p.at[0], p.at[1]) + h / 2, z: p.at[1], w, h: Math.max(h, 12), d, rot: p.rot }
+        const [w, h, d] = m.pick || [8, 6, 8], [x, y, z] = m.box || m.at
+        return { id: m.id, era: m.era, x, y: m.box ? y : y - h / 2, z, w, h, d, rot: 0 }
       }),
     [],
   )

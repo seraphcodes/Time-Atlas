@@ -7,9 +7,10 @@
 import { useMemo } from 'react'
 import { batches, shade } from './build'
 import { MATS, bands } from './materials'
-import { ESAGILA, PRECINCT, TEMPLES, addSolid, heightAt } from './plan'
+import { ESAGILA, PRECINCT, SUMMER, TEMPLES, addSolid, heightAt } from './plan'
 import { BAKED, BLUE, MUD, STREET_BLUE, Strips } from './Gate'
 import { block, cover, door, doorTowers } from './mass'
+import { ghosts } from './ghosts'
 
 const ROOF = '#AD9068', WHITE = '#E6DBC4', BLACK = '#2B2622'
 export const ZY = 2.6 // level of the court
@@ -80,7 +81,8 @@ function ziggurat(b, s) {
 }
 
 // a white temple: towers at the door, grooved walls, black bitumen panels
-function temple(b, s, { x, z, w, d }, o = {}) {
+export function temple(b, s, { x, z, w, d }, o = {}) {
+  const WHITE = o.color || '#E6DBC4'
   const y = o.y ?? heightAt(x, z) + 0.6, h = o.h ?? 9, R = [x - w / 2, z - d / 2, x + w / 2, z + d / 2]
   const side = o.side || 'w', cw = o.court?.[0] ?? w * 0.36, cd = o.court?.[1] ?? d * 0.4, cx = x + (o.court?.[2] ?? 0), cz = z + (o.court?.[3] ?? 0)
   const court = [cx - cw / 2, cz - cd / 2, cx + cw / 2, cz + cd / 2]
@@ -186,10 +188,23 @@ function esagila(b, s) {
   b.plaster.crown(...A, y + 9, '#DCCDB0', { w: 1.3, h: 1.2, d: 0.5, gap: 0.7 })
 }
 
+// The Summer Palace on its terrace (Tell Babil): foundations known, the rest a guess.
+function summerPalace(b) {
+  const { x, z, w, d } = SUMMER, y = 16, R = [x - w / 2, z - d / 2, x + w / 2, z + d / 2], C = '#C9B08A'
+  b.baked.box(...R, -2, y, C, { top: ROOF })
+  for (const sd of ['n', 's', 'e', 'w']) b.baked.pilasters(sd, { n: R[1], s: R[3], w: R[0], e: R[2] }[sd], (sd === 'n' || sd === 's' ? R[0] : R[1]) + 4, (sd === 'n' || sd === 's' ? R[2] : R[3]) - 4, 0, y, C, { pitch: 11, w: 6, d: 1.3, rib: 0.3 })
+  b.baked.crown(...R, y, C, { w: 2, h: 1.6, d: 0.7, gap: 1.2 })
+  const I = [R[0] + 16, R[1] + 14, R[2] - 16, R[3] - 14]
+  block(b.plaster, I, { y, h: 9, base: y - 1, color: '#D9C6A4', roof: ROOF, floorBatch: b.baked, holes: [[I[0] + 22, I[1] + 26, I[0] + 58, I[3] - 26], [I[2] - 52, I[1] + 24, I[2] - 20, I[1] + 58], [I[2] - 50, I[3] - 40, I[2] - 28, I[3] - 20]] })
+  b.glaze.crown(...I, y + 10, STREET_BLUE, { w: 1.7, h: 1.5, d: 0.6, gap: 1.1 })
+  for (let i = 0; i < 6; i++) b.plaster.box(I[0] + 8 + i * 22, I[1] + 4, I[0] + 14 + i * 22, I[1] + 9, y + 9, y + 15, '#D9C6A4', { top: ROOF, solid: false })
+}
+
 export function Sacred() {
-  const { geos, strips } = useMemo(() => {
-    const b = batches('baked', 'mud', 'plaster', 'glaze', 'wood', 'gold'), s = new Strips()
-    ziggurat(b, s)
+  const { geos, strips, zig } = useMemo(() => {
+    const b = batches('baked', 'mud', 'plaster', 'glaze', 'wood', 'gold'), s = new Strips(), zb = batches('baked', 'glaze', 'wood')
+    ziggurat(zb, s)
+    summerPalace(b)
     precinct(b)
     esagila(b, s)
     temple(b, s, TEMPLES.nabu, { side: 'e', court: [13.5, 9, 3, 3], y: 5.2 })
@@ -197,10 +212,13 @@ export function Sacred() {
     temple(b, s, TEMPLES.ninmah, { side: 'w', court: [20.4, 14, -4, 0], y: 12.6, h: 9.5 })
     temple(b, s, TEMPLES.ninurta, { side: 'e', court: [14, 24, 0, 0], h: 10 })
     temple(b, s, TEMPLES.ishhara, { side: 'n', court: [13.4, 11.2, 0, 0] })
-    return { geos: Object.entries(b).map(([k, v]) => [k, v.geometry()]), strips: s.geometry() }
+    const zig = Object.entries(zb).map(([k, v]) => [k, v.geometry()])
+    if (!ghosts.zig) { ghosts.zig = true; ghosts.push(zig[0][1], zig[1][1]) }
+    return { geos: Object.entries(b).map(([k, v]) => [k, v.geometry()]), strips: s.geometry(), zig }
   }, [])
   return (
     <group>
+      {zig.map(([k, g]) => <mesh key={'z' + k} geometry={g} material={MATS[k]} castShadow receiveShadow />)}
       {geos.map(([k, g]) => <mesh key={k} geometry={g} material={MATS[k]} castShadow receiveShadow />)}
       <mesh geometry={strips} material={bands} receiveShadow />
     </group>

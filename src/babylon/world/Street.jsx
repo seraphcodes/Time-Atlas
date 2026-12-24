@@ -133,7 +133,7 @@ export function buildStreet() {
   b.baked.box(-176, Q.z0 - 10, -118, Q.z1 - 4, 0.5, qy, '#B0906C', { faces: 'newts' })
   b.baked.stairs(-176, 262, -166, 276, WATER_Y - 0.5, qy, 'x', 1, '#A98A66', { base: -8, n: 16 }); b.baked.stairs(-178, 340, -168, 356, WATER_Y - 0.5, qy, 'x', 1, '#A98A66', { base: -8, n: 16 })
   const pile = (x, z) => { const k = Math.floor(r() * 5); if (k === 0) for (let i = 0; i < 14; i++) jar(x + (i % 5) * 0.75, qy, z + Math.floor(i / 5) * 0.75, 1, BIG); else if (k === 1) for (let i = 0; i < 9; i++) basket(x + (i % 3) * 0.9, qy + (i > 5 ? 0.3 : 0), z + (Math.floor(i / 3) % 2) * 0.9, 1.1, pick(['#5B2F16', '#D9B873', '#CDA65C'])); else if (k === 2) for (let i = 0; i < 10; i++) b.wood.box(x, z + (i % 4) * 0.5, x + 6, z + (i % 4) * 0.5 + 0.42, qy + Math.floor(i / 4) * 0.42, qy + Math.floor(i / 4) * 0.42 + 0.4, shade('#7F5B38', 0.85 + r() * 0.3), N); else if (k === 3) for (let i = 0; i < 12; i++) b.cloth.cbox(x + (i % 4) * 0.85, qy + Math.floor(i / 8) * 0.45, z + (Math.floor(i / 4) % 2) * 0.7, 0.78, 0.46, 0.6, shade('#C5B28C', 0.85 + r() * 0.25)); else for (let i = 0; i < 16; i++) b.plain.cbox(x + (i % 4) * 0.9, qy + Math.floor(i / 8) * 0.35, z + (Math.floor(i / 4) % 2) * 1.9, 0.8, 0.34, 1.8, shade('#A9925A', 0.85 + r() * 0.3)); addSolid(x - 0.4, z - 0.4, x + 3.2, z + 1.6, qy, qy + 1) }
-  for (let i = 0; i < 17; i++) pile(-160 + r() * 26, 236 + i * 10.4)
+  for (let i = 0; i < 17; i++) { pile(-160 + r() * 8, 236 + i * 10.4); pile(-146 + r() * 12, 240 + i * 10.4) }
   for (let i = 0; i < 9; i++) awning(-128 - r() * 4, qy, 240 + i * 19, 5, 3.2, 2.5, pick(['#CBB079', '#BFA36C', '#D2BC8C']))
   for (let z = 236; z < 414; z += 11) b.wood.cyl(-174.6, qy - 0.4, z, 0.16, 0.14, 1.2, '#5A3B22', 7)
   // stores behind the quay

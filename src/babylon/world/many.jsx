@@ -37,6 +37,7 @@ export function Many({ kinds, items, material, near = 260, max = 1e9, radius = 2
   }, [items, kinds, material]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => d.meshes.flat().forEach((x) => x.dispose()), [d])
   useFrame(({ camera }) => {
+    for (let g = d.group; g; g = g.parent) if (!g.visible) return
     const cp = camera.position
     camera.getWorldDirection(dir)
     const l = d.last

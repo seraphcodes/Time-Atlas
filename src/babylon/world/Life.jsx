@@ -8,12 +8,12 @@ import * as THREE from 'three'
 import { Batch, shade } from './build'
 import { plain } from './materials'
 import { BEASTS, KINDS, figureMaterial, makeFigure } from './figures'
-import { FARM, LITE, RIVER, STREETS, WATER_Y, floorAt, heightAt, lerp, riverHalf, rng, wayY, clamp } from './plan'
+import { FARM, LITE, RIVER, STREETS, WATER_Y, floorAt, heightAt, lerp, riverHalf, rng, wayY, clamp, world } from './plan'
 import { KILNS, street } from './Street'
 import { THRONE } from './Palace'
 import { TERRACE, ZY } from './Ziggurat'
 
-const ROBES = ['#D8CDB6', '#CFC0A2', '#E2D9C6', '#BFA988', '#A9826A', '#8C5A48', '#6F7F92', '#4F6480', '#9B8A5C', '#7C8060', '#B99A6A', '#87614A', '#D2BFA0', '#5C4A5E', '#C9B08C', '#E6DECE']
+const ROBES = ['#CFC3AA', '#C4B493', '#DAD0BA', '#AE9A7A', '#8E6A54', '#7A4A3A', '#626E7C', '#465872', '#857650', '#6B6C54', '#A38658', '#6F5140', '#C4B090', '#54465A', '#B59F7C', '#DDD4C2']
 const TRIMS = ['#8A3B32', '#3A5A7E', '#C49A4A', '#E0D6C0', '#6B3E34', '#57683F', '#9C6A3A', '#2F4866']
 const rgbOf = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b] }
 const R16 = ROBES.map(rgbOf), T8 = TRIMS.map(rgbOf)
@@ -43,7 +43,7 @@ class Path {
 
 function cast() {
   const r = rng(604), pick = (a) => a[Math.floor(r() * a.length)], actors = []
-  const look = () => ({ robe: pick(R16).map((v) => v * (0.82 + r() * 0.3)), trim: pick(T8), v: [r(), 0, r(), r() < 0.14 ? 0.5 + r() * 0.5 : r() * 0.08], size: 0.93 + r() * 0.13 })
+  const look = () => ({ robe: pick(R16).map((v) => v * (0.74 + r() * 0.26)), trim: pick(T8), v: [r(), 0, r(), r() < 0.14 ? 0.5 + r() * 0.5 : r() * 0.08], size: 0.93 + r() * 0.13 })
   const crowd = ['man', 'man', 'woman', 'woman', 'worker', 'worker', 'staff', 'porter', 'jarwoman', 'child']
   const add = (kind, o) => { const l = look(), child = kind === 'child'; const a = { kind: child ? 'worker' : kind, ...l, y: null, ...o }; if (child) a.size *= 0.66; if (kind === 'priest') a.robe = [0.80, 0.76, 0.68]; if (kind === 'guard') a.robe = pick([[0.42, 0.16, 0.12], [0.16, 0.24, 0.36]]); if (kind === 'donkey') { a.robe = pick([[0.30, 0.26, 0.22], [0.36, 0.29, 0.22], [0.22, 0.18, 0.15]]); a.v[3] = 0 } if (kind === 'sheep') a.robe = pick([[0.62, 0.55, 0.44], [0.52, 0.45, 0.35], [0.25, 0.18, 0.13]]); if (kind === 'ox') { a.robe = pick([[0.36, 0.22, 0.13], [0.52, 0.40, 0.27]]); a.v[3] = 0 } actors.push(a); return a }
   const walk = (path, kinds, n, o = {}) => {
@@ -59,11 +59,11 @@ function cast() {
   }
   const stand = (kind, x, z, yaw, o = {}) => add(kind, { x, z, yaw, ...o })
   // the Processional Way
-  walk(new Path([[337, -1080], [337, 196]], 8, { way: 0.2 }), [...crowd, 'donkey'], 118)
+  walk(new Path([[337, -1080], [337, 196]], 8, { way: 0.2 }), [...crowd, 'donkey'], 175)
   walk(new Path([[337, 200], [330, 212], [-160, 212]], 6), [...crowd, 'donkey', 'donkey'], 40)
   walk(new Path([[-150, 212], [-326, 212]], 1.7), [...crowd, 'donkey'], 17)
   // the market and the lanes of Merkes
-  walk(new Path([[366, -192], [558, -192]], 6.2), [...crowd, 'woman', 'donkey'], 64)
+  walk(new Path([[366, -192], [558, -192]], 6.2), [...crowd, 'woman', 'donkey'], 80)
   walk(new Path([[454.2, -194], [454.2, -284]], 1), crowd, 9); walk(new Path([[432, -190], [432, -99]], 1.6), crowd, 11); walk(new Path([[504.5, -190], [504.5, -99]], 1.3), crowd, 9); walk(new Path([[350, -192], [350, -290]], 4), crowd, 8)
   // palace: officials and servants from court to court
   walk(new Path([[334, -617], [286, -617], [243, -617], [224, -616], [206, -612.8], [178, -612.8], [152.5, -600], [152.5, -572]], 1.4, { solo: true }), ['man', 'staff', 'worker', 'porter', 'jarwoman', 'staff'], 20)
@@ -169,6 +169,7 @@ export function Life() {
     return { meshes, group, actors, boats, bm, t: 0 }
   }, [])
   useFrame(({ camera }, dt0) => {
+    if (world.now) return
     const dt = Math.min(dt0, 0.1), cp = camera.position, o = { x: 0, z: 0, dx: 0, dz: 0 }, m = tmp.m, far = LITE ? 170 : 330, dir = camera.getWorldDirection(tmp.d)
     d.t += dt
     for (const k in d.meshes) d.meshes[k].count = 0

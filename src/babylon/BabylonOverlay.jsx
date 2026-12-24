@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { babylon, MARKERS, SPOTS, NOW_SPOTS } from './content/babylon'
 import { journey, subscribe, getView, T_END } from './journey'
 import { events, flyTo, flyHome, framing, walkHere, flyUp } from './rig'
+import { soundSupported, setSound, soundOn } from './sound'
 import { calm } from '../design/calm'
 import { getState, subscribeState, toggle } from './state'
 
@@ -65,20 +66,16 @@ function Markers({ onOpen }) {
   ))
 }
 
-// the same place in the other era: AD 100 card ↔ today card
+// the same place in the other era: 575 BC card ↔ today card
 const PAIR = {}
 for (const m of MARKERS) if (m.pair) {
   PAIR[m.id] = m.pair
   PAIR[m.pair] = m.id
 }
-const STATUS_TODAY = { Ruin: 'A ruin today', Standing: 'Standing today', 'Built later': 'Built after AD 100' }
+const STATUS_TODAY = { Ruin: 'A ruin today', Standing: 'Standing today', 'Built later': 'Built in modern times', Rebuilt: 'Rebuilt in the 1980s' }
 
 const ACTIONS = {
-  beneath: ['Look beneath the arena', 'Put the floor back'],
-  velarium: ['Spread the awning', 'Roll up the awning'],
-  seating: ['Show who sits where', 'Hide the colours'],
-  hunt: ['Morning: the hunt', 'Clear the sand'],
-  fight: ['Afternoon: the gladiators', 'Clear the sand'],
+  gardens: ['Show an imagined garden', 'Take the garden away'],
 }
 
 function Sheet({ m, onClose }) {
@@ -98,7 +95,7 @@ function Sheet({ m, onClose }) {
   return (
     <div className="sheet rome-sheet" ref={ref} tabIndex={-1} role="dialog" aria-labelledby="sheet-title">
       <p className="sheet-tags">
-        <span className={`tag tag-${m.status.replace(/\s+/g, '-').toLowerCase()}`}>{m.era === 'now' ? STATUS_TODAY[m.status] : `${m.status} in AD 100`}</span>
+        <span className={`tag tag-${m.status.replace(/\s+/g, '-').toLowerCase()}`}>{m.era === 'now' ? STATUS_TODAY[m.status] : m.status === 'Disputed' ? 'Existence disputed' : `${m.status} in 575 BC`}</span>
         <span className={`tag tag-${m.evidence.toLowerCase()}`}>{m.evidence}</span>
       </p>
       <h2 id="sheet-title">{m.title}</h2>
@@ -139,6 +136,7 @@ export function BabylonOverlay() {
   const close = useCallback(() => setOpen(null), [])
 
   const [walking, setWalking] = useState(false)
+  const [sound, setSoundOn] = useState(soundOn())
   useEffect(() => {
     const pick = (e) => openMarker(e.detail)
     const home = () => setOpen(null)
@@ -186,15 +184,15 @@ export function BabylonOverlay() {
       <header className="masthead">
         <a className="wordmark" href="../../" aria-label="TimeAtlas home">TimeAtlas</a>
         {view.orbit ? (
-          <div className="rome-era" role="group" aria-label="Which Rome to show">
+          <div className="rome-era" role="group" aria-label="Which Babylon to show">
             <button type="button" className="era-opt" aria-pressed={!now} onClick={() => now && switchEra()}>
-              <span>AD</span> {babylon.year}
+              {babylon.year} <span>BC</span>
             </button>
             <button type="button" className="era-opt" aria-pressed={now} onClick={() => !now && switchEra()}>Today</button>
           </div>
         ) : (
           <p className="year">
-            <span>AD</span> {babylon.year}
+            {babylon.year} <span>BC</span>
           </p>
         )}
       </header>
@@ -202,7 +200,7 @@ export function BabylonOverlay() {
       <section className={`hero ${view.hero ? 'is-on' : ''}`} aria-hidden={!view.hero}>
         <p className="hero-region">{babylon.region}</p>
         <p className="hero-place">{babylon.place}</p>
-        <p className="hero-sub">In the reign of Trajan</p>
+        <p className="hero-sub">In the reign of Nebuchadnezzar II</p>
         <p className="hero-hint">
           <span className="hero-line" aria-hidden="true" />
           Scroll to descend
@@ -220,7 +218,7 @@ export function BabylonOverlay() {
       <Markers onOpen={openMarker} />
       {m && <Sheet m={m} onClose={close} />}
 
-      <nav className={`rome-dock ${view.orbit ? 'is-on' : ''}`} aria-label="Places in Rome" aria-hidden={!view.orbit}>
+      <nav className={`rome-dock ${view.orbit ? 'is-on' : ''}`} aria-label="Places in Babylon" aria-hidden={!view.orbit}>
         {walking && !m && <p className="rome-hint">{TOUCH ? babylon.explore.walk : babylon.explore.walkMouse}</p>}
         {!walking && hint && !m && !now && <p className="rome-hint">{TOUCH ? babylon.explore.hint : babylon.explore.hintMouse}</p>}
         {!walking && now && !m && <p className="rome-hint">{babylon.explore.today}</p>}
@@ -250,6 +248,11 @@ export function BabylonOverlay() {
               {s.label}
             </button>
           ))}
+          {soundSupported && (
+            <button type="button" className="chip chip-quiet" aria-pressed={sound} tabIndex={view.orbit ? 0 : -1} onClick={() => setSoundOn(setSound(!sound))}>
+              {sound ? 'Sound off' : 'Sound on'}
+            </button>
+          )}
           <button type="button" className="chip chip-quiet" tabIndex={view.orbit ? 0 : -1} onClick={() => { setOpen(null); jumpTo(0) }}>
             Replay
           </button>

@@ -171,7 +171,10 @@ function landAt(x, z) {
 }
 // The ground mesh is kept a little below paved streets and courts.
 export const sunk = (x, z) => ((Math.abs(x - WAY.x) < 24 && z > -1170 && z < 226) || (x > PALACE.x0 - 4 && x < 640 && z > -962 && z < -520) ? 0.7 : 0)
-export function heightAt(x, z) {
+// Which Babylon is on show: heights and solid things differ.
+export const world = { now: false }
+export const heightAt = (x, z) => (world.now ? todayHeight(x, z) : ancientHeight(x, z))
+export function ancientHeight(x, z) {
   let h = landAt(x, z)
   // the Processional Way on its long ramp
   const dx = Math.abs(x - WAY.x)
@@ -197,24 +200,69 @@ const FLATS = [
   [-84, -884, 8, -584, 3, 10],
 ]
 
+// ---------- the site today ----------
+// Mounds, trenches and the river as they roughly are now. The big shapes and
+// places are real; the exact contours are ours.
+export const RIVER_NOW = [[-100, -7500], [180, -4500], [330, -3300], [150, -2300], [-260, -1400], [-440, -700], [-480, 0], [-420, 700], [-620, 1600], [-900, 3000], [-600, 5000], [-400, 8000]]
+export const riverNowEdge = (x, z) => segDist(RIVER_NOW, x, z) - 44
+export function todayHeight(x, z) {
+  let h = 1.6 + (noise(x * 0.008, z * 0.008) - 0.5) * 1.6 + (noise(x * 0.04, z * 0.04) - 0.5) * 0.5
+  const rough = 0.75 + 0.5 * noise(x * 0.022, z * 0.022)
+  h += mound(x, z, 190, -690, 330, 7.5) * rough // Kasr, "the castle"
+  h += mound(x, z, 510, -230, 270, 5.5) * rough // Merkes
+  h += mound(x, z, 1130, -460, 210, 8) * rough // Homera
+  h += mound(x, z, 0, 470, 270, 20) * rough // Amran ibn Ali, over Esagila
+  h += mound(x, z, 850, -2850, 190, 19) * rough // Tell Babil
+  h += mound(x, z, -118, -590, 150, 17) // the hill heaped up for the modern palace
+  const { x0, x1, z0, z1 } = CITY
+  const out = Math.abs(Math.max(x0 - x, x - x1, z0 - z, z - z1))
+  if (x > 300) h += 3.4 * (1 - smoothstep(6, 26, out)) * (0.5 + noise(x * 0.03, z * 0.03))
+  h += 3 * (1 - smoothstep(6, 30, segDist(OUTER, x, z))) * (0.45 + noise(x * 0.02, z * 0.02))
+  // the palace and the gate stand on cleared ground
+  const flat = (a, b, c, d, y, e) => { const q = Math.max(a - x, x - c, b - z, z - d); if (q < e) h = lerp(y, h, smoothstep(0, e, q)) }
+  flat(PALACE.x0, -708, PALACE.x1, PALACE.zS, 9, 24)
+  flat(326, -960, 348, -500, 9, 10)
+  flat(308, -752, 366, -684, 3, 9)
+  flat(330, -790, 344, -752, 3 + clamp((-752 - z) / 38, 0, 1) * 6, 4)
+  flat(330, -684, 344, -646, 3 + clamp((z + 684) / 38, 0, 1) * 6, 4)
+  for (const t of [TEMPLES.nabu, TEMPLES.ishtar, TEMPLES.ninmah]) flat(t.x - t.w / 2 - 8, t.z - t.d / 2 - 8, t.x + t.w / 2 + 8, t.z + t.d / 2 + 8, 6, 20)
+  // Etemenanki: a square trench full of ground water round the mudbrick core
+  const m = Math.max(Math.abs(x), Math.abs(z))
+  h = lerp(1.6, h, smoothstep(60, 110, Math.hypot(x, z - 15)))
+  if (m < 50) h = m < 31 ? 3.6 + noise(x * 0.12, z * 0.12) * 1.8 : lerp(-2.4, h, smoothstep(43, 50, m))
+  if (m > 27 && m < 35) h = lerp(3.8, -2.4, smoothstep(28, 34, m))
+  if (Math.abs(x) < 10 && z > 40 && z < 100) h = Math.min(h, lerp(-2.4, h, Math.max(smoothstep(6, 10, Math.abs(x)), smoothstep(92, 100, z))))
+  const e = riverNowEdge(x, z)
+  if (e < 16) h = lerp(-8, h, smoothstep(-13, 16, e))
+  return h
+}
+
 // ---------- what you can stand on and bump into ----------
 // Every wall, terrace and stair registers a box: [x0, z0, x1, z1, bottom, top,
 // slope]. A walker steps up at most 0.9 m, so a wall stops you, a stair does
 // not. slope = [axis, y at the low coordinate, y at the high coordinate].
 const CELL = 20
-const grid = new Map()
+const grids = { then: new Map(), now: new Map() }
+let building = 'then'
+// Run fn with everything it builds registered in today's set of solids.
+export function buildNow(fn) {
+  const was = world.now
+  building = 'now'
+  world.now = true
+  try { return fn() } finally { building = 'then'; world.now = was }
+}
+const solids = () => (world.now ? grids.now : grids.then)
 const gk = (i, j) => i * 65537 + j
 export function addSolid(x0, z0, x1, z1, bottom, top, slope = null) {
   const s = [Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1), bottom, top, slope]
   for (let i = Math.floor(s[0] / CELL); i <= Math.floor(s[2] / CELL); i++)
     for (let j = Math.floor(s[1] / CELL); j <= Math.floor(s[3] / CELL); j++) {
       const k = gk(i, j)
-      const a = grid.get(k)
+      const a = grids[building].get(k)
       if (a) a.push(s)
-      else grid.set(k, [s])
+      else grids[building].set(k, [s])
     }
 }
-export const clearSolids = () => grid.clear()
 const topOf = (s, x, z) => {
   if (!s[6]) return s[5]
   const [axis, a, b] = s[6]
@@ -224,7 +272,7 @@ const STEP = 0.9
 // The floor under a walker who now stands at height y.
 export function floorAt(x, z, y = 1e9) {
   let best = heightAt(x, z)
-  const list = grid.get(gk(Math.floor(x / CELL), Math.floor(z / CELL)))
+  const list = solids().get(gk(Math.floor(x / CELL), Math.floor(z / CELL)))
   if (list) for (const s of list) {
     if (x < s[0] || x > s[2] || z < s[1] || z > s[3]) continue
     const t = topOf(s, x, z)
@@ -234,11 +282,11 @@ export function floorAt(x, z, y = 1e9) {
 }
 const BODY = 0.35
 export function blocked(x, z, y) {
-  if (riverEdge(x, z) < 1 && floorAt(x, z, y) < 1) return true
+  if ((world.now ? riverNowEdge(x, z) : riverEdge(x, z)) < 1 && floorAt(x, z, y) < 1) return true
   if (heightAt(x, z) < WATER_Y + 0.6 && floorAt(x, z, y) < WATER_Y + 1) return true
   const f = floorAt(x, z, y)
   if (f < y - 2.2 && y < 1e8) return true // do not walk off an edge
-  const list = grid.get(gk(Math.floor(x / CELL), Math.floor(z / CELL)))
+  const list = solids().get(gk(Math.floor(x / CELL), Math.floor(z / CELL)))
   if (!list) return false
   for (const s of list) {
     if (x < s[0] - BODY || x > s[2] + BODY || z < s[1] - BODY || z > s[3] + BODY) continue

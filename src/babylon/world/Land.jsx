@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { NOISE_GLSL, SKY_GLSL, atmos } from '../../design/glsl'
 import { patchStandard } from '../../design/patch'
-import { heightAt, riverEdge, LITE, WATER_Y, CITY, PRECINCT, canalEdge, moatEdge, streetEdge, clamp, sunk } from './plan'
+import { heightAt, riverEdge, riverNowEdge, LITE, WATER_Y, CITY, PRECINCT, canalEdge, moatEdge, streetEdge, clamp, sunk } from './plan'
 
 // Grid lines: close together over the city, further apart towards the horizon.
 function lines(from, to, fine, end) {
@@ -20,7 +20,7 @@ function lines(from, to, fine, end) {
   return out.sort((x, y) => x - y)
 }
 
-function landGeometries() {
+export function landGeometries(height = heightAt, now = false) {
   const step = LITE ? 20 : 13
   const xs = lines(-1420, 1540, step, 15000), zs = lines(-1500, 1240, step, 15000)
   const nx = xs.length, nz = zs.length
@@ -28,11 +28,11 @@ function landGeometries() {
   let p = 0
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
     const x = xs[i], z = zs[j]
-    pos[p] = x; pos[p + 1] = heightAt(x, z) - sunk(x, z); pos[p + 2] = z
+    pos[p] = x; pos[p + 1] = height(x, z) - (now ? 0 : sunk(x, z)); pos[p + 2] = z
     // how near is water, how near a street: read by the shader
-    const w = Math.min(riverEdge(x, z), canalEdge(x, z), moatEdge(x, z))
-    info[p] = clamp(w, -60, 240); info[p + 1] = clamp(streetEdge(x, z), -5, 60)
-    info[p + 2] = clamp(-Math.max(CITY.x0 - x, x - CITY.x1, CITY.z0 - z, z - CITY.z1), -200, 60)
+    const w = now ? riverNowEdge(x, z) : Math.min(riverEdge(x, z), canalEdge(x, z), moatEdge(x, z))
+    info[p] = clamp(w, -60, 240); info[p + 1] = now ? 60 : clamp(streetEdge(x, z), -5, 60)
+    info[p + 2] = now ? -200 : clamp(-Math.max(CITY.x0 - x, x - CITY.x1, CITY.z0 - z, z - CITY.z1), -200, 60)
     p += 3
   }
   // normals from the height field, then tiles so off-screen land is skipped
@@ -68,11 +68,11 @@ function landGeometries() {
   return out
 }
 
-const landMaterial = () => patchStandard(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1 }), {
+export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1 }), {
   vertexPars: 'attribute vec3 aInfo; varying vec3 vInfo;',
   vertexMain: 'vInfo = aInfo;',
-  uniforms: { uPre: { value: new THREE.Vector4(PRECINCT.x0, PRECINCT.z0, PRECINCT.x1, PRECINCT.z1) } },
-  fragmentPars: `varying vec3 vInfo; uniform vec4 uPre;\n${NOISE_GLSL}
+  uniforms: { uPre: { value: new THREE.Vector4(PRECINCT.x0, PRECINCT.z0, PRECINCT.x1, PRECINCT.z1) }, uNow: { value: now ? 1 : 0 } },
+  fragmentPars: `varying vec3 vInfo; uniform vec4 uPre; uniform float uNow;\n${NOISE_GLSL}
     float lineGrid(float v, float w, float fw){ float f = abs(fract(v) - 0.5); return 1.0 - smoothstep(w - fw, w + fw, 0.5 - f); }`,
   fragmentColor: /* glsl */ `
     vec2 P = vWPos.xz;
@@ -85,11 +85,12 @@ const landMaterial = () => patchStandard(new THREE.MeshStandardMaterial({ color:
     dirt *= mix(1.0, 0.86 + 0.24 * n3, near);
     dirt = mix(dirt, vec3(0.30, 0.21, 0.13), 0.35 * smoothstep(0.62, 0.72, fbm(P * 0.35 + 9.0)) * mid);
     // up close: grit, straw and trodden prints
-    float close_ = 1.0 - smoothstep(0.004, 0.035, fw);
-    float g1 = vnoise(P * 13.0), g2 = vnoise(P * 47.0), g3 = vnoise(P * vec2(31.0, 5.0) + n2 * 6.0);
+    float close_ = 1.0 - smoothstep(0.01, 0.09, fw);
+    float f1 = 1.0 - smoothstep(0.12, 0.45, fw * 13.0), f2 = 1.0 - smoothstep(0.12, 0.45, fw * 40.0), f3 = 1.0 - smoothstep(0.1, 0.35, fw * 24.0);
+    float g1 = mix(0.5, vnoise(P * 13.0), f1), g2 = mix(0.5, vnoise(P * 40.0 + 7.0), f2), g3 = f3 * vnoise(P * vec2(24.0, 5.0) + n2 * 6.0);
     dirt *= mix(1.0, 0.80 + 0.26 * g1 + 0.16 * g2, close_);
     dirt = mix(dirt, vec3(0.62, 0.50, 0.32), close_ * 0.5 * smoothstep(0.78, 0.86, g3));
-    dirt = mix(dirt, dirt * 0.62, close_ * 0.7 * smoothstep(0.80, 0.90, g2 * 0.6 + g1 * 0.45));
+    dirt = mix(dirt, dirt * 0.62, f2 * 0.7 * smoothstep(0.80, 0.90, g2 * 0.6 + g1 * 0.45));
     // farmland: long plots running down from the canals, each with its own crop.
     // Early summer: barley is stubble, the date gardens and sesame are green.
     vec2 warp = P + 60.0 * (vec2(vnoise(P * 0.0021), vnoise(P * 0.0021 + 7.0)) - 0.5);
@@ -113,6 +114,13 @@ const landMaterial = () => patchStandard(new THREE.MeshStandardMaterial({ color:
     vec3 steppe = mix(vec3(0.52, 0.41, 0.26), vec3(0.44, 0.385, 0.225), n1);
     field = mix(field, steppe, open * 0.55 * smoothstep(1500.0, 3200.0, r));
     field = mix(field, steppe * 1.02, smoothstep(6000.0, 11000.0, r));
+    if (uNow > 0.5) {
+      // today: bare, salty mounds with camel thorn; gardens only near the river
+      float scrub = smoothstep(0.56, 0.72, fbm(P * 0.16 + 3.0)) * (0.5 + 0.5 * n3);
+      vec3 mnd = mix(vec3(0.50, 0.41, 0.285), vec3(0.62, 0.53, 0.39), n1); mnd = mix(mnd, vec3(0.74, 0.70, 0.62), 0.5 * smoothstep(0.62, 0.8, fbm(P * 0.03 + 11.0)) * (1.0 - smoothstep(2.0, 7.0, vWPos.y)));
+      mnd = mix(mnd, vec3(0.33, 0.33, 0.185), scrub * 0.6); mnd *= 0.86 + 0.24 * n2; mnd *= mix(1.0, 0.82 + 0.3 * vnoise(P * 9.0), near);
+      field = mix(field, mnd, smoothstep(330.0, 470.0, vInfo.x + 120.0 * (n1 - 0.5)) * 0.0 + (P.x > -260.0 ? smoothstep(-260.0, -150.0, P.x + 90.0 * (n1 - 0.5)) : 0.0) * (1.0 - smoothstep(3300.0, 4200.0, r)));
+    }
     // inside or outside the inner walls
     float city = smoothstep(-34.0, -6.0, vInfo.z);
     float skirts = smoothstep(-200.0, -40.0, vInfo.z);
@@ -125,7 +133,7 @@ const landMaterial = () => patchStandard(new THREE.MeshStandardMaterial({ color:
     col = mix(col, vec3(0.185, 0.135, 0.085), smoothstep(${(WATER_Y + 1.9).toFixed(1)}, ${(WATER_Y + 0.2).toFixed(1)}, vWPos.y));
     // streets are paler and beaten flat; the ziggurat court is paved with brick
     col = mix(col, vec3(0.565, 0.43, 0.285) * (0.9 + 0.2 * n2), (1.0 - smoothstep(-0.5, 2.5, vInfo.y)) * 0.75);
-    if (P.x > uPre.x && P.x < uPre.z && P.y > uPre.y && P.y < uPre.w) {
+    if (uNow < 0.5 && P.x > uPre.x && P.x < uPre.z && P.y > uPre.y && P.y < uPre.w) {
       vec2 b = P / 0.5; float row = floor(b.y); b.x += 0.5 * mod(row, 2.0);
       vec2 f = fract(b); float j = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
       float id = hash21(floor(b));
@@ -191,15 +199,8 @@ void main(){
   return m
 }
 
-export function Land({ water }) {
-  const tiles = useMemo(landGeometries, [])
-  const mat = useMemo(landMaterial, [])
-  return (
-    <group>
-      {tiles.map((g, i) => <mesh key={i} geometry={g} material={mat} receiveShadow />)}
-      <mesh position={[200, WATER_Y, 0]} rotation-x={-Math.PI / 2} material={water}>
-        <planeGeometry args={[24000, 24000]} />
-      </mesh>
-    </group>
-  )
+export function Land() {
+  const tiles = useMemo(() => landGeometries(), [])
+  const mat = useMemo(() => landMaterial(), [])
+  return <group>{tiles.map((g, i) => <mesh key={i} geometry={g} material={mat} receiveShadow />)}</group>
 }

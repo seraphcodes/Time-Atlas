@@ -1,5 +1,5 @@
 // The 3D world of Babylon and its quality ladder, loaded after the title is up.
-import { useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { walk } from './rig'
 import { calm } from '../design/calm'
@@ -15,7 +15,13 @@ import { City } from './world/City'
 import { Street } from './world/Street'
 import { Life } from './world/Life'
 import { Air } from './world/Air'
+import { Gardens } from './world/Gardens'
+import { Picks } from './world/Picks'
+import { useNow } from './world/era'
+import { WATER_Y, world } from './world/plan'
 import { Sky } from '../world/Sky'
+
+const Today = lazy(() => import('./world/Today').then((m) => ({ default: m.Today })))
 
 const COARSE = window.matchMedia('(pointer: coarse)').matches
 const FORCED = ['high', 'low'].find((q) => q === new URLSearchParams(window.location.search).get('q'))
@@ -61,6 +67,11 @@ export default function BabylonScene({ onReady }) {
   const [step, setStep] = useState(START)
   const last = useRef(0)
   const water = useMemo(waterMaterial, [])
+  const now = useNow()
+  const [seenNow, setSeen] = useState(now)
+  if (now && !seenNow) setSeen(true)
+  // heights and walls to bump into follow the era on show
+  useLayoutEffect(() => { world.now = now }, [now])
   const move = (by) => {
     const now = performance.now()
     if (FORCED || now - last.current < 5000) return
@@ -77,15 +88,21 @@ export default function BabylonScene({ onReady }) {
       <PerformanceMonitor flipflops={3} onDecline={() => move(1)} onIncline={() => move(-1)} />
       <Director />
       <Sky />
-      <Land water={water} />
-      <Gate />
-      <Walls water={water} />
-      <Sacred />
-      <Palace />
-      <City />
-      <Street />
-      <Life />
-      <Air />
+      <mesh position={[200, WATER_Y, 0]} rotation-x={-Math.PI / 2} material={water}><planeGeometry args={[24000, 24000]} /></mesh>
+      <group visible={!now}>
+        <Land />
+        <Gate />
+        <Walls water={water} />
+        <Sacred />
+        <Palace />
+        <City />
+        <Street />
+        <Life />
+        <Air />
+        <Gardens water={water} />
+      </group>
+      {seenNow && <group visible={now}><Suspense fallback={null}><Today water={water} /></Suspense></group>}
+      <Picks />
       <DestRing />
       <Ready onReady={onReady} />
     </Canvas>

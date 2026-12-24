@@ -96,15 +96,17 @@ export const baked = surface({ roughness: 0.9 }, {
   color: /* glsl */ `
 vec2 q = wallUv();
 float mFw = max(fwidth(q.x), fwidth(q.y));
-float mNear = 1.0 - smoothstep(0.012, 0.06, mFw), mMid = 1.0 - smoothstep(0.1, 0.7, mFw);
-vec3 bk = bricks(q, abs(vN.y) > 0.7 ? vec2(0.33) : vec2(0.33, 0.10));
+bool flr = abs(vN.y) > 0.7; float mNear = flr ? 1.0 - smoothstep(0.03, 0.20, mFw) : 1.0 - smoothstep(0.012, 0.06, mFw), mMid = 1.0 - smoothstep(0.1, 0.7, mFw);
+vec3 bk = bricks(q, flr ? vec2(0.33) : vec2(0.33, 0.10));
 float id = hash21(bk.yz + 7.0);
 float bJ = 1.0 - smoothstep(0.003, 0.011, bk.x);
 float big = fbm(q * 0.11 + 5.0);
 diffuseColor.rgb *= 0.80 + 0.36 * big;
 diffuseColor.rgb *= mix(1.0, (0.78 + 0.40 * id) * mix(1.0, 0.45, bJ), mNear);
 diffuseColor.rgb *= mix(1.0, 0.90 + 0.18 * vnoise(q * 1.7), mMid);
-float bWear = vnoise(q * 9.0);`,
+float bWear = vnoise(q * 9.0);
+// floors: polished by feet, dusty in the corners
+if (flr) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.50, 0.40, 0.28), 0.45 * smoothstep(0.35, 0.7, fbm(q * 0.33 + 2.0)));`,
   normal: 'normal = bumpN(normal, mNear * (-0.008 * bJ + 0.004 * id + 0.003 * bWear));',
 })
 
@@ -186,7 +188,7 @@ export const wood = surface({ roughness: 0.85 }, {
 export const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide })
 export const plain = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 })
 export const gold = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.85 })
-export const MATS = { mud, mudDouble, plaster, baked, glaze, wood, cloth, plain, gold, paving }
+export const MATS = { mud, mudDouble, plaster, baked, glaze, wood, cloth, plain, gold, paving, relief }
 
 // Cloth that moves: awnings and banners. The free edge is dark-to-light in the
 // vertex colour's place, so sway grows with the height below y = uTop... kept simple:
