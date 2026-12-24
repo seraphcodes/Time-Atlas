@@ -10,7 +10,15 @@ import { CITY, FARM, LITE, addSolid, canalEdge, heightAt, inKeep, moatEdge, nois
 import { Many } from './many'
 import plantsUrl from '../img/plants.webp'
 
-const WALLS = ['#C6A57C', '#BC9A70', '#CFB089', '#B8956B', '#C9AB84', '#D3B892', '#B99C78', '#C2A07A']
+// the quarter round the market place (see Street.jsx), x0, z0, x1, z1
+const MERKES_HOUSES = [
+  [372, -284, 398, -258], [400, -284, 425, -260], [427, -284, 451, -259], [372, -255, 396, -229], [398, -256, 424, -230], [426, -255, 451, -229], [373, -227, 398, -206], [400, -228, 425, -207], [427, -227, 451, -206],
+  [457, -284, 482, -260], [484, -284, 508, -259], [510, -284, 534, -260], [536, -283, 558, -259], [457, -257, 480, -242.4], [482, -257, 505, -242.4], [508, -256, 532, -231], [534, -256, 558, -231], [500, -229, 524, -207], [526, -229, 558, -206],
+  [372, -178, 400, -152], [402, -178, 428, -153], [436, -178, 462, -152], [464, -178, 501, -150], [508, -178, 532, -153], [534, -178, 558, -152],
+  [372, -150, 399, -125], [401, -150, 428, -126], [436, -149, 461, -124], [463, -147, 501, -124], [508, -150, 533, -126], [535, -149, 558, -125],
+  [373, -123, 400, -99], [402, -123, 428, -99], [436, -121, 462, -99], [464, -121, 501, -98], [508, -123, 558, -99],
+]
+const WALLS = ['#C2AC8E', '#B59E80', '#CBB698', '#AF987A', '#C4AF92', '#D2C0A4', '#B3A085', '#BCA688']
 
 // ---------- seven house shapes, 24 x 24 m, to be scaled ----------
 function house(seed) {
@@ -28,7 +36,7 @@ function house(seed) {
     for (const q of [[x0, z0, x1, z0 + 0.35], [x0, z1 - 0.35, x1, z1], [x0, z0 + 0.35, x0 + 0.35, z1 - 0.35], [x1 - 0.35, z0 + 0.35, x1, z1 - 0.35]]) b.box(...q, y, y + 0.75, W, o)
   }
   // courtyard: baked-brick floor, doors to the rooms, a drain, jars
-  b.quad([cx0, 0.12, cz1], [cx1, 0.12, cz1], [cx1, 0.12, cz0], [cx0, 0.12, cz0], '#C79C74', [0, 1, 0])
+  b.quad([cx0, 0.12, cz1], [cx1, 0.12, cz1], [cx1, 0.12, cz0], [cx0, 0.12, cz0], '#C9A684', [0, 1, 0])
   far.quad([cx0, 0.12, cz1], [cx1, 0.12, cz1], [cx1, 0.12, cz0], [cx0, 0.12, cz0], '#8E7051', [0, 1, 0])
   const D = '#3A2818', mx = (cx0 + cx1) / 2, mz = (cz0 + cz1) / 2
   b.box(mx - 0.8, cz1 - 0.06, mx + 0.8, cz1, 0.1, 2.9, D, o); b.box(mx - 0.6, cz0, mx + 0.6, cz0 + 0.06, 0.1, 2.3, D, o); b.box(cx0, mz - 0.55, cx0 + 0.06, mz + 0.55, 0.1, 2.3, D, o); b.box(cx1 - 0.06, mz - 0.55, cx1, mz + 0.55, 0.1, 2.3, D, o)
@@ -104,6 +112,8 @@ function layOut() {
   district(360, -690, 1390, 1070, LITE ? 0.66 : 0.98, 1)
   district(-170, 380, 360, 1070, LITE ? 0.62 : 0.95, 2)
   district(-1280, -700, -310, 1070, LITE ? 0.42 : 0.66, 3)
+  district(-96, -486, 306, -262, LITE ? 0.62 : 0.95, 4)
+  for (const q of MERKES_HOUSES) put(...q)
   // farmsteads and hamlets between the inner and the outer wall
   for (let i = 0; i < 90; i++) {
     const c = CANALS[i % CANALS.length], k = Math.floor(r() * (c.pts.length - 1)), t = r(), s = r() < 0.5 ? -1 : 1
@@ -127,13 +137,13 @@ function layOut() {
     // the bank at this height, found by stepping out from the middle
     let x = s > 0 ? -400 : 1400
     for (let k = 0; k < 400; k++) { const q = s > 0 ? 1500 - k * 6 : -900 + k * 6; if (riverEdge(q, z) < 10) { x = q; break } }
-    grove(x + s * (50 + r() * 40), z + r() * 60, 60 + r() * 50, 34)
+    grove(x + s * (50 + r() * 40), z + r() * 60, 70 + r() * 50, 62)
   }
   for (const c of CANALS) for (let i = 0; i < c.pts.length - 1; i++) for (let k = 0; k < 7; k++) {
     const t = (k + r()) / 7, s = r() < 0.5 ? -1 : 1
-    grove(c.pts[i][0] + (c.pts[i + 1][0] - c.pts[i][0]) * t + s * 55, c.pts[i][1] + (c.pts[i + 1][1] - c.pts[i][1]) * t, 50 + r() * 40, 22)
+    grove(c.pts[i][0] + (c.pts[i + 1][0] - c.pts[i][0]) * t + s * 55, c.pts[i][1] + (c.pts[i + 1][1] - c.pts[i][1]) * t, 50 + r() * 40, 24)
   }
-  grove(-980, -1320, 190, 210); grove(-420, -1130, 130, 120); grove(980, -1180, 200, 190); grove(620, -1290, 120, 90); grove(-760, -1010, 120, 90); grove(-1220, -1800, 170, 120)
+  grove(-980, -1320, 200, 420); grove(-420, -1130, 130, 210); grove(-1420, -1500, 170, 260); grove(-640, -1700, 150, 220); grove(980, -1180, 200, 190); grove(620, -1290, 120, 90); grove(-760, -1010, 120, 90); grove(-1220, -1800, 170, 120)
   // palms inside the city along the river wall
   for (let z = 440; z < 1040; z += 16) { const x = riverXAt(z) + 30 + r() * 10; if (r() < 0.6) palms.push([x, heightAt(x, z), z, 0.85 + r() * 0.3]) }
   for (const [x, z] of [[-70, -200], [-60, -170], [200, -206], [214, -28], [208, 14], [-72, 60], [-68, 96], [196, 184], [320, -470], [300, -480]]) palms.push([x, heightAt(x, z), z, 0.95])
@@ -174,7 +184,7 @@ export function palm(seed, near) {
   const top = at(1), n = near ? 26 : 9, S = near ? 5 : 2
   for (let i = 0; i < n; i++) {
     const a = i * 2.399 + r() * 0.3, age = i / n // 0 = young and upright, 1 = old and hanging
-    const L = 3.5 + r() * 0.9, up = 1.25 - age * 1.75, w = 0.62, g0 = 0.8 + r() * 0.35
+    const L = 3.5 + r() * 0.9, up = 1.25 - age * 1.75, w = near ? 0.62 : 0.86, g0 = 0.8 + r() * 0.35
     const col = age > 0.86 ? [0.62 * g0, 0.46 * g0, 0.26 * g0] : [0.50 * g0 * (1 - age * 0.2), 0.60 * g0 * (1 - age * 0.28), 0.36 * g0 * (1 - age * 0.3)]
     let x = 0, y = 0, ang = up
     const pts = [[0, 0]]
@@ -211,14 +221,17 @@ export function City() {
   // reeds where the bank is natural
   const reeds = useMemo(() => {
     const r = rng(71), out = []
-    for (let i = 0; i < (LITE ? 5000 : 16000) && out.length < (LITE ? 500 : 1700); i++) {
-      const z = -2400 + r() * 4900
-      if (z > -760 && z < 1130) continue
-      const x = -700 + r() * 1700, e = riverEdge(x, z)
-      if (e < -4 || e > 7) continue
+    for (let i = 0; i < (LITE ? 700 : 2400); i++) {
+      const z = r() < 0.5 ? -760 - r() * 1700 : 1130 + r() * 900, side = r() < 0.5 ? -1 : 1
+      if (noise(z * 0.03, side * 7) < 0.42) continue
+      // step towards the bank from the land side
+      let x = null
+      for (let q = -900 + (side > 0 ? 2400 : 0), k = 0; k < 500; k++, q -= side * 4) if (riverEdge(q, z) < 5) { x = q; break }
+      if (x === null) continue
+      x += side * -1 * r() * 7
       const y = heightAt(x, z)
-      if (y < -4.4) continue
-      out.push([x, Math.max(y, -3.4) - 0.1, z, 0.8 + r() * 0.7, 0.75 + r() * 0.6, 0.8 + r() * 0.7, r() * 3, [0.85 + r() * 0.3, 0.9 + r() * 0.2, 0.8], 0])
+      if (y < -4.6) continue
+      out.push([x, Math.max(y, -3.3) - 0.1, z + r() * 4, 0.8 + r() * 0.7, 0.75 + r() * 0.6, 0.8 + r() * 0.7, r() * 3, [0.85 + r() * 0.3, 0.9 + r() * 0.2, 0.8], 0])
     }
     return out
   }, [])
@@ -227,8 +240,8 @@ export function City() {
   return (
     <group>
       <Many kinds={kinds} items={d.houses} material={mud} near={LITE ? 190 : 360} />
-      <Many kinds={trees} items={palms} material={plantMaterial} near={LITE ? 90 : 190} cast={!LITE} />
-      <Many kinds={reedKinds} items={reeds} material={plantMaterial} cast={false} />
+      <Many kinds={trees} items={palms} material={plantMaterial} near={LITE ? 70 : 170} cast={!LITE} radius={12} />
+      <Many kinds={reedKinds} items={reeds} material={plantMaterial} cast={false} near={90} max={900} radius={4} />
     </group>
   )
 }

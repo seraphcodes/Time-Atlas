@@ -193,7 +193,7 @@ export function Director() {
 
   return (
     <>
-      <hemisphereLight ref={hemi} groundColor="#A88A62" />
+      <hemisphereLight ref={hemi} groundColor="#A39174" />
       <directionalLight ref={sun} castShadow shadow-mapSize={[SHADOW_SIZE, SHADOW_SIZE]} shadow-bias={-0.0004} />
     </>
   )
