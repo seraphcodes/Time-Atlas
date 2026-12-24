@@ -1,0 +1,10 @@
+/* Babylon keeps the look and controls of the Rome experience (rome.css) and
+   changes only what its longer list of places needs. */
+.babylon .rome-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; max-width: 100%; padding-inline: 1rem; scroll-padding-inline: 1rem; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1rem), transparent); }
+.babylon .rome-chips::-webkit-scrollbar { display: none; }
+.babylon .rome-chips .chip { flex: none; }
+.babylon .rome-chips::before, .babylon .rome-chips::after { content: ''; margin: auto; }
+.babylon .tag-disputed { border-style: dashed; }
+@media (min-width: 641px) {
+  .babylon .rome-dock { width: min(68rem, calc(100vw - var(--edge) * 2)); }
+}

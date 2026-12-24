@@ -146,8 +146,8 @@ export function buildStreet() {
     const px = F.x0 + 6 + i * 21, pz = F.z0 + 8 + j * 72, kind = (i * 3 + j * 5) % 4
     for (const [a, c, q, e] of [[px - 1, pz - 1, px + 20, pz - 0.2], [px - 1, pz - 1, px - 0.2, pz + 69]]) b.plain.box(a, c, q, e, 0, fy(px, pz) + 0.35, '#7C6546', N)
     if (kind === 0) continue
-    const n = LITE ? 60 : 260
-    for (let k = 0; k < n; k++) { const x = px + 1 + g() * 17, z = pz + 1 + g() * 65; plants.push([x, fy(x, z) - 0.03, z, 0.85 + g() * 0.5, (kind === 2 ? 0.7 : 1) * (0.8 + g() * 0.4), 0.85 + g() * 0.5, g() * 3, kind === 1 ? [1, 0.95, 0.85] : kind === 2 ? [0.62, 0.86, 0.5] : [0.92, 0.85, 0.72], 0]) }
+    const n = LITE ? 90 : 430
+    for (let k = 0; k < n; k++) { const x = px + 1 + g() * 17, z = pz + 1 + g() * 65; plants.push([x, fy(x, z) - 0.03, z, 0.85 + g() * 0.5, (kind === 2 ? 0.7 : 1) * (0.8 + g() * 0.4), 0.85 + g() * 0.5, g() * 3, kind === 1 ? [0.95, 0.93, 0.85] : kind === 2 ? [0.62, 0.86, 0.5] : [0.92, 0.85, 0.72], 0]) }
   }
   // shadufs: a pole on a post with a bucket and a mud counterweight
   for (const [x, z] of [[-470, -1564], [-440, -1560], [-505, -1572]]) { const gy = fy(x, z); b.mud.cyl(x, gy - 0.3, z, 0.35, 0.28, 2.2, '#A08664', 7); const A = [x, gy + 1.95, z]; for (let k = 0; k < 14; k++) { const t = k / 13 - 0.32; b.wood.cbox(A[0], A[1] + t * 2.4, A[2] - t * 5.2, 0.1, 0.12, 0.45, '#7A5C3A') } b.mud.cbox(x, A[1] - 0.95, A[2] + 1.75, 0.6, 0.5, 0.6, '#8A7459'); b.plain.cbox(x, A[1] + 0.1, A[2] - 3.5, 0.03, 1.5, 0.03, '#CDB98C'); b.plain.lathe(x, A[1] - 0.3, A[2] - 3.5, BOWL, '#7F5B38', 7, 1.5) }

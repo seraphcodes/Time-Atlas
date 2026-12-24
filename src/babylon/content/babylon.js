@@ -7,7 +7,7 @@ const BAKER = 'Heather Baker on Babylonian houses, Thin End of the Wedge podcast
 const SMB = 'Staatliche Museen zu Berlin, Vorderasiatisches Museum'
 const UN = 'UNESCO, Final Report on Damage Assessment in Babylon (2009)'
 const STREET = 'You are on foot. Drag to look around; pinch, scroll or use the arrow keys to walk; tap the ground to go there; double tap to fly up.'
-const MORNING = [48, 44]
+const MORNING = [40, 35]
 
 export const babylon = {
   region: 'Mesopotamia',
@@ -126,7 +126,7 @@ export const MARKERS = [
     text: 'Fifty metres of glazed brick, turned to the north so that the king’s guests stood in the shade. Yellow columns with pale blue scrolls stand on a dark blue ground, joined by palmettes, over a line of walking lions.',
     note: 'The pattern was put back together from fragments. The top of the wall is not known. The original lions here held their tails raised; ours use the lion of the street.',
     sources: [KOL, P],
-    view: { stand: [152.5, -596], az: 180, pol: 94, sun: [212, 34] },
+    view: { stand: [152.5, -596, 12.2], az: 180, pol: 97, sun: [212, 34] },
   },
   {
     id: 'throne', at: [152.5, 20.5, -541], range: 260, near: 40, pick: [8, 9, 3],
@@ -134,7 +134,7 @@ export const MARKERS = [
     text: 'The largest room of the palace: 52 by 17 metres, behind walls up to six metres thick. A deep niche faces the middle door, so the king on his throne could be seen from the court. A story set in a hall like this one tells of a hand that wrote on the wall at Belshazzar’s feast, forty years from now.',
     note: 'The room, the niche and the white plaster are excavated. The ceiling follows beam holes found in the palace. The throne, rugs, hangings, braziers and people are invented.',
     sources: [P, KOL, 'Book of Daniel 5'],
-    view: { stand: [152.5, -554.6], az: 180, pol: 92 },
+    view: { stand: [152.5, -555.2, 12.2], az: 180, pol: 93 },
   },
   {
     id: 'stairs', at: [0, 14, 99], range: 700, near: 130, pick: [12, 8, 20],
@@ -145,12 +145,12 @@ export const MARKERS = [
     view: { stand: [4, 126], az: 2, pol: 106, sun: MORNING },
   },
   {
-    id: 'terrace', at: [22, 39, 44], range: 900, near: 90, pick: [10, 4, 6],
+    id: 'terrace', at: [8, 39, 52], range: 900, near: 90, pick: [10, 4, 6],
     title: 'From the first terrace', when: '33 metres above the court', status: 'Standing', evidence: 'Invented',
     text: 'From here a priest looked over the whole religious heart of the city: the court below, more than 400 metres across, the white walls of Esagila, the bridge, and roofs all the way to the city wall.',
     note: 'The view is what our model shows from this height. Who was allowed up here is not known. ' + STREET,
     sources: [P],
-    view: { stand: [12, 43.6, 35.6], az: 186, pol: 100, sun: MORNING },
+    view: { stand: [7.8, 53.2, 35.6], az: 176, pol: 78, sun: MORNING },
   },
   {
     id: 'babel', at: [-52, 52, -30], range: 1500, near: 200, pick: [12, 10, 12],
@@ -206,7 +206,7 @@ export const MARKERS = [
     text: 'There is almost no rain here. Canals carried the river to the fields, and men lifted water the last step with a bucket on a balanced pole. Barley was the bread, the beer and often the money; dates were the sugar. Herodotus was so struck by the harvests that he feared nobody would believe his numbers.',
     note: 'The crops and methods are known. The position of this farm, its fields and canals is ours. ' + STREET,
     sources: [HDT, 'M. Jursa, Aspects of the Economic History of Babylonia (2010)'],
-    view: { stand: [-468, -1552], az: 205, pol: 92 },
+    view: { stand: [-497, -1549], az: 222, pol: 93 },
   },
   {
     id: 'walls', at: [900, 25, -724], look: [900, 8, -730], range: 2600, near: 260, pick: [160, 18, 24], box: [900, 9, -724], pair: 'wallsNow',
@@ -299,8 +299,8 @@ export const MARKERS = [
 ]
 
 export const SPOTS = [
-  { label: 'City' }, { label: 'Ishtar Gate', marker: 'gate' }, { label: 'Lions', marker: 'lions' }, { label: 'Ziggurat', marker: 'ziggurat' }, { label: 'Palace', marker: 'palace' }, { label: 'Throne room', marker: 'throne' },
-  { label: 'Market', marker: 'market' }, { label: 'A house', marker: 'house' }, { label: 'River', marker: 'euphrates' }, { label: 'Farm', marker: 'farm' }, { label: 'Hanging Gardens', marker: 'gardens' },
+  { label: 'City' }, { label: 'Gate', marker: 'gate' }, { label: 'Lions', marker: 'lions' }, { label: 'Ziggurat', marker: 'ziggurat' }, { label: 'Palace', marker: 'palace' }, { label: 'Throne', marker: 'throne' },
+  { label: 'Market', marker: 'market' }, { label: 'House', marker: 'house' }, { label: 'River', marker: 'euphrates' }, { label: 'Farm', marker: 'farm' }, { label: 'Gardens?', marker: 'gardens' },
 ]
 export const NOW_SPOTS = [
   { label: 'Site' }, { label: 'Gate', marker: 'gateNow' }, { label: 'Ziggurat', marker: 'zigguratNow' }, { label: 'Palace', marker: 'palaceNow' }, { label: 'Street', marker: 'streetNow' }, { label: 'The hill', marker: 'hillNow' }, { label: 'Walls', marker: 'wallsNow' },

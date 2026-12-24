@@ -53,7 +53,7 @@ export function cameraAt(t, pos, look) {
 
 const tracks = {
   day: track([[0, 0], [1.4, 0.55], [3, 1]]),
-  fog: track([[0, 0.000088], [1.2, 0.00009], [3, 0.0001]]),
+  fog: track([[0, 0.000062], [1.2, 0.00007], [3, 0.0001]]),
   fov: track([[0, 40], [1.1, 42], [2.6, 50], [3.05, 52], [3.6, 52]]),
   orbit: track([[ORBIT_FROM, 0], [T_END, 1]]),
 }

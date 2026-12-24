@@ -39,11 +39,11 @@ function ziggurat(b, s) {
   })
   const top = y
   // the shrine: blue-glazed by Nebuchadnezzar's own account
-  b.glaze.box(-12, -11.25, 12, 11.25, top, top + 15, STREET_BLUE, { top: ROOF })
+  b.glaze.box(-12, -11.25, 12, 11.25, top, top + 15, BLUE, { top: ROOF })
   b.glaze.crown(-12, -11.25, 12, 11.25, top + 15, BLUE, { w: 1.9, h: 1.8, d: 0.6, gap: 0.9, steps: 3 })
   for (const sd of ['n', 's', 'e', 'w']) {
     const c = { n: -11.25, s: 11.25, w: -12, e: 12 }[sd], a = sd === 'n' || sd === 's' ? 12 : 11.25
-    b.glaze.pilasters(sd, c, -a + 0.4, a - 0.4, top, top + 13, STREET_BLUE, { pitch: 3.8, w: 2, d: 0.4, rib: 0.15 })
+    b.glaze.pilasters(sd, c, -a + 0.4, a - 0.4, top, top + 13, BLUE, { pitch: 3.8, w: 2, d: 0.4, rib: 0.15 })
     const n = { n: [0, -1], s: [0, 1], w: [-1, 0], e: [1, 0] }[sd], q = c + (n[0] + n[1]) * 0.6
     if (sd === 'n') s.add(a, q, -a, q, top + 13.4, n, 'rosette', 0.9); if (sd === 's') s.add(-a, q, a, q, top + 13.4, n, 'rosette', 0.9)
     if (sd === 'e') s.add(q, a, q, -a, top + 13.4, n, 'rosette', 0.9); if (sd === 'w') s.add(q, -a, q, a, top + 13.4, n, 'rosette', 0.9)
@@ -99,6 +99,8 @@ export function temple(b, s, { x, z, w, d }, o = {}) {
     } else b.plaster.pilasters(sd, c[sd], a0 + 0.5, a1 - 0.5, y - 1, y + h - 0.6, WHITE, { pitch: 4.4, w: 2.2, d: 0.5, rib: 0.18 })
     // a bitumen dado against the damp
     const e = 0.06, k = sd === 'n' || sd === 'w' ? -1 : 1
+    const dado = (p, q) => q - p > 3 && b.plaster.pilasters(sd, c[sd], p, q, y - 1, y + 0.9, BLACK, { pitch: 4.4, w: 2.26, d: 0.54, rib: 0.2 })
+    if (sd === side) { dado(a0 + 0.5, m - 6.4); dado(m + 6.4, a1 - 0.5) } else dado(a0 + 0.5, a1 - 0.5)
     if (sd === 'n' || sd === 's') b.plaster.box(R[0], c[sd], R[2], c[sd] + k * e, y - 1, y + 0.9, BLACK, { solid: false, faces: sd })
     else b.plaster.box(c[sd], R[1], c[sd] + k * e, R[3], y - 1, y + 0.9, BLACK, { solid: false, faces: sd })
   }

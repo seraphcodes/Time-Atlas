@@ -18,7 +18,7 @@ const PHONE = LITE
 const SHADOW_SIZE = PHONE ? 1024 : 2048
 const SKY = {
   late: { zenith: '#34679F', horizon: '#D8C6A4', glow: '#F6CB90', sun: '#FFDFBA', sunI: 3.9, amb: 0.95 },
-  day: { zenith: '#4577AE', horizon: '#D3D2C4', glow: '#F3E2BE', sun: '#FFEBCB', sunI: 3.4, amb: 0.95 },
+  day: { zenith: '#4577AE', horizon: '#D3D2C4', glow: '#F3E2BE', sun: '#FFEBCB', sunI: 3.1, amb: 0.72 },
 }
 
 // Marker world positions, worked out once.
@@ -132,7 +132,7 @@ export function Director() {
     // Sun, sky and haze.
     const el = sunState.el * DEG, az = sunState.az * DEG
     atmos.uSunDir.value.set(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az))
-    const d = THREE.MathUtils.smoothstep(sunState.el, 26, 46)
+    const d = THREE.MathUtils.smoothstep(sunState.el, 25, 36)
     atmos.uZenith.value.lerpColors(pal.early.zenith, pal.day.zenith, d)
     atmos.uHorizon.value.lerpColors(pal.early.horizon, pal.day.horizon, d)
     atmos.uGlow.value.lerpColors(pal.early.glow, pal.day.glow, d)

@@ -8,6 +8,7 @@ import { batches, shade } from './build'
 import { MATS, bands } from './materials'
 import { BAKED, STREET_BLUE, Strips } from './Gate'
 import { LITE, rng } from './plan'
+import { cover, minus } from './mass'
 import { palm, plantMaterial, tuft } from './City'
 import { Many } from './many'
 import { getState, subscribeState } from '../state'
@@ -61,7 +62,23 @@ function Garden({ water }) {
     </group>
   )
 }
+// What stands on this side of the terrace while the garden is off: a plain wing
+// of the North Palace round two courts (inferred from the size of the terrace).
+function Wing() {
+  const geos = useMemo(() => {
+    const b = batches('plaster', 'baked', 'glaze'), W = '#D9C6A4', R = [56, -938, 134, -778], H = [[74, -918, 116, -880], [80, -846, 112, -806], [92, -880, 97, -846, 1]]
+    for (const [a, p, c, q] of minus(R, H)) b.plaster.box(a, p, c, q, 14, 23, W, { ...{ top: '#B39A74' }, solid: false })
+    for (const h of H) b.baked.box(h[0], h[1], h[2], h[3], 14, 15.05, '#A88862', { faces: 't', solid: false })
+    cover(b.plaster, H[2].slice(0, 4), 15, 4.5, 23, W, '#B39A74')
+    for (const [sd, c, a0, a1] of [['w', R[0], R[1], R[3]], ['e', R[2], R[1], R[3]], ['n', R[1], R[0], R[2]], ['s', R[3], R[0], R[2]], ['s', H[0][1], H[0][0], H[0][2]], ['e', H[0][0], H[0][1], H[0][3]], ['w', H[0][2], H[0][1], H[0][3]], ['s', H[1][1], H[1][0], H[1][2]]]) b.plaster.pilasters(sd, c, a0 + 1, a1 - 1, 15, 22.4, W, { pitch: 6, w: 2.8, d: 0.5, rib: 0.18 })
+    b.glaze.crown(...R, 23, STREET_BLUE, { w: 1.7, h: 1.4, d: 0.5, gap: 1 })
+    b.plaster.box(78, -874, 112, -852, 23, 26.5, W, { top: '#B39A74', solid: false })
+    return Object.entries(b).map(([k, v]) => [k, v.geometry()])
+  }, [])
+  return geos.map(([k, g]) => <mesh key={k} geometry={g} material={MATS[k]} castShadow receiveShadow />)
+}
+
 export function Gardens(props) {
   const on = useSyncExternalStore(subscribeState, () => getState().gardens)
-  return on ? <Garden {...props} /> : null
+  return on ? <Garden {...props} /> : <Wing />
 }

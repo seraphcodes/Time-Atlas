@@ -105,6 +105,7 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
     float furrow = 0.5 + 0.5 * sin(F.x * 3.4);
     field *= mix(1.0, 0.82 + 0.26 * furrow, mid * (1.0 - smoothstep(0.35, 1.0, fw)));
     field *= 0.84 + 0.30 * fbm(P * 0.05);
+    field *= mix(1.0, 0.70 + 0.34 * g1 + 0.24 * g2, close_); field = mix(field, field * vec3(1.25, 1.18, 0.95), close_ * 0.6 * smoothstep(0.7, 0.84, g3));
     // dykes with a ditch between the plots
     vec2 fc = fract(cell); vec2 e = min(fc, 1.0 - fc) * vec2(46.0, 270.0);
     float ed = min(e.x, e.y);
