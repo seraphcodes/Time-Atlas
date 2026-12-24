@@ -11,7 +11,7 @@ import { BAKED, MUD, STREET_BLUE } from './Gate'
 import { block } from './mass'
 
 const ROOF = '#AD9068'
-const M = { w: 1.9, h: 1.6, d: 0.7, gap: 1.3 }
+const M = LITE ? { w: 2.4, h: 1.5, d: 0.7, gap: 1.8, steps: 1 } : { w: 1.9, h: 1.6, d: 0.7, gap: 1.3 }
 
 // One side of the inner double wall. `out` = +1/-1 the way it faces.
 function side(b, axis, a0, a1, c, out, gates) {
@@ -234,11 +234,11 @@ function canalGeometry() {
 }
 
 export function Walls({ water }) {
-  const geos = useMemo(() => Object.entries(build()).map(([k, v]) => [k, v.geometry()]), [])
+  const geos = useMemo(() => Object.entries(build()).filter(([, v]) => v.n).flatMap(([k, v]) => v.chunks().map((g, i) => [k, g, k + i])), [])
   const canals = useMemo(canalGeometry, [])
   return (
     <group>
-      {geos.map(([k, g]) => <mesh key={k} geometry={g} material={MATS[k]} castShadow receiveShadow />)}
+      {geos.map(([k, g, id]) => <mesh key={id} geometry={g} material={MATS[k]} castShadow receiveShadow />)}
       <OuterWall />
       <mesh geometry={canals.bank} material={MATS.plain} receiveShadow />
       <mesh geometry={canals.water} material={water} />

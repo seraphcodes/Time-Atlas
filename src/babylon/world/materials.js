@@ -96,7 +96,7 @@ export const baked = surface({ roughness: 0.9 }, {
   color: /* glsl */ `
 vec2 q = wallUv();
 float mFw = max(fwidth(q.x), fwidth(q.y));
-bool flr = abs(vN.y) > 0.7; float mNear = flr ? 1.0 - smoothstep(0.03, 0.20, mFw) : 1.0 - smoothstep(0.012, 0.06, mFw), mMid = 1.0 - smoothstep(0.1, 0.7, mFw);
+bool flr = abs(vN.y) > 0.7; float mNear = flr ? 1.0 - smoothstep(0.015, 0.085, mFw) : 1.0 - smoothstep(0.012, 0.06, mFw), mMid = 1.0 - smoothstep(0.1, 0.7, mFw);
 vec3 bk = bricks(q, flr ? vec2(0.33) : vec2(0.33, 0.10));
 float id = hash21(bk.yz + 7.0);
 float bJ = 1.0 - smoothstep(0.003, 0.011, bk.x);

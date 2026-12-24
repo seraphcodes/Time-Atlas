@@ -208,7 +208,7 @@ export function tuft(kind, h, w) {
   const g = new Leafy(), u = kind === 'reed' ? [0.02, 0.48] : [0.52, 0.99], v = [1 - 424 / 512, 1 - 170 / 512]
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI, c = (Math.cos(a) * w) / 2, s = (Math.sin(a) * w) / 2, N = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]]
-    g.quad([[-c, 0, -s], [c, 0, s], [c, h, s], [-c, h, -s]], N, [[u[0], v[0]], [u[1], v[0]], [u[1], v[1]], [u[0], v[1]]], kind === 'reed' ? [0.62, 0.70, 0.42] : [0.78, 0.71, 0.50])
+    g.quad([[-c, 0, -s], [c, 0, s], [c, h, s], [-c, h, -s]], N, [[u[0], v[0]], [u[1], v[0]], [u[1], v[1]], [u[0], v[1]]], kind === 'reed' ? [0.62, 0.70, 0.42] : [1.12, 1.06, 0.80])
   }
   return g.geometry()
 }

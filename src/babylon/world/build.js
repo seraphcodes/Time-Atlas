@@ -186,6 +186,21 @@ export class Batch {
     addSolid(ax[0], az[0], ax[1], az[1], ys, y1)
     return this
   }
+  // The same triangles sorted into tiles, so what is off screen is skipped.
+  chunks(size = 420) {
+    const bins = new Map(), P = this.pos
+    for (let t = 0; t < this.n; t += 3) {
+      const i = t * 3, k = Math.floor((P[i] + P[i + 3] + P[i + 6]) / 3 / size) * 4096 + Math.floor((P[i + 2] + P[i + 5] + P[i + 8]) / 3 / size)
+      const b = bins.get(k)
+      if (b) b.push(t)
+      else bins.set(k, [t])
+    }
+    return [...bins.values()].map((list) => {
+      const b = { n: list.length * 3, pos: new Float32Array(list.length * 9), nrm: new Float32Array(list.length * 9), col: new Float32Array(list.length * 9) }
+      list.forEach((t, j) => { for (const a of ['pos', 'nrm', 'col']) b[a].set(this[a].subarray(t * 3, t * 3 + 9), j * 9) })
+      return Batch.prototype.geometry.call(b)
+    })
+  }
   geometry() {
     const g = new THREE.BufferGeometry(), n = this.n * 3
     g.setAttribute('position', new THREE.BufferAttribute(this.pos.slice(0, n), 3))
