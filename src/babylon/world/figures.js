@@ -8,11 +8,13 @@ import { NOISE_GLSL, atmos } from '../../design/glsl'
 
 export const ROLE = { robe: 0, skin: 1, hair: 2, trim: 3, prop: 4 }
 class Fig {
-  constructor() { this.p = []; this.n = []; this.c = []; this.r = [] }
+  // lite: the shape seen from a distance, with fewer sides and no small parts
+  constructor(lite) { this.lite = lite; this.p = []; this.n = []; this.c = []; this.r = [] }
   v(p, n, c, role, limb) { this.p.push(...p); this.n.push(...n); this.c.push(...c); this.r.push(role, limb) }
   // a tube through rings: [x, y, z, rx, rz]; closed ends
   tube(rings, role, limb = 0, o = {}) {
-    const seg = o.seg || 8, col = o.col || [1, 1, 1], R = []
+    if (this.lite && Math.max(...rings.map((q) => q[3])) < 0.024 && role !== 4) return this
+    const seg = this.lite ? Math.min(5, o.seg || 8) : o.seg || 8, col = o.col || [1, 1, 1], R = []
     for (let i = 0; i < rings.length; i++) {
       const [x, y, z, rx, rz = rx] = rings[i], A = rings[Math.max(0, i - 1)], B = rings[Math.min(rings.length - 1, i + 1)]
       const ax = new THREE.Vector3(B[0] - A[0], B[1] - A[1], B[2] - A[2]).normalize()
@@ -37,7 +39,8 @@ class Fig {
     return this
   }
   ball(x, y, z, rx, ry, rz, role, limb = 0, o = {}) {
-    const n = o.n || 4, rings = []
+    if (this.lite && Math.max(rx, ry, rz) < 0.05) return this
+    const n = this.lite ? Math.min(3, o.n || 4) : o.n || 4, rings = []
     for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI, k = Math.max(0.12, Math.sin(a)); rings.push([x, y - Math.cos(a) * ry, z, rx * k, rz * k]) }
     return this.tube(rings, role, limb, { seg: o.seg || 8, col: o.col })
   }
@@ -55,8 +58,8 @@ class Fig {
 }
 // limbs: 1 left leg, 2 right leg, 3 left arm, 4 right arm (swinging), 5 robe hem,
 // 6 arm raised to a load (still), 7 working arms, 8 head
-function person(kind) {
-  const f = new Fig(), sit = kind === 'seated' || kind === 'weaver', long = !['worker', 'porter', 'guard', 'boat'].includes(kind)
+function person(kind, lite) {
+  const f = new Fig(lite), sit = kind === 'seated' || kind === 'weaver', long = !['worker', 'porter', 'guard', 'boat'].includes(kind)
   if (sit) {
     // kneeling on a mat, robe spread round the knees
     f.tube([[0, 0.02, 0.12, 0.34, 0.36], [0, 0.18, 0.10, 0.33, 0.35], [0, 0.30, 0.0, 0.25, 0.22], [0, 0.55, -0.02, 0.165, 0.13], [0, 0.80, 0, 0.20, 0.13], [0, 0.90, 0, 0.09, 0.08]], 0, 0, { seg: 10, fold: 0.03 })
@@ -107,8 +110,8 @@ function person(kind) {
   return f.geometry()
 }
 
-function beast(kind) {
-  const f = new Fig(), legs = (xs, zs, y, r0, r1, role = 0) => { let k = 0; for (const z of zs) for (const x of xs) { f.tube([[x, y, z, r0], [x, y * 0.5, z + (z > 0 ? 0.02 : -0.03), r1 * 1.15], [x, 0.05, z, r1], [x, 0, z + 0.02, r1 * 1.25]], role, (k + (z > 0 ? 0 : 1)) % 2 ? 1 : 2, { seg: 5, cols: [[1, 1, 1], [0.9, 0.9, 0.9], [0.55, 0.5, 0.45]] }); k++ } }
+function beast(kind, lite) {
+  const f = new Fig(lite), legs = (xs, zs, y, r0, r1, role = 0) => { let k = 0; for (const z of zs) for (const x of xs) { f.tube([[x, y, z, r0], [x, y * 0.5, z + (z > 0 ? 0.02 : -0.03), r1 * 1.15], [x, 0.05, z, r1], [x, 0, z + 0.02, r1 * 1.25]], role, (k + (z > 0 ? 0 : 1)) % 2 ? 1 : 2, { seg: 5, cols: [[1, 1, 1], [0.9, 0.9, 0.9], [0.55, 0.5, 0.45]] }); k++ } }
   if (kind === 'donkey') {
     f.tube([[0, 0.92, -0.56, 0.12], [0, 0.90, -0.42, 0.21, 0.22], [0, 0.86, 0, 0.22, 0.25], [0, 0.90, 0.36, 0.19, 0.22], [0, 1.0, 0.52, 0.12, 0.15]], 0, 0, { seg: 9, cols: [[1, 1, 1]] })
     legs([-0.12, 0.12], [-0.42, 0.36], 0.82, 0.085, 0.035)
@@ -132,7 +135,7 @@ function beast(kind) {
 
 export const KINDS = ['man', 'woman', 'worker', 'porter', 'jarwoman', 'guard', 'priest', 'seated', 'staff', 'boat']
 export const BEASTS = ['donkey', 'sheep', 'ox']
-export const makeFigure = (k) => (BEASTS.includes(k) ? beast(k) : person(k))
+export const makeFigure = (k, lite) => (BEASTS.includes(k) ? beast(k, lite) : person(k, lite))
 
 // instance attributes: colour = robe; aVar = phase, stride (0 standing), skin, hair;
 // aTrim = second colour

@@ -151,8 +151,8 @@ const CAP = LITE ? 150 : 330
 export function Life() {
   const d = useMemo(() => {
     const kinds = [...KINDS, ...BEASTS], mat = figureMaterial(), group = new THREE.Group(), meshes = {}
-    for (const k of kinds) {
-      const g = makeFigure(k), im = new THREE.InstancedMesh(g, mat, CAP)
+    for (const name of kinds.flatMap((k) => [k, k + '~'])) {
+      const k = name, g = makeFigure(name.replace('~', ''), name.endsWith('~')), im = new THREE.InstancedMesh(g, mat, CAP)
       im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 3), 3)
       g.setAttribute('aVar', new THREE.InstancedBufferAttribute(new Float32Array(CAP * 4), 4)); g.setAttribute('aTrim', new THREE.InstancedBufferAttribute(new Float32Array(CAP * 3), 3))
       for (const a of [im.instanceMatrix, im.instanceColor, g.attributes.aVar, g.attributes.aTrim]) a.setUsage(THREE.DynamicDrawUsage)
@@ -174,7 +174,8 @@ export function Life() {
     d.t += dt
     for (const k in d.meshes) d.meshes[k].count = 0
     const push = (a, x, y, z, yaw) => {
-      const im = d.meshes[a.kind], i = im.count
+      const close = (x - cp.x) ** 2 + (z - cp.z) ** 2 < (LITE ? 200 : 1300)
+      const im = d.meshes[close ? a.kind : a.kind + '~'], i = im.count
       if (i >= CAP) return
       im.count++
       const s = a.size, c = Math.cos(yaw) * s, sn = Math.sin(yaw) * s, A = im.instanceMatrix.array, j = i * 16
