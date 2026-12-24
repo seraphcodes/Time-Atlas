@@ -21,6 +21,8 @@ All checks ran in a cloud workspace **without a graphics card** (Chrome with sof
 | Draw calls | 110 to 260 | 115 to 170 |
 | New pictures downloaded | about 0.5 MB | the same |
 
+Load on a simulated 9 Mbit/s phone connection: about 1.4 s to download 1.2 MB, about 1.1 s to build the city on this machine's processor. The first picture then takes several more seconds here only because there is no graphics chip.
+
 Rome's phone tier was 0.7 to 0.9 million, so phones should feel similar. That is a guess until someone tries.
 
 ## Visual review: what was found and fixed
