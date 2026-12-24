@@ -110,10 +110,12 @@ function plateau(x, z) {
 // height of the ground at the foot of the cliffs, by direction (degrees, 0 east, 90 south)
 const FOOT = track([[-180, 131], [-165, 127], [-140, 119], [-100, 118], [-60, 121], [-20, 120], [0, 119], [40, 114], [75, 115], [100, 117], [130, 118], [155, 125], [172, 131], [180, 131]])
 const WALLED = track([[-180, 0], [-160, 5], [-140, 6], [-90, 5], [-40, 7], [0, 10], [40, 14], [80, 16], [120, 13], [150, 9], [170, 3], [180, 0]]) // how much of the drop is masonry
+export const WALLED_AT = (x, z) => WALLED(Math.atan2(z, x + 5) / DEG)
 export const acroIn = (x, z) => x > ACRO_BOX[0] && x < ACRO_BOX[2] && z > ACRO_BOX[1] && z < ACRO_BOX[3] && inside(CIRCUIT, x, z)
 
 // The ramp up to the gate and its approach from the west
-export const RAMP = { pts: [[-262, 12], [-222, -2], [-190, -6], [-152, -13.5]], y: track([[0, 118], [42, 124.5], [74, 131.5], [113, 142.2]]), w: 10.5 }
+export const onRock = (px, py, a = -7, y = 0) => { const [x, z] = S(px, py); return frame(x, z, a, y) }
+export const RAMP = { pts: [[-262, 12], [-224, 1], [-186, -7.6], [-138.4, -18.6]], y: track([[0, 119], [40, 124.5], [79, 132.5], [122, 143.3]]), w: 10.5 }
 
 // ---------- flattened building ground ----------
 // [frame, half length, half width, height, softness]
@@ -121,7 +123,7 @@ const K = 2.1 // px per metre on the Agora plan
 const A = (px, py) => [-462 + (px - 165) / K, -446 + (py - 255) / K]
 const at = (px, py, a) => { const [x, z] = A(px, py); return frame(x, z, a) }
 export const PARTHENON = frame(0, 0, -13, 155.4)
-export const PROPYLAIA = frame(...S(414, 345), -13, 145.0)
+export const PROPYLAIA = frame(...S(417, 353), -13, 143.4)
 export const HEPHAISTEION = { ...at(165, 255, 14), y: 67.6 }
 export const THOLOS = { ...at(261, 435, 0), y: 57.6 }
 export const BOULEUTERION = { ...at(288, 364, 10), y: 57.2 }
@@ -140,11 +142,13 @@ export const THEATRE = frame(100, 128, 0, 91.5)
 export const ODEION = frame(...S(968, 509), 45 + 6.3, 95.5)
 export const STOA_D = frame(108, 176, 6, 88)
 export const DIPYLON = frame(-690, -790, -48, 45.4)
-export const KERAMEIKOS = frame(-600, -700, -38, 48)
-export const QUARTER = { x: -430, z: -170, r: 90 } // houses and workshops under the Areopagus
+export const KERAMEIKOS = frame(-621, -781, 49, 48.4)
+// houses and workshops in the hollow between the Areopagus and the Pnyx
+const Q = (x, z, a) => { const f = frame(x, z, a); f.y = Math.round((rawLand(x, z) - 0.6) * 10) / 10; return f }
+export const HOUSE = Q(-444.2, -114, 69), SCULPTOR = Q(-465.6, -105.6, 249), FOUNDRY = Q(-471.4, -193.6, 72), TAVERN = Q(-494.6, -186.2, 252)
 const PADS = [
-  [HEPHAISTEION, 24, 15, 67.6, 16], [THOLOS, 13, 13, 57.6, 10], [BOULEUTERION, 15, 15, 57.2, 9], [BASILEIOS, 7, 12, 53.4, 8], [ZEUSSITE, 12, 26, 54.6, 8], [POIKILE, 26, 10, 52.9, 9], [TWELVE, 9, 9, 54, 9],
-  [STRATEGEION, 14, 12, 61, 8], [AIAKEION, 19, 16, 61.6, 10], [FOUNTAIN, 13, 7, 68, 8], [SIMON, 7, 8, 59.4, 6], [ODEION, 37, 34, 95.5, 14], [STOA_D, 40, 8, 88, 10], [DIPYLON, 24, 26, 45.4, 16], [KERAMEIKOS, 17, 15, 48, 10],
+  [HEPHAISTEION, 26, 22, 67.6, 26], [THOLOS, 13, 13, 57.6, 10], [BOULEUTERION, 15, 15, 57.2, 9], [BASILEIOS, 7, 12, 53.4, 8], [ZEUSSITE, 12, 26, 54.6, 8], [POIKILE, 26, 10, 52.9, 9], [TWELVE, 9, 9, 54, 9],
+  [STRATEGEION, 14, 12, 61, 8], [AIAKEION, 19, 16, 61.6, 10], [FOUNTAIN, 13, 7, 68, 8], [SIMON, 7, 8, 59.4, 6], [ODEION, 37, 34, 95.5, 14], [STOA_D, 40, 8, 88, 10], [DIPYLON, 24, 26, 45.4, 16], [KERAMEIKOS, 17.5, 15, 48.4, 12], [HOUSE, 11, 9.4, HOUSE.y, 9], [SCULPTOR, 10, 9, SCULPTOR.y, 9], [FOUNDRY, 10, 9, FOUNDRY.y, 9], [TAVERN, 8, 8, TAVERN.y, 8],
 ]
 
 // ---------- streets, from the public-domain map of Athens c. 430 BC ----------
@@ -198,18 +202,23 @@ export const GATES = [{ at: M(664, 233), name: 'Acharnian Gate' }, { at: M(802, 
 // ---------- the shaped land ----------
 const bump = (x, z, cx, cz, a, ra, rb) => { const c = Math.cos(a * DEG), s = Math.sin(a * DEG), dx = x - cx, dz = z - cz, u = (dx * c + dz * s) / ra, v = (-dx * s + dz * c) / rb; return u * u + v * v }
 export const AREOPAGUS = { x: -262, z: -92, a: 22, y: 114 }
+// The square itself lay five to eight metres below today's town: levels from the excavated buildings.
+const FLAT = [A(285, 60), A(470, 10), A(560, 90), A(760, 470), A(790, 690), A(600, 700), A(330, 650), A(235, 560), A(228, 420), A(262, 330), A(288, 200)], FLATR = closed(FLAT)
+const LEVELS = [[-377, -508, 53.3], [-332, -533, 52.8], [-391, -473, 54.5], [-338, -477, 53.9], [-403, -394, 57.1], [-416, -360, 57.5], [-370, -289, 61.5], [-248, -257, 67.8], [-300, -385, 57.6], [-262, -330, 61.2], [-222, -400, 59.4], [-262, -480, 55.4], [-176, -330, 65], [-190, -270, 69], [-320, -320, 60.4]]
+function square(x, z) { let s = 0, w = 0; for (const [a, b, h] of LEVELS) { const k = 1 / (1 + ((x - a) ** 2 + (z - b) ** 2) / 500) ** 1.5; s += h * k; w += k } return s / w + (noise(x * 0.09, z * 0.09) - 0.5) * 0.35 }
 function landAt(x, z) {
   let h = rawLand(x, z)
   const r = Math.hypot(x, z)
   if (r < 1500) {
     // small folds the model is too coarse to know
-    h += (noise(x * 0.018, z * 0.018) - 0.5) * 2.4 + (noise(x * 0.07, z * 0.07) - 0.5) * 0.7
+    const e = smoothstep(1500, 1200, r)
+    h += ((noise(x * 0.018, z * 0.018) - 0.5) * 2.4 + (noise(x * 0.07, z * 0.07) - 0.5) * 0.7) * e
     // the Areopagus: a bare hump of limestone, steep to the north and east
     const q = bump(x, z, AREOPAGUS.x, AREOPAGUS.z, AREOPAGUS.a, 74, 34)
     if (q < 5) { const k = Math.exp(-q * 1.15), crag = smoothstep(1.05, 0.55, q + (noise(x * 0.09, z * 0.09) - 0.5) * 0.5); h = Math.max(h, lerp(h, 105.5, k)) + crag * (6.2 + 2.2 * (noise(x * 0.16, z * 0.16) - 0.5)) }
     // the Pnyx: an even slope facing the speaker (see PNYX)
     const c = Math.cos(PNYX.a * DEG), s = Math.sin(PNYX.a * DEG), u = (x - PNYX.x) * c + (z - PNYX.z) * s, v = -(x - PNYX.x) * s + (z - PNYX.z) * c
-    const w = smoothstep(62, 36, Math.abs(v)) * smoothstep(-34, -10, u) * smoothstep(74, 52, u)
+    const w = smoothstep(86, 40, Math.abs(v)) * smoothstep(-52, -8, u) * smoothstep(100, 52, u)
     if (w > 0) h = lerp(h, PNYX.y + Math.max(0, u) * 0.155 + v * v * 0.0008, w)
     // the hollow of the theatre under the south-east cliff
     const [tx, tz] = [x - THEATRE.x, z - THEATRE.z], td = Math.hypot(tx, tz * 0.95)
@@ -218,6 +227,7 @@ function landAt(x, z) {
       h = lerp(h, tz > 8 ? THEATRE.y : bowl, smoothstep(96, 60, td) * smoothstep(36, 16, tz))
     }
   }
+  if (x > -560 && x < -90 && z > -640 && z < -110) { const d = inside(FLAT, x, z) ? 0 : segDist(FLATR, x, z); if (d < 80) h = lerp(square(x, z), h, smoothstep(0, 80, d)) }
   for (const [f, hx, hz, y, soft] of PADS) {
     const dx = x - f.x, dz = z - f.z
     if (Math.abs(dx) + Math.abs(dz) > (hx + hz + soft) * 1.5) continue
@@ -240,14 +250,20 @@ function acropolis(x, z, h) {
 }
 function ramp(x, z, h) {
   const P = RAMP.pts
-  if (x < -280 || x > -140 || z < -40 || z > 40) return h
+  if (x < -310 || x > -134 || z < -70 || z > 62) return h
   let best = 1e9, s = 0, at = 0
   for (let i = 0; i < P.length - 1; i++) {
     const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az), t = clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / (L * L), 0, 1), d = Math.hypot(x - lerp(ax, bx, t), z - lerp(az, bz, t))
     if (d < best) { best = d; at = s + t * L }
     s += L
   }
-  return lerp(RAMP.y(at), h, smoothstep(RAMP.w - 1, RAMP.w + 13, best))
+  return lerp(RAMP.y(at), h, smoothstep(RAMP.w - 4, RAMP.w + 34, best))
+}
+function gateGround(x, z, h) {
+  const [u, v] = toLocal(PROPYLAIA, x, z), w = Math.abs(v)
+  if (u < -14 || u > 36 || w > 24) return h
+  const y = u < 13.6 ? PROPYLAIA.y - 0.5 : PROPYLAIA.y + 2.5, e = smoothstep(11.5, 22, w)
+  return u < 13.6 ? lerp(y, h, Math.max(e, smoothstep(-12, -14, u))) : lerp(y, h, Math.max(e, smoothstep(15, 36, u)))
 }
 
 // The core is worked out once on a grid (and read back smoothly); far land directly.
@@ -267,7 +283,7 @@ export function ancientHeight(x, z) {
     const c = core(), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, p = j * G.n + i
     h = lerp(lerp(c[p], c[p + 1], f), lerp(c[p + G.n], c[p + G.n + 1], f), g)
   } else h = landAt(x, z)
-  if (x > -300 && x < 300 && z > -240 && z < 220) { h = acropolis(x, z, h); h = ramp(x, z, h) }
+  if (x > -300 && x < 300 && z > -240 && z < 220) { h = acropolis(x, z, h); h = ramp(x, z, h); h = gateGround(x, z, h) }
   return h
 }
 // Today the same rock and hills; the excavated Agora lies a few metres below the modern town.

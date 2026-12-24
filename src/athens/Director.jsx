@@ -6,8 +6,8 @@ import * as THREE from 'three'
 import { atmos } from '../design/glsl'
 import { advance, cameraAt, journey, ORBIT_FROM } from './journey'
 import { attachRig, applyOrbit, picking, framing, walk, sun as sunState, setSun } from './rig'
-import { groundAt, LITE } from './world/plan'
-import { MARKERS } from './content/babylon'
+import { groundAt, LITE, PARTHENON, toLocal } from './world/plan'
+import { MARKERS } from './content/athens'
 import { skyEnvironment } from './world/skyEnv'
 import { updateSound } from './sound'
 import { getState } from './state'
@@ -17,9 +17,9 @@ const DEG = Math.PI / 180
 const PHONE = LITE
 const SHADOW_SIZE = PHONE ? 1024 : 2048
 const SKY = {
-  late: { zenith: '#34679F', horizon: '#D8C6A4', glow: '#F6CB90', sun: '#FFDFBA', sunI: 3.9, amb: 0.95 },
-  dawn: { zenith: '#3E5C8C', horizon: '#E2B48C', glow: '#FFB768', sun: '#FFB26B', sunI: 3.1, amb: 0.8 },
-  day: { zenith: '#4577AE', horizon: '#D3D2C4', glow: '#F3E2BE', sun: '#FFEBCB', sunI: 3.1, amb: 0.72 },
+  late: { zenith: '#2F66A6', horizon: '#CFCDC0', glow: '#F4D5A6', sun: '#FFE0BC', sunI: 3.7, amb: 0.95 },
+  dawn: { zenith: '#3E5F94', horizon: '#DDB99A', glow: '#FFBE78', sun: '#FFB878', sunI: 3.1, amb: 0.8 },
+  day: { zenith: '#3A73B4', horizon: '#C6D3DB', glow: '#EFE6D0', sun: '#FFF0D8', sunI: 3.2, amb: 0.78 },
 }
 
 // Marker world positions, worked out once.
@@ -28,7 +28,7 @@ export const markerPos = MARKERS.map((m) => new THREE.Vector3(...m.at))
 const v3 = new THREE.Vector3()
 const fwd = new THREE.Vector3()
 const WHITE = new THREE.Color('#ffffff')
-const JOURNEY_MARKERS = new Set(['gate', 'lions'])
+const JOURNEY_MARKERS = new Set(['parthenon', 'propylaia'])
 
 function projectMarkers(camera, size, t, orbiting) {
   camera.getWorldDirection(fwd)
@@ -57,7 +57,8 @@ function projectMarkers(camera, size, t, orbiting) {
   })
 }
 
-const HALL = new THREE.Color('#FFB878')
+const HALL = new THREE.Color('#FFDDAE')
+const inNaos = (x, y, z) => { const [u, v] = toLocal(PARTHENON, x, z); return u > -11 && u < 21 && Math.abs(v) < 9.6 && y > PARTHENON.y && y < PARTHENON.y + 13 }
 const calmSun = (s) => Math.abs(s.want[0] - s.az) < 0.01
 
 export function Director() {
@@ -71,7 +72,7 @@ export function Director() {
   }, [])
 
   useLayoutEffect(() => {
-    scene.fog = new THREE.FogExp2('#D7BFA0', 0.00015)
+    scene.fog = new THREE.FogExp2('#D7BFA0', 0.00004)
     gl.toneMappingExposure = 1.02
     camera.near = 2
     camera.far = 60000
@@ -104,8 +105,6 @@ export function Director() {
     // On a tall phone screen the camera stands a little further back.
     const aspect = size.width / size.height
     if (aspect < 1) pos.addScaledVector(v3.copy(pos).sub(look).normalize(), 160 * (1 - aspect) * THREE.MathUtils.smoothstep(t, 0.1, 0.6) * (1 - THREE.MathUtils.smoothstep(t, 2, 2.9)))
-    // on a wide screen the title stands left of the ziggurat
-    else look.z -= 95 * Math.min(1, aspect - 1) * (1 - THREE.MathUtils.smoothstep(t, 0.05, 0.6))
     applyOrbit(dt, v.orbit, pos, look)
     // never below the roofs, except when standing in a street
     pos.y = Math.max(pos.y, groundAt(pos.x, pos.z) + 1.2)
@@ -146,6 +145,7 @@ export function Director() {
     const d = THREE.MathUtils.smoothstep(sunState.el, 25, 36)
     // a low sun colours everything: blend towards dawn under about 18 degrees
     const lowSun = 1 - THREE.MathUtils.smoothstep(sunState.el, 8, 20)
+    const above = pos.y - groundAt(pos.x, pos.z)
     for (const n of ['zenith', 'horizon', 'glow', 'sun']) pal.early[n].lerpColors(pal.late[n], pal.dawn[n], lowSun)
     for (const n of ['sunI', 'amb']) pal.early[n] = THREE.MathUtils.lerp(pal.late[n], pal.dawn[n], lowSun)
     atmos.uZenith.value.lerpColors(pal.early.zenith, pal.day.zenith, d)
@@ -158,7 +158,7 @@ export function Director() {
     const toSun = Math.max((fwd.x * k.sunFlat.x + fwd.z * k.sunFlat.y) / flat, 0)
     atmos.uFogColor.value.copy(atmos.uHorizon.value).lerp(atmos.uGlow.value, Math.pow(toSun, 4) * 0.7)
     // Less haze when close to the ground, so the streets stay crisp.
-    const fog = v.fog * THREE.MathUtils.lerp(0.75, 1, THREE.MathUtils.smoothstep(pos.y, 80, 700))
+    const fog = v.fog * THREE.MathUtils.lerp(0.75, 1, THREE.MathUtils.smoothstep(above, 40, 600))
     atmos.uFogDensity.value = fog
     scene.fog.color.copy(atmos.uFogColor.value)
     scene.fog.density = fog
@@ -166,12 +166,12 @@ export function Director() {
     sun.current.color.copy(atmos.uSunColor.value)
     sun.current.intensity = THREE.MathUtils.lerp(pal.early.sunI, pal.day.sunI, d)
     hemi.current.intensity = THREE.MathUtils.lerp(pal.early.amb, pal.day.amb, d)
-    // phones have no lamp in the throne room: the whole room glows instead
-    const inHall = PHONE && pos.x > 126 && pos.x < 179 && pos.z > -563 && pos.z < -538 && pos.y > 11 && pos.y < 27
+    // inside the Parthenon the marble and the gold pass the daylight on
+    const inHall = inNaos(pos.x, pos.y, pos.z)
     k.hall = THREE.MathUtils.lerp(k.hall ?? 0, inHall ? 1 : 0, 1 - Math.exp(-3 * dt))
     hemi.current.color.copy(atmos.uZenith.value).lerp(WHITE, 0.45)
-    hemi.current.groundColor.set('#A39174')
-    if (k.hall > 0.01) { hemi.current.intensity *= 1 + 1.5 * k.hall; hemi.current.color.lerp(HALL, 0.7 * k.hall); hemi.current.groundColor.lerp(HALL, 0.6 * k.hall) }
+    hemi.current.groundColor.set('#B3A68C')
+    if (k.hall > 0.01) { hemi.current.intensity *= 1 + (PHONE ? 0.7 : 0.05) * k.hall; hemi.current.color.lerp(HALL, 0.7 * k.hall); hemi.current.groundColor.lerp(HALL, 0.6 * k.hall) }
     skyEnvironment(gl, scene, sunState)
     updateSound(pos, dt)
 
@@ -191,7 +191,7 @@ export function Director() {
     const texel = (2 * s) / SHADOW_SIZE
     focus.x = Math.round(focus.x / texel) * texel
     focus.z = Math.round(focus.z / texel) * texel
-    focus.y = height < 40 ? pos.y - height : 0
+    focus.y = height < 40 ? pos.y - height : groundAt(look.x, look.z)
     // From high up on a phone the shadow map is redrawn every few frames, camera and
     // map together, so the shadows stay in place and only lag a little.
     const every = !PHONE || s <= 95 ? 1 : height > 300 ? 4 : height > 90 ? 2 : 1

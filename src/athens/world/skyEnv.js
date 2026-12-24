@@ -23,7 +23,7 @@ export function skyEnvironment(gl, scene, sun) {
           vec3 d = normalize(vD);
           vec3 c = skyColor(d) * 1.05;
           float side = 0.5 + 0.5 * dot(normalize(d.xz + 1e-4), normalize(uSunDir.xz));
-          vec3 ground = vec3(0.40, 0.29, 0.18) * mix(0.75, 0.42, side);
+          vec3 ground = vec3(0.46, 0.39, 0.29) * mix(0.75, 0.42, side);
           c = mix(c, ground, smoothstep(0.03, -0.12, d.y));
           gl_FragColor = vec4(c, 1.0);
         }`,

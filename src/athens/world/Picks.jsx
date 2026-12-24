@@ -3,7 +3,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useNow } from './era'
-import { MARKERS } from '../content/babylon'
+import { MARKERS } from '../content/athens'
 import { picking } from '../rig'
 
 export function Picks() {

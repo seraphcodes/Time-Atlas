@@ -1,13 +1,13 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { BabylonOverlay } from './BabylonOverlay'
+import { AthensOverlay } from './AthensOverlay'
 import { journey, T_END, SCREENS_PER_SCENE } from './journey'
-import { babylon, MARKERS } from './content/babylon'
+import { athens, MARKERS } from './content/athens'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const Scene = lazy(() => import('./BabylonScene'))
+const Scene = lazy(() => import('./AthensScene'))
 
 function webglWorks() {
   try {
@@ -23,9 +23,9 @@ function Fallback({ reason }) {
   return (
     <main className="fallback">
       <p className="fallback-wordmark">TimeAtlas</p>
-      <h1>{babylon.place}, {babylon.dateline}</h1>
+      <h1>{athens.place}, {athens.dateline}</h1>
       <p className="fallback-reason">{reason}</p>
-      {babylon.captions.map((c) => (
+      {athens.captions.map((c) => (
         <section key={c.title}>
           <h2>{c.title}</h2>
           <p>{c.text}</p>
@@ -60,19 +60,19 @@ function Loading({ done }) {
   return (
     <div className={`loading ${done ? 'is-done' : ''}`} role="status" aria-live="polite" aria-hidden={done}>
       <p className="loading-wordmark">TimeAtlas</p>
-      <p className="loading-line">Preparing {babylon.place}, {babylon.dateline}</p>
+      <p className="loading-line">Preparing {athens.place}, {athens.dateline}</p>
       <span className="loading-rod" aria-hidden="true" />
     </div>
   )
 }
 
-export default function BabylonApp() {
+export default function AthensApp() {
   const scroller = useRef()
   const [ready, setReady] = useState(false)
   const [webgl] = useState(webglWorks)
 
   useEffect(() => {
-    document.documentElement.classList.add('rome', 'babylon')
+    document.documentElement.classList.add('rome', 'athens')
     const st = ScrollTrigger.create({
       trigger: scroller.current,
       start: 'top top',
@@ -88,7 +88,7 @@ export default function BabylonApp() {
 
   return (
     <main>
-      <h1 className="sr-only">TimeAtlas: {babylon.place}, {babylon.dateline}. An interactive 3D journey.</h1>
+      <h1 className="sr-only">TimeAtlas: {athens.place}, {athens.dateline}. An interactive 3D journey.</h1>
       <div className={`stage ${ready ? 'is-ready' : ''}`} aria-hidden="true">
         <Guard>
           <Suspense fallback={null}>
@@ -96,7 +96,7 @@ export default function BabylonApp() {
           </Suspense>
         </Guard>
       </div>
-      <BabylonOverlay />
+      <AthensOverlay />
       <Loading done={ready} />
       <div ref={scroller} className="scroll-track" aria-hidden="true" style={{ height: `${T_END * SCREENS_PER_SCENE * 100 + 100}vh` }} />
     </main>

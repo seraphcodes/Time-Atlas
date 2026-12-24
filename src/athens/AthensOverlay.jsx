@@ -1,6 +1,6 @@
 // Words, markers and controls over the 3D city.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { babylon, MARKERS, SPOTS, NOW_SPOTS } from './content/babylon'
+import { athens, MARKERS, SPOTS, NOW_SPOTS } from './content/athens'
 import { journey, subscribe, getView, T_END } from './journey'
 import { events, flyTo, flyHome, framing, walkHere, flyUp } from './rig'
 import { soundSupported, setSound, soundOn } from './sound'
@@ -66,17 +66,18 @@ function Markers({ onOpen }) {
   ))
 }
 
-// the same place in the other era: 575 BC card ↔ today card
+// the same place in the other era: 430 BC card ↔ today card
 const PAIR = {}
 for (const m of MARKERS) if (m.pair) {
   PAIR[m.id] = m.pair
   PAIR[m.pair] = m.id
 }
-const STATUS_TODAY = { Ruin: 'A ruin today', Standing: 'Standing today', 'Built later': 'Built in modern times', Rebuilt: 'Rebuilt in the 1980s' }
+const STATUS_TODAY = { Ruin: 'A ruin today', Standing: 'Standing today', 'Built later': 'Built in modern times', Rebuilt: 'Rebuilt in modern times' }
 
 const ACTIONS = {
-  gardens: ['Show an imagined garden', 'Take the garden away'],
-  procession: ['Start the procession', 'End the procession'],
+  vote: ['Call a vote', 'Lower the hands'],
+  procession: ['Start the festival procession', 'End the procession'],
+  play: ['Start the scene', 'End the scene'],
 }
 
 function Sheet({ m, onClose }) {
@@ -96,7 +97,7 @@ function Sheet({ m, onClose }) {
   return (
     <div className="sheet rome-sheet" ref={ref} tabIndex={-1} role="dialog" aria-labelledby="sheet-title">
       <p className="sheet-tags">
-        <span className={`tag tag-${m.status.replace(/\s+/g, '-').toLowerCase()}`}>{m.era === 'now' ? STATUS_TODAY[m.status] : m.status === 'Disputed' ? 'Existence disputed' : `${m.status} in 575 BC`}</span>
+        <span className={`tag tag-${m.status.replace(/\s+/g, '-').toLowerCase()}`}>{m.era === 'now' ? STATUS_TODAY[m.status] : m.status === 'Disputed' ? 'Existence disputed' : `${m.status} in 430 BC`}</span>
         <span className={`tag tag-${m.evidence.toLowerCase()}`}>{m.evidence}</span>
       </p>
       <h2 id="sheet-title">{m.title}</h2>
@@ -122,7 +123,7 @@ function Sheet({ m, onClose }) {
   )
 }
 
-export function BabylonOverlay() {
+export function AthensOverlay() {
   const view = useSyncExternalStore(subscribe, getView)
   const [open, setOpen] = useState(null)
   const [hint, setHint] = useState(true)
@@ -178,11 +179,11 @@ export function BabylonOverlay() {
     framing.wantX = m && !narrow ? 0.17 : 0
     framing.wantY = m && narrow ? 0.27 : 0
   }, [m])
-  const live = view.caption >= 0 ? `${babylon.captions[view.caption].title}. ${babylon.captions[view.caption].text}` : ''
+  const live = view.caption >= 0 ? `${athens.captions[view.caption].title}. ${athens.captions[view.caption].text}` : ''
 
   return (
     <div className={`overlay rome-overlay ${m ? 'has-sheet' : ''}`}>
-      {blink > 0 && <div key={blink} className="bab-blink" aria-hidden="true" />}
+      {blink > 0 && <div key={blink} className="ath-blink" aria-hidden="true" />}
       <div className="scrim" aria-hidden="true" />
       <div className="scrim-top" aria-hidden="true" />
       <p className="sr-only" aria-live="polite">{live}</p>
@@ -190,30 +191,30 @@ export function BabylonOverlay() {
       <header className="masthead">
         <a className="wordmark" href="../../" aria-label="TimeAtlas home">TimeAtlas</a>
         {view.orbit ? (
-          <div className="rome-era" role="group" aria-label="Which Babylon to show">
+          <div className="rome-era" role="group" aria-label="Which Athens to show">
             <button type="button" className="era-opt" aria-pressed={!now} onClick={() => now && switchEra()}>
-              {babylon.year} <span>BC</span>
+              {athens.year} <span>BC</span>
             </button>
             <button type="button" className="era-opt" aria-pressed={now} onClick={() => !now && switchEra()}>Today</button>
           </div>
         ) : (
           <p className="year">
-            {babylon.year} <span>BC</span>
+            {athens.year} <span>BC</span>
           </p>
         )}
       </header>
 
       <section className={`hero ${view.hero ? 'is-on' : ''}`} aria-hidden={!view.hero}>
-        <p className="hero-region">{babylon.region}</p>
-        <p className="hero-place">{babylon.place}</p>
-        <p className="hero-sub">In the reign of Nebuchadnezzar II</p>
+        <p className="hero-region">{athens.region}</p>
+        <p className="hero-place">{athens.place}</p>
+        <p className="hero-sub">In the age of Pericles</p>
         <p className="hero-hint">
           <span className="hero-line" aria-hidden="true" />
           Scroll to begin
         </p>
       </section>
 
-      {babylon.captions.map((c, i) => (
+      {athens.captions.map((c, i) => (
         <section key={c.title} className={`caption ${view.caption === i ? 'is-on' : ''}`} aria-hidden={view.caption !== i}>
           <h2>{c.title}</h2>
           <p>{c.text}</p>
@@ -224,10 +225,10 @@ export function BabylonOverlay() {
       <Markers onOpen={openMarker} />
       {m && <Sheet m={m} onClose={close} />}
 
-      <nav className={`rome-dock ${view.orbit ? 'is-on' : ''}`} aria-label="Places in Babylon" aria-hidden={!view.orbit}>
-        {walking && !m && <p className="rome-hint">{TOUCH ? babylon.explore.walk : babylon.explore.walkMouse}</p>}
-        {!walking && hint && !m && !now && <p className="rome-hint">{TOUCH ? babylon.explore.hint : babylon.explore.hintMouse}</p>}
-        {!walking && now && !m && <p className="rome-hint">{babylon.explore.today}</p>}
+      <nav className={`rome-dock ${view.orbit ? 'is-on' : ''}`} aria-label="Places in Athens" aria-hidden={!view.orbit}>
+        {walking && !m && <p className="rome-hint">{TOUCH ? athens.explore.walk : athens.explore.walkMouse}</p>}
+        {!walking && hint && !m && !now && <p className="rome-hint">{TOUCH ? athens.explore.hint : athens.explore.hintMouse}</p>}
+        {!walking && now && !m && <p className="rome-hint">{athens.explore.today}</p>}
         <div className="rome-chips">
           <button
             type="button" className="chip chip-walk" tabIndex={view.orbit ? 0 : -1}

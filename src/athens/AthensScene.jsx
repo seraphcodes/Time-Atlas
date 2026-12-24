@@ -1,4 +1,4 @@
-// The 3D world of Babylon and its quality ladder, loaded after the title is up.
+// The 3D world of Athens and its quality ladder, loaded after the title is up.
 import { Suspense, lazy, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { walk } from './rig'
@@ -6,22 +6,17 @@ import { calm } from '../design/calm'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import { Director } from './Director'
-import { Land, waterMaterial } from './world/Land'
-import { Gate } from './world/Gate'
-import { Walls } from './world/Walls'
-import { Sacred } from './world/Ziggurat'
-import { Palace } from './world/Palace'
+import { Land } from './world/Land'
+import { waterMaterial } from './world/water'
+import { Acropolis } from './world/Acropolis'
+import { Agora } from './world/Agora'
 import { City } from './world/City'
-import { Street } from './world/Street'
-import { Life } from './world/Life'
-import { Air } from './world/Air'
-import { Gardens } from './world/Gardens'
+import { Parthenon } from './world/Parthenon'
 import { Picks } from './world/Picks'
 import { useNow } from './world/era'
 import { WATER_Y, world } from './world/plan'
 import { Sky } from '../world/Sky'
 
-const Today = lazy(() => import('./world/Today').then((m) => ({ default: m.Today })))
 
 const COARSE = window.matchMedia('(pointer: coarse)').matches
 const FORCED = ['high', 'low'].find((q) => q === new URLSearchParams(window.location.search).get('q'))
@@ -63,7 +58,7 @@ function Ready({ onReady }) {
   return null
 }
 
-export default function BabylonScene({ onReady }) {
+export default function AthensScene({ onReady }) {
   const [step, setStep] = useState(START)
   const last = useRef(0)
   const water = useMemo(waterMaterial, [])
@@ -83,25 +78,19 @@ export default function BabylonScene({ onReady }) {
       shadows="percentage"
       dpr={LADDER[step]}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
-      camera={{ fov: 42, near: 2, far: 60000, position: [-1850, 640, -2750] }}
+      camera={{ fov: 42, near: 2, far: 60000, position: [-3350, 62, 2280] }}
     >
       <PerformanceMonitor flipflops={3} onDecline={() => move(1)} onIncline={() => move(-1)} />
       <Director />
       <Sky />
-      <mesh position={[200, WATER_Y, 0]} rotation-x={-Math.PI / 2} material={water}><planeGeometry args={[24000, 24000]} /></mesh>
+      <mesh position={[-6000, WATER_Y, 7000]} rotation-x={-Math.PI / 2} material={water}><planeGeometry args={[70000, 50000]} /></mesh>
       <group visible={!now}>
         <Land />
-        <Gate />
-        <Walls water={water} />
-        <Sacred />
-        <Palace />
+        <Parthenon />
+        <Acropolis />
+        <Agora />
         <City />
-        <Street />
-        <Life />
-        <Air />
-        <Gardens water={water} />
       </group>
-      {seenNow && <group visible={now}><Suspense fallback={null}><Today water={water} /></Suspense></group>}
       <Picks />
       <DestRing />
       <Ready onReady={onReady} />

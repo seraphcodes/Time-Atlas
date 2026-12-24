@@ -1,4 +1,4 @@
-// Free exploration of Babylon (the same controls as Rome), made for fingers first:
+// Free exploration of Athens (the same controls as Rome), made for fingers first:
 //  one finger drags to orbit, two fingers pinch to zoom and slide to pan,
 //  a tap on a building opens it, a double tap returns to the overview.
 // Mouse: drag to orbit, right-drag or shift-drag to pan, wheel to zoom.
@@ -9,8 +9,8 @@ import { calm } from '../design/calm'
 import { groundAt, floorAt, blocked, openSpot } from './world/plan'
 
 const DEG = Math.PI / 180
-export const HOME = { target: [150, 8, -330], radius: 1150, az: 214, pol: 63 }
-const LIMITS = { rMin: 14, rMax: 5200, polMin: 0.1, polMax: 1.5, reach: 3300, centre: [200, -200] }
+export const HOME = { target: [-70, 132, -20], radius: 620, az: 236, pol: 69 }
+const LIMITS = { rMin: 10, rMax: 6000, polMin: 0.1, polMax: 1.5, reach: 2400, centre: [-200, -100] }
 
 export const orbit = {
   w: 0,
@@ -101,9 +101,9 @@ function pathAt(path, s, off = 0) {
 }
 const lookDir = (az, pol) => new THREE.Vector3(-Math.sin(pol) * Math.sin(az), -Math.cos(pol), -Math.sin(pol) * Math.cos(az))
 
-// Where the sun stands. The gate faces north and only gets the sun late on a
-// summer afternoon; the ziggurat's stair faces south and wants the morning.
-export const LATE = [210, 24] // degrees: 0 = east, 90 = south, 180 = west, 210 = north-west; height above the horizon
+// Where the sun stands when a place does not ask for its own hour: a summer
+// afternoon, with the west fronts and the gate of the Acropolis in the light.
+export const LATE = [196, 30] // degrees: 0 = east, 90 = south, 180 = west, 210 = north-west; height above the horizon
 export const sun = { az: LATE[0], el: LATE[1], want: LATE }
 export const setSun = (s) => (sun.want = s || LATE)
 

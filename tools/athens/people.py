@@ -104,6 +104,7 @@ def person(kind):
         A(0, [loft([[0, 0, 0, .012, .012]] and [[1.22, -.17, -.05, .02, .02], [1.30, -.17, -.05, .05, .05], [1.52, -.17, -.05, .13, .13], [1.72, -.17, -.05, .165, .165], [1.84, -.17, -.05, .12, .12], [1.90, -.17, -.05, .055, .055], [2.06, -.17, -.05, .048, .048], [2.09, -.17, -.05, .066, .066]], CLAY, 0)] + [cone((-.17 + s * .06, 2.02, -.05), (-.17 + s * .125, 1.98, -.05), .015, .015, CLAY, .006) for s in (-1, 1)] + [cone((-.17 + s * .125, 1.98, -.05), (-.17 + s * .13, 1.82, -.05), .015, .015, CLAY, .006) for s in (-1, 1)], 240, 44)
     elif kind == 'seated':  # on the ground or a low step, knees up, listening
         return seated(dict(beard=1, hair='short', seed=8), 'citizen')
+    elif kind == 'sitvoter': return seated(dict(beard=1, hair='short', seed=15), 'citizen', vote=True)
     elif kind == 'seatedwoman': return seated(dict(hair='bun', lips=1), 'woman')
     elif kind == 'craftsman': return seated(dict(beard=1, hair='short', seed=12), 'worker')
     elif kind == 'hoplite':
@@ -131,7 +132,7 @@ def person(kind):
             parts.append((limb, L, .0075, 230, 30))
     parts.append((8, head(H), .0048, 760 if not H.get('mask') else 800, 70)); return parts
 
-def seated(H, dress):
+def seated(H, dress, vote=False):
     """sitting on a low block: hips at 0.32, knees forward"""
     dy, parts = -.58, []; mv = lambda pr: pr
     up = lambda R: [[y + dy, x, z, a, b] for y, x, z, a, b in R]
@@ -144,11 +145,13 @@ def seated(H, dress):
         R = up(grow(TORSO[1:], .024)); C += [loft(R, CLOTH, .012, folds=(9, .10, .06, 7), seed=4, clip=[((-.05, 1.12 + dy, 0), (-.80, .62, .0))] if dress == 'citizen' else None), cone((.150, 1.05 + dy, .085), (.135, 1.43 + dy, .035), .050, .056, CLOTH, .03, fold=(4, .2, 10))]
         if dress == 'woman': C += [loft(up([[.98, 0, 0, .172, .134], [1.02, 0, 0, .172, .134]]), TRIM, .0)]
     parts.append((0, T + legs + C, .0085, 1050, 110)); h = dy
-    if dress == 'worker': a = arm(-1, (-.19, 1.39 + h, 0), (-.25, 1.15 + h, .12), (-.08, 1.10 + h, .33)) + arm(1, (.19, 1.39 + h, 0), (.25, 1.15 + h, .12), (.08, 1.10 + h, .33))
+    if vote:  # limb 12: an arm that can be raised from the knee
+        parts.append((12, arm(-1, (-.190, 1.41 + h, 0), (-.235, 1.68 + h, .03), (-.215, 1.93 + h, .06), spread=.3), .0075, 230, 26)); a = arm(1, (.19, 1.39 + h, 0), (.26, 1.13 + h, .08), (.10, 1.10 + h, .30), sleeve=.9)
+    elif dress == 'worker': a = arm(-1, (-.19, 1.39 + h, 0), (-.25, 1.15 + h, .12), (-.08, 1.10 + h, .33)) + arm(1, (.19, 1.39 + h, 0), (.25, 1.15 + h, .12), (.08, 1.10 + h, .33))
     else: a = arm(-1, (-.19, 1.39 + h, 0), (-.27, 1.14 + h, .10), (-.14, 1.12 + h, .32)) + arm(1, (.19, 1.39 + h, 0), (.26, 1.13 + h, .08), (.10, 1.10 + h, .30), sleeve=.9)
     parts.append((7, a, .0075, 420, 44)); parts.append((8, head(H, dy), .0048, 760, 70)); return parts
 
-KINDS = ['citizen', 'elder', 'youth', 'speaker', 'voter', 'woman', 'matron', 'hydria', 'worker', 'porter', 'seated', 'seatedwoman', 'craftsman', 'hoplite', 'priest', 'actor', 'chorus', 'aulos']
+KINDS = ['citizen', 'elder', 'youth', 'speaker', 'voter', 'woman', 'matron', 'hydria', 'worker', 'porter', 'seated', 'sitvoter', 'seatedwoman', 'craftsman', 'hoplite', 'priest', 'actor', 'chorus', 'aulos']
 def build(kind):
     near, far = [], []
     for limb, pr, res, n, f in person(kind):

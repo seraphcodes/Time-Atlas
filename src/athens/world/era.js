@@ -1,6 +1,6 @@
-// Then and now (session 8). In "today" mode every 575 BC building is drawn as
+// Then and now (session 8). In "today" mode every 430 BC building is drawn as
 // a faint ghost; what survives is drawn solid in weathered stone; what was
-// built after 575 BC is drawn in blue-grey. See Today.jsx and HISTORY.md.
+// built after 430 BC is drawn in blue-grey. See Today.jsx and HISTORY.md.
 import { useSyncExternalStore } from 'react'
 import * as THREE from 'three'
 import { getState, subscribeState } from '../state'
@@ -32,7 +32,7 @@ export const T = {
   ruinDark: '#B09676', // concrete cores of podiums
   marble: '#E2D9C6', // surviving marble
   brick: '#A9735A', // brick-faced concrete
-  later: '#A6B8CA', // built after 575 BC
+  later: '#A6B8CA', // built after 430 BC
   laterDark: '#8CA0B4',
   laterLight: '#C9D5E0', // later, white marble (the Vittoriano)
   road: '#4C4D50',
@@ -46,5 +46,5 @@ GHOST.polygonOffset = true // drawn just behind a ruin that shares its surface
 GHOST.polygonOffsetFactor = 1
 GHOST.polygonOffsetUnits = 4
 
-// true while the visitor is looking at Babylon today
+// true while the visitor is looking at Athens today
 export const useNow = () => useSyncExternalStore(subscribeState, () => getState().now)
