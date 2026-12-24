@@ -8,7 +8,7 @@ import { getState, subscribeState } from '../state'
 // The ghost is brighter where a surface turns away from the eye (its outline)
 // and faint where it faces you, so layers of walls do not fog the view.
 export const GHOST = new THREE.ShaderMaterial({
-  uniforms: { uColor: { value: new THREE.Color('#F8F4EC') }, uOpacity: { value: 0.11 } },
+  uniforms: { uColor: { value: new THREE.Color('#F8F4EC') }, uOpacity: { value: 0.3 } },
   vertexShader: `varying vec3 vN; varying vec3 vV;
     void main() {
       vec4 mv = modelViewMatrix * vec4(position, 1.0);
@@ -21,7 +21,7 @@ export const GHOST = new THREE.ShaderMaterial({
       float d = length(vV);
       float f = 1.0 - abs(dot(normalize(vN), vV / d));
       float a = uOpacity * (0.25 + 2.2 * f * f * f) * smoothstep(1.0, 10.0, d);
-      gl_FragColor = vec4(uColor, min(a, 0.35));
+      gl_FragColor = vec4(uColor, min(a, 0.6));
     }`,
   transparent: true,
   depthWrite: false,

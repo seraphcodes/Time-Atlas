@@ -129,9 +129,11 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
       normal = normalize(abs(det) * normal - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2)); }`,
 })
 
-export function Land({ now }) {
-  const tiles = useMemo(() => landGeometries(), [])
-  const mat = useMemo(() => landMaterial(now), [now])
+let tilesOnce
+export const landTiles = () => (tilesOnce ||= landGeometries()) // both eras share the ground
+export function Land() {
+  const tiles = useMemo(landTiles, [])
+  const mat = useMemo(() => landMaterial(), [])
   // only the steep middle (the Acropolis) throws a shadow worth drawing
   return <group>{tiles.map((g, i) => <mesh key={i} geometry={g} material={mat} receiveShadow castShadow={g.boundingSphere.radius < 900 && g.boundingBox.max.y - g.boundingBox.min.y > 38} />)}</group>
 }

@@ -34,7 +34,7 @@ export const framing = { x: 0, y: 0, wantX: 0, wantY: 0 }
 // pinching, scrolling or the up/down keys walk along the line.
 const EYE = 1.65
 const AHEAD = 50 // the orbit target sits this far in front of the eye
-const WALK_POL = [62 * DEG, 126 * DEG]
+const WALK_POL = [62 * DEG, 148 * DEG]
 // `y`: a fixed eye height (in the seats of the Colosseum); `loop`: the line closes on itself
 export const walk = { path: null, s: 0, off: 0, y: null, loop: false, eye: new THREE.Vector3(), want: new THREE.Vector3(), free: false, x: 0, z: 0, f: 0, dest: null }
 // Free walking (session 8): no line to follow. Pinch, scroll or the up/down

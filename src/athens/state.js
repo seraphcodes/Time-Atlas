@@ -18,4 +18,4 @@ export function toggle(key) {
   if (typeof window !== 'undefined') window.__athensState = state
   listeners.forEach((fn) => fn())
 }
-if (typeof window !== 'undefined') { window.__athensState = state; window.__toggle = toggle }
+if (typeof window !== 'undefined') { window.__athensState = state; window.__toggle = toggle; window.__stage = stage }

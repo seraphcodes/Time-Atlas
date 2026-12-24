@@ -220,10 +220,12 @@ function landAt(x, z) {
     const c = Math.cos(PNYX.a * DEG), s = Math.sin(PNYX.a * DEG), u = (x - PNYX.x) * c + (z - PNYX.z) * s, v = -(x - PNYX.x) * s + (z - PNYX.z) * c
     const w = smoothstep(86, 40, Math.abs(v)) * smoothstep(-52, -8, u) * smoothstep(100, 52, u)
     if (w > 0) h = lerp(h, PNYX.y + Math.max(0, u) * 0.155 + v * v * 0.0008, w)
+    // the sanctuary of Dionysos and the Odeion: today's surface lies higher than the ancient ground
+    { const d = inside(SOUTH, x, z) ? 0 : segDist(SOUTHR, x, z); if (d < 90) h = lerp(southLevel(x, z), h, smoothstep(0, 90, d)) }
     // the hollow of the theatre under the south-east cliff
     const [tx, tz] = [x - THEATRE.x, z - THEATRE.z], td = Math.hypot(tx, tz * 0.95)
     if (td < 120 && z < THEATRE.z + 40) {
-      const bowl = THEATRE.y + Math.max(0, td - 15) * 0.43
+      const bowl = THEATRE.y + Math.max(0, td - 15) * 0.43 * smoothstep(24, -26, tz)
       h = lerp(h, tz > 8 ? THEATRE.y : bowl, smoothstep(96, 60, td) * smoothstep(36, 16, tz))
     }
   }
@@ -248,7 +250,7 @@ function acropolis(x, z, h) {
   const step = (noise(x * 0.22, z * 0.22) - 0.5) * 2.6 * smoothstep(0, 2, d) * smoothstep(16, 4, d)
   // the hollow of the theatre and the floor of the Odeion are cut into this slope
   let keep = 0
-  if (x > -10 && z > 20) { const [ox, oz] = toLocal(ODEION, x, z), od = Math.max(Math.abs(ox) - 38, Math.abs(oz) - 36); keep = Math.max(smoothstep(28, 66, d) * smoothstep(-10, 30, x), smoothstep(70, 46, Math.hypot(x - THEATRE.x, z - THEATRE.z)), smoothstep(14, 0, od)); if (z > 118 && x > 40 && x < 175) keep = 1 }
+  if (x > -10 && z > 20) { const [ox, oz] = toLocal(ODEION, x, z), od = Math.max(Math.abs(ox) - 38, Math.abs(oz) - 36); keep = Math.max(smoothstep(28, 66, d) * smoothstep(-10, 30, x), smoothstep(70, 46, Math.hypot(x - THEATRE.x, z - THEATRE.z)), smoothstep(14, 0, od)); keep = Math.max(keep, inside(SOUTH, x, z) ? 1 : smoothstep(40, 0, segDist(SOUTHR, x, z))) }
   return lerp(Math.max(cliff + step, slope), h, keep)
 }
 function ramp(x, z, h) {
@@ -278,6 +280,7 @@ function core() {
   for (let j = 0, p = 0; j < G.m; j++) for (let i = 0; i < G.n; i++) cache[p++] = landAt(G.x0 + i * CELL_H, G.z0 + j * CELL_H)
   return cache
 }
+const SOUTH = [[72, 122], [132, 64], [236, 56], [246, 204], [52, 206]], SOUTHR = closed(SOUTH), southLevel = (x, z) => 95.4 - (z - 102) * 0.1 + (noise(x * 0.05, z * 0.05) - 0.5) * 0.8
 export const world = { now: false }
 export function ancientHeight(x, z) {
   const u = (x - G.x0) / CELL_H, v = (z - G.z0) / CELL_H

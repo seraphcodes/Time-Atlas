@@ -23,6 +23,8 @@ import { WATER_Y, world } from './world/plan'
 import { Sky } from '../world/Sky'
 
 
+const Today = lazy(() => import('./world/Today').then((m) => ({ default: m.Today })))
+
 const COARSE = window.matchMedia('(pointer: coarse)').matches
 const FORCED = ['high', 'low'].find((q) => q === new URLSearchParams(window.location.search).get('q'))
 const TOP = Math.min(window.devicePixelRatio || 1, COARSE ? 1.5 : 1.75)
@@ -101,6 +103,7 @@ export default function AthensScene({ onReady }) {
         <Life />
         <Air />
       </group>
+      {seenNow && <group visible={now}><Suspense fallback={null}><Today /></Suspense></group>}
       <Picks />
       <DestRing />
       <Ready onReady={onReady} />

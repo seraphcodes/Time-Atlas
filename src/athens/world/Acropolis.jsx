@@ -12,8 +12,7 @@ import { Statues } from './Statues'
 import { tripod } from './Parthenon'
 import { treeKinds, treeMaterial } from './trees'
 
-const WALLC = '#BFB091'
-function circuit(q) {
+export function circuit(q, WALLC = '#BFB091') {
   // the wall follows the rim: cut limestone, about 1.2 m higher than the ground inside
   const n = CIRCUIT.length, r = rng(3)
   for (let i = 0; i < n; i++) {
