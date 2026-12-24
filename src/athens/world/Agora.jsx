@@ -2,10 +2,11 @@
 // Panathenaic Way, with public buildings along its west side and the Painted
 // Stoa on the north. The long marble stoas visitors know today came later.
 import { useMemo } from 'react'
+import * as THREE from 'three'
 import { inFrame, shade } from './build'
 import { AIAKEION, BASILEIOS, BOULEUTERION, FOUNTAIN, HEPHAISTEION, HERMS, LITE, POIKILE, SIMON, STRATEGEION, THOLOS, TWELVE, TYRANTS, ZEUSSITE, addSolid, frame, heightAt, rng, toWorld } from './plan'
 import { PENTELIC, PENTELIC2, POROS, RED, colKind, columns, doric, pile, placeStatue, steps, triglyphs } from './greek'
-import { MATS, shaft } from './materials'
+import { MATS, pictures, shaft } from './materials'
 import { bronzeStatue, paintedStatue, stoneStatue } from './figures'
 import { Many } from './many'
 import { Statues } from './Statues'
@@ -66,23 +67,6 @@ function stoa(q, cols, f, o) {
   })
 }
 
-function painting(b, x0, y0, x1, y1, z, seed, theme) {
-  // The famous pictures are lost. These panels show only rows of small painted
-  // warriors in the four colours of the time, not a copy of anything known.
-  const r = rng(seed), P = ['#D8C39A', '#A8452F', '#2C2A2E', '#C08E4A', '#E4DAC2', '#6E3A2A'], w = x1 - x0, h = y1 - y0, lay = (n) => z + 0.004 * n
-  const rectq = (ax, ay, bx, by, c, n) => b.quad([ax, ay, lay(n)], [bx, ay, lay(n)], [bx, by, lay(n)], [ax, by, lay(n)], c, [0, 0, 1])
-  rectq(x0, y0, x1, y1, theme === 'sea' ? '#B9B79C' : '#D3BE95', 1)
-  for (let i = 0; i < 5; i++) { const cx = x0 + r() * w, s = 0.5 + r(); b.wedge([cx - s, y0 + h * 0.12 * i, lay(2)], [cx + s * 1.3, y0 + h * 0.12 * i, lay(2)], [cx, y0 + h * 0.12 * i + 0.3 + r() * 0.3, lay(2)], ['#B89C6A', '#A98B5C'][i % 2], [0, 0, 1]) }
-  const n = LITE ? 14 : 40
-  for (let i = 0; i < n; i++) {
-    const row = 2 - Math.floor((i * 3) / n), cx = x0 + 0.3 + r() * (w - 0.6), cy = y0 + 0.12 + row * h * 0.29 + r() * 0.12, t = 0.62 + r() * 0.08, k = P[1 + Math.floor(r() * 5)], lean = (r() - 0.5) * 0.3, N = [0, 0, 1], v = (a, c, e = 4) => [cx + a * t, cy + c * t, lay(e + (2 - row) * 3)]
-    b.wedge(v(-0.16, 0), v(-0.06, 0), v(lean * 0.3, 0.48), P[5], N); b.wedge(v(0.12, 0), v(0.24, 0), v(lean * 0.3 + 0.03, 0.48), P[5], N)
-    b.two(v(-0.12, 0.38), v(0.13, 0.38), v(lean + 0.13, 0.80), v(lean - 0.12, 0.80), k, N); b.two(v(lean - 0.06, 0.82), v(lean + 0.07, 0.82), v(lean + 0.07, 0.98), v(lean - 0.06, 0.98), P[5], N); b.wedge(v(lean - 0.09, 0.96), v(lean + 0.10, 0.96), v(lean, 1.14), P[3], N)
-    const sx = r() < 0.5 ? -1 : 1; for (let q = 0; q < 8; q++) { const a = (q / 8) * 6.283, c = ((q + 1) / 8) * 6.283; b.wedge(v(sx * 0.22, 0.58, 5), v(sx * 0.22 + Math.cos(a) * 0.19, 0.58 + Math.sin(a) * 0.19, 5), v(sx * 0.22 + Math.cos(c) * 0.19, 0.58 + Math.sin(c) * 0.19, 5), P[(i + 2) % 5 + (i % 5 === 3 ? 0 : 1) > 5 ? 1 : (i + 2) % 5 + 1], N) }
-    b.two(v(-sx * 0.1 - 0.5, 0.62, 5), v(-sx * 0.1 - 0.5, 0.645, 5), v(-sx * 0.1 + 0.5, 0.80, 5), v(-sx * 0.1 + 0.5, 0.775, 5), P[2], N)
-  }
-}
-
 // market goods
 export function stall(q, r, x, y, z, kind, face = 0) {
   const f = frame(x, z, face, y)
@@ -116,6 +100,12 @@ export function pot(b, x, y, z, shape, s = 1, style = 3, seg = LITE ? 8 : 12) {
   if (shape === 'amphora' || shape === 'jug' || shape === 'store') for (const t of shape === 'jug' ? [1] : [-1, 1]) { const w = Math.max(...p.map((a) => a[0])) * s, hy = y + H * s; b.beam([x + t * w * 0.35, hy * 1 - 0.05 * s, z], [x + t * w * 0.85, hy - 0.08 * s, z], 0.02 * s, 0.025 * s, base, { ends: false }); b.beam([x + t * w * 0.85, hy - 0.08 * s, z], [x + t * w * 0.85, hy - H * s * 0.38, z], 0.02 * s, 0.025 * s, base, { ends: false }) }
 }
 export const STALLS = []
+const panels = []
+function panelGeometry() {
+  const f = { ...POIKILE, ...turn(POIKILE, 0) }, pos = [], uv = [], n = [], N = [-f.s, 0, f.c]
+  for (const [x0, y0, x1, y1, z, i] of panels) { const u0 = (i % 2) / 2 + 0.004, v0 = i < 2 ? 0.502 : 0.002, V = [[x0, y0, u0, v0], [x1, y0, u0 + 0.49, v0], [x1, y1, u0 + 0.49, v0 + 0.496], [x0, y0, u0, v0], [x1, y1, u0 + 0.49, v0 + 0.496], [x0, y1, u0, v0 + 0.496]]; for (const [x, y, u, v] of V) { const [a, b] = toWorld(f, x, z); pos.push(a, f.y + y, b); uv.push(u, v); n.push(...N) } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return g
+}
 
 function square(q, cols, put, trees) {
   const r = rng(430)
@@ -128,7 +118,7 @@ function square(q, cols, put, trees) {
   // the Painted Stoa
   stoa(q, cols, { ...POIKILE, ...turn(POIKILE, 0) }, { L: 46, W: 12.6, n: 24, h: 5.1, kind: 3, inner: 10, ikind: 4, col: '#D6C8A6', rise: 2.3, risers: [0.32, 0.32, 0.32], more: (S, g, k) => {
     q.lime.box(-g + 0.65, -k + 0.65, g - 0.65, -k + 1.2, S, S + 0.46, POROS)
-    const t = ['land', 'horse', 'city', 'sea']; for (let i = 0; i < 4; i++) { const x0 = -g + 2.0 + i * 10.7, x1 = x0 + 9.6; q.wood.box(x0 - 0.12, -k + 0.65, x1 + 0.12, -k + 0.72, S + 1.35, S + 3.95, WOODC, { solid: false, faces: 'nsewtb' }); painting(q.plain, x0, S + 1.45, x1, S + 3.85, -k + 0.725, 90 + i, t[i]) }
+    for (let i = 0; i < 4; i++) { const x0 = -g + 2.0 + i * 10.7, x1 = x0 + 9.6; q.wood.box(x0 - 0.12, -k + 0.65, x1 + 0.12, -k + 0.72, S + 1.35, S + 3.95, WOODC, { solid: false, faces: 'nsewtb' }); panels.push([x0, S + 1.45, x1, S + 3.85, -k + 0.727, i]) }
     // captured Spartan shields came only in 425
   } })
   // Zeus of Freedom: his stoa is still to come; altar and statue stand in an open precinct
@@ -207,7 +197,7 @@ export function Agora() {
     const q = pile('marble', 'marbleBig', 'paint', 'tiles', 'wood', 'gold', 'bronze', 'plain', 'lime', 'plaster', 'cloth', 'sway', 'water'), cols = [], st = {}, trees = []
     const put = (name, mat, a) => { const k = name + mat; (st[k] ||= { name, material: { paint: paintedStatue, bronze: bronzeStatue, stone: stoneStatue }[mat], at: [], range: 420 }).at.push(a) }
     hephaisteion(q, cols, put); square(q, cols, put, trees)
-    return { geo: Object.entries(q).filter(([, b]) => b.n).map(([k, b]) => [k, b.geometry()]), cols, groups: Object.values(st), trees }
+    return { geo: Object.entries(q).filter(([, b]) => b.n).map(([k, b]) => [k, b.geometry()]), cols, groups: Object.values(st), trees, pan: panelGeometry() }
   }, [])
   const kinds = useMemo(treeKinds, [])
   return (
@@ -215,6 +205,7 @@ export function Agora() {
       {d.geo.map(([k, g]) => <mesh key={k} geometry={g} material={MATS[k]} castShadow={k !== 'water'} receiveShadow />)}
       <Many kinds={AGORA_KINDS} items={d.cols} material={shaft} near={LITE ? 60 : 200} radius={7} />
       <Many kinds={kinds} items={d.trees} material={treeMaterial} near={LITE ? 90 : 260} radius={10} />
+      <mesh geometry={d.pan} material={pictures} receiveShadow />
       <Statues groups={d.groups} />
     </group>
   )

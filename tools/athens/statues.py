@@ -63,7 +63,7 @@ def athena(variant):
     if P:
         # left hand on the shield's rim, right hand carries Victory over a column
         g += [(sleeve(1, (.200, 1.40, 0), (.330, 1.15, .02), (.395, .985, .16), spread=.4), .006, 700), (sleeve(-1, (-.200, 1.40, 0), (-.285, 1.15, .06), (-.330, 1.125, .315), spread=.2), .006, 700)]
-        F = frame((0, 1, .10), (.80, 0, .60)); sh = [minus(ell((.475, .455, .13), (.44, .44, .085), GOLD, 0, R=F), ell(V(.475, .455, .13) - F[2] * .055, (.425, .425, .085), GOLD, 0, R=F)), ell(V(.475, .455, .13) + F[2] * .086, (.075, .085, .022), IVORY, .01, R=F)]
+        F = frame((0, 1, .10), (.80, 0, .60)); sh = [minus(ell((.475, .455, .13), (.44, .44, .085), GOLD, 0, R=F), ell(V(.475, .455, .13) - F[2] * .055, (.425, .425, .085), GOLD, 0, R=F)), ell(V(.475, .455, .13) + F[2] * .086, (.052, .060, .026), GOLD, .012, R=F)]
         rng = np.random.default_rng(4)  # the battle with the Amazons round the rim, as small knots of figures
         for i in range(15):
             a = i / 15 * 6.283; q = V(.475, .455, .13) + (F[0] * np.cos(a) + F[1] * np.sin(a)) * .285 + F[2] * .064

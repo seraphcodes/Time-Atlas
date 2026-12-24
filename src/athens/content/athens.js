@@ -53,8 +53,8 @@ export const MARKERS = [
     sources: ['Pausanias 1.24.5–7', 'Thucydides 2.13', 'Varvakeion Athena, National Archaeological Museum, Athens'],
   },
   {
-    id: 'frieze', title: 'The frieze', at: P(PARTHENON, -30.5, 14.4, 4), look: P(PARTHENON, -29, 11, 0), near: 40, range: 90, pick: [3, 4, 14], box: P(PARTHENON, -29.5, 13, 0), status: 'New', evidence: 'Documented',
-    view: standAt(PARTHENON, -36.4, 6.5, -29.4, -1.5, { h: 1, pol: 122, sun: [196, 26] }),
+    id: 'frieze', title: 'The frieze', at: P(PARTHENON, -9, 13.4, 11.4), look: P(PARTHENON, -9, 11, 10.8), near: 40, range: 90, pick: [12, 2, 4], box: P(PARTHENON, -9, 13.4, 11.4), status: 'New', evidence: 'Documented',
+    view: standAt(PARTHENON, -12, 27.5, -7, 10.9, { pol: 118, sun: [96, 24] }),
     when: 'Carved about 442–438 BC',
     text: 'A band of marble 160 m long runs round the inner building, high up behind the columns: riders, chariots, elders, animals for sacrifice, women with jars, and the seated gods. Most scholars see the procession of the Panathenaia, the great festival of Athena.',
     note: 'Our frieze has the same subjects and order but is our own carving, not a copy of the slabs. The subject is still debated.',
@@ -70,7 +70,7 @@ export const MARKERS = [
   },
   {
     id: 'pinakotheke', title: 'The painted room', at: P(PROPYLAIA, -17, 9.5, -12), look: P(PROPYLAIA, -17, 3, -18), near: 40, range: 110, pick: [10, 8, 13], box: P(PROPYLAIA, -17, 5, -18), status: 'New', evidence: 'Inferred',
-    view: standAt(PROPYLAIA, -14.2, -12.4, -18.5, -22, { h: 1.8, indoor: true }),
+    view: standAt(PROPYLAIA, -16.3, -13.3, -17.4, -22, { h: 1.8, pol: 90, indoor: true }),
     when: 'North-west wing of the Propylaia, 430s BC',
     text: 'Pausanias saw paintings here, among them Alkibiades as a victor at the games. The door is off centre, as in a room for dining couches, so visitors may have rested here before or after the rites.',
     note: 'The use as a dining room is a modern idea. The paintings are lost; ours are plain fields of colour.',
@@ -110,7 +110,7 @@ export const MARKERS = [
   },
   {
     id: 'poikile', title: 'Painted Stoa', at: P(POIKILE, 0, 11, 3), look: P(POIKILE, 0, 4, 0), near: 70, range: 420, pick: [46, 9, 13], box: P(POIKILE, 0, 4, 0), status: 'Standing', evidence: 'Documented',
-    view: standAt(POIKILE, 6.5, 2.6, -2, -5, { h: 1, pol: 87, indoor: true, sun: [150, 40] }),
+    view: standAt(POIKILE, 6.5, 2.6, -2, -5, { h: 1, pol: 91, indoor: true, sun: [150, 40] }),
     when: 'About 470–460 BC',
     text: 'A covered walk open to everyone, famous for painted panels by Polygnotos, Mikon and others: the fall of Troy, a battle with Amazons, the victory at Marathon. Anyone could shelter, trade or argue here. A century and a half later the Stoics took their name from it.',
     note: 'Its west end was found in 1981. The pictures are lost; ours are invented panels that only show the kind of thing.',
@@ -180,7 +180,7 @@ export const MARKERS = [
   },
   {
     id: 'speaker', title: 'The speaker’s place', at: P(PY, -1, 4.4, 0), look: P(PY, 10, 3, 0), near: 40, range: 170, pick: [6, 4, 6], box: P(PY, -1, 1, 0), actions: ['vote'], scene: 'vote', status: 'Standing', evidence: 'Inferred',
-    view: standAt(PY, -2.4, 0.9, 12, 2, { h: 0.9, pol: 84, sun: [190, 40] }),
+    view: standAt(PY, -2.4, 0.9, 12, 2, { h: 0.9, pol: 91, sun: [190, 40] }),
     when: 'Before the whole people',
     text: 'The herald asks who wishes to speak. Anyone may, but few dare: a bad proposal could bring a trial and a ruinous fine. Pericles was elected general fifteen years in a row, and led by speaking from a place like this.',
     note: 'The platform is inferred; only cuttings and a retaining wall of this phase were found.',
@@ -196,7 +196,7 @@ export const MARKERS = [
   },
   {
     id: 'odeion', title: 'Odeion of Pericles', at: P(ODEION, 0, 24, 0), look: P(ODEION, 0, 7, 0), near: 90, range: 1200, pick: [60, 20, 60], box: P(ODEION, 0, 8, 0), status: 'New', evidence: 'Inferred',
-    view: standAt(ODEION, 4, 26, -2, 0, { h: 0.2, pol: 84, indoor: true, sun: [100, 40] }),
+    view: standAt(ODEION, 4, 26, -2, 0, { h: 0.2, pol: 97, indoor: true, sun: [100, 40] }),
     when: 'About 440–435 BC',
     text: 'A hall for music contests, the largest roofed room in Greece: 62 by 69 m, held up by some ninety posts. Its pointed roof was said to copy the tent of the Persian king and to use the masts of captured ships. A comic poet joked that Pericles wore it on his oddly long head.',
     note: 'Size and posts come from partial excavations; the roof is reconstructed from the texts. It burnt in 86 BC.',
@@ -220,7 +220,7 @@ export const MARKERS = [
   },
   {
     id: 'andron', title: 'The men’s dining room', at: P(HOUSE, 7.4, 2.4, 5.6), look: P(HOUSE, 7.4, 0.8, 6), near: 12, range: 36, pick: [4, 2.6, 4.6], box: P(HOUSE, 7.4, 1.2, 5.6), status: 'Standing', evidence: 'Documented',
-    view: standAt(HOUSE, 7.6, 3.5, 7.3, 8, { indoor: true, pol: 97, sun: [130, 50] }),
+    view: standAt(HOUSE, 7.0, 3.35, 7.5, 8, { indoor: true, pol: 78, sun: [130, 50] }),
     when: 'For the symposion',
     text: 'Guests lie on couches along the walls, propped on one elbow, and drink wine mixed with water from the big bowl in the middle. There is music, poetry, politics and games. Wives and daughters are not present; the women who are, musicians and paid companions, were often enslaved.',
     sources: ['Dunbabin, The Roman Banquet, ch. 1', 'Xenophon, Symposion', 'Houses at Olynthos'],
@@ -235,7 +235,7 @@ export const MARKERS = [
   },
   {
     id: 'painters', title: 'Painting a red-figure vase', at: P(KERAMEIKOS, 12, 2.6, -4), look: P(KERAMEIKOS, 11.5, 0.9, -4), near: 16, range: 50, pick: [6, 2.4, 2.4], box: P(KERAMEIKOS, 12, 1, -4.2), status: 'Standing', evidence: 'Documented',
-    view: standAt(KERAMEIKOS, 13.4, -1.9, 11.5, -4.6, { pol: 98, sun: [150, 40] }),
+    view: standAt(KERAMEIKOS, 13.4, -1.9, 11.5, -4.6, { pol: 80, sun: [150, 40] }),
     when: 'Red-figure was invented about 525 BC',
     text: 'The painter sketches on the damp clay, outlines the figures with a brush, and draws inner lines with something fine that leaves a raised thread of slip. A few signed their work. One vase shows a woman painting among the men.',
     sources: ['Noble, The Techniques of Painted Attic Pottery', 'Hydria with a pottery workshop, Milan, Torno collection'],

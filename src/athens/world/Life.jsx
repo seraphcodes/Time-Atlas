@@ -74,7 +74,7 @@ function cast() {
     }
   }
   const stand = (kind, x, z, yaw, o = {}) => add(kind, { x, z, yaw, ...o })
-  const put = (f, kind, x, z, yaw = 0, o = {}) => { const [a, b, c, y] = at(f, x, z, yaw); return stand(kind, a, b, c, { y0: y !== undefined ? y + (o.h || 0) : undefined, ...o }) }
+  const put = (f, kind, x, z, yaw = 0, o = {}) => { const [a, b, c, y] = at(f, x, z, yaw); return stand(kind, a, b, c, { y0: y !== undefined && o.h !== undefined ? y + o.h : undefined, ...o }) }
   const chat = (x, z, n = 2 + Math.floor(r() * 2.6), kinds = ['citizen', 'citizen', 'elder', 'youth', 'speaker'], o = {}) => { for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + r(), R = 0.55 + n * 0.09; stand(pick(kinds), x + Math.cos(a) * R, z + Math.sin(a) * R, Math.atan2(-Math.cos(a), -Math.sin(a)) + (r() - 0.5) * 0.3, o) } }
 
   // ---------- the Agora ----------
@@ -233,7 +233,7 @@ export function Life() {
     const dt = Math.min(dt0, 0.1), cp = camera.position, o = { x: 0, z: 0, dx: 0, dz: 0 }, far = LITE ? 150 : 300, dir = camera.getWorldDirection(tmp.d), st = getState()
     d.t += dt
     vote.value += ((st.vote ? stage.hands : 0) - vote.value) * (1 - Math.exp(-2.4 * dt))
-    d.pnyx.update(cp, 1); d.aud.update(cp, st.play ? 0.97 : 0.16)
+    d.pnyx.update(cp, 1); d.aud.update(cp, st.play ? 0.97 : 0.4)
     d.wheels.children.forEach((w, i) => { w.rotation.y = -d.t * (5.2 + i); const g = 0.62 + 0.38 * Math.sin(d.t * 0.22 + i * 2); w.children[1].scale.set(1.15 - g * 0.15, g, 1.15 - g * 0.15) })
     for (const k in d.meshes) d.meshes[k].count = 0
     const push = (a, x, y, z, yaw) => pushTo(d.meshes[(x - cp.x) ** 2 + (z - cp.z) ** 2 < NEAR ? a.kind : a.kind + '~'], a, x, y, z, yaw)

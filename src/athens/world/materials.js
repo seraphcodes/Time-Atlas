@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { NOISE_GLSL, atmos } from '../../design/glsl'
 import { patchStandard } from '../../design/patch'
 import friezeColor from '../img/frieze-color.webp'
+import paintingsUrl from '../img/paintings.webp'
 import friezeNormal from '../img/frieze-normal.webp'
 
 export const COMMON = /* glsl */ `
@@ -171,6 +172,8 @@ export const basin = new THREE.MeshStandardMaterial({ vertexColors: true, roughn
 const loader = new THREE.TextureLoader()
 const tex = (url, srgb) => { const t = loader.load(url); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; return t }
 export const frieze = new THREE.MeshStandardMaterial({ map: tex(friezeColor, true), normalMap: tex(friezeNormal, false), normalScale: new THREE.Vector2(1.4, 1.4), roughness: 0.75 })
+
+export const pictures = new THREE.MeshStandardMaterial({ map: tex(paintingsUrl, true), roughness: 0.85 })
 
 export const swayCloth = (() => {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide })

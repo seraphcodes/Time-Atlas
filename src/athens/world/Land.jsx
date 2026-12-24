@@ -60,7 +60,7 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
     float near = 1.0 - smoothstep(0.05, 0.5, fw), mid = 1.0 - smoothstep(0.6, 5.0, fw), close_ = 1.0 - smoothstep(0.01, 0.09, fw);
     float steep = 1.0 - N.y;
     // pale dusty earth of Attica
-    vec3 dirt = mix(vec3(0.41, 0.32, 0.215), vec3(0.54, 0.44, 0.31), n1);
+    vec3 dirt = mix(vec3(0.38, 0.29, 0.19), vec3(0.54, 0.435, 0.30), smoothstep(0.3, 0.7, n1)); dirt *= 0.90 + 0.2 * fbm(P * 0.034 + 13.0);
     dirt *= 0.86 + 0.26 * n2; dirt *= mix(1.0, 0.86 + 0.24 * n3, near);
     float f1 = 1.0 - smoothstep(0.12, 0.45, fw * 13.0), f2 = 1.0 - smoothstep(0.12, 0.45, fw * 40.0);
     float g1 = mix(0.5, vnoise(P * 13.0), f1), g2 = mix(0.5, vnoise(P * 40.0 + 7.0), f2);
@@ -76,11 +76,11 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
     float wx = N.x * N.x / (N.x * N.x + N.z * N.z + 1e-4), up = smoothstep(0.55, 0.8, N.y);
     vec2 side = mix(P, vec2(mix(P.x, P.y, wx), hgt), 1.0 - up);
     #define TRI(s, o) mix(mix(fbm(vec2(P.x, hgt) * s + o), fbm(vec2(P.y, hgt) * s + o), wx), fbm(P * s + o), up)
-    float beds = mix(vnoise(vec2(side.x * 0.05, hgt * 0.75)), fbm(P * 0.22), up), ck = TRI(0.33, 3.0), ck2 = TRI(1.5, 11.0);
+    float beds = mix(vnoise(vec2(side.x * 0.05, hgt * 0.75)), fbm(P * 0.22), up), ck = TRI(0.62, 3.0), ck2 = TRI(2.3, 11.0);
     float crack = (1.0 - smoothstep(0.0, 0.028 + fw * 0.35, abs(ck - 0.47))) * mid + 0.6 * (1.0 - smoothstep(0.0, 0.03 + fw, abs(ck2 - 0.5))) * near;
     vec3 stone = mix(vec3(0.50, 0.47, 0.42), vec3(0.70, 0.665, 0.60), beds * 0.6 + n2 * 0.4);
     stone = mix(stone, vec3(0.62, 0.47, 0.34), 0.42 * smoothstep(0.5, 0.75, fbm(vec2(dot(P, vec2(0.6, -0.8)) * 0.09, hgt * 0.05) + 5.0)) * smoothstep(0.25, 0.6, steep));
-    stone *= (0.62 + 0.62 * ck) * mix(1.0, 0.84 + 0.3 * ck2, near) * (1.0 - 0.34 * crack);
+    stone *= (0.62 + 0.62 * ck) * mix(1.0, 0.84 + 0.3 * ck2, near) * (1.0 - 0.22 * crack);
     stone = mix(stone, stone * vec3(0.80, 0.84, 0.70), 0.5 * smoothstep(0.55, 0.75, n2) * (1.0 - smoothstep(0.3, 0.6, steep)));
     // dry summer grass, thyme and low scrub on the hills
     vec3 grass = mix(vec3(0.50, 0.43, 0.245), vec3(0.42, 0.40, 0.215), n1) * (0.82 + 0.32 * n2);
