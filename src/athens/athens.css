@@ -15,3 +15,12 @@
 .athens .hero-place { font-size: clamp(4.6rem, 23vw, 19rem); }
 @media (max-width: 720px) { .athens .hero-place { font-size: 29vw; } }
 @media (max-height: 520px) { .athens .hero-place { font-size: 18vw; } }
+/* the staged debate and the staged play */
+.ath-scene { margin: 0 0 1em; padding: 0.7em 0 0.6em; border-block: 1px solid rgba(233, 217, 184, 0.28); }
+.ath-scene-title { margin: 0 0 0.45em; opacity: 0.8; }
+.ath-scene ol { margin: 0; padding: 0; list-style: none; }
+.ath-scene li { margin: 0 0 0.45em; animation: ath-line 0.5s ease-out; }
+.ath-scene li span { font-weight: 600; margin-right: 0.35em; }
+.ath-scene .note { margin: 0.5em 0 0; }
+@keyframes ath-line { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ath-scene li { animation: none; } }

@@ -4,6 +4,8 @@ const TODAY = typeof window !== 'undefined' && new URLSearchParams(window.locati
 let state = { vote: false, procession: false, play: false, now: TODAY }
 // the vote, the procession and the play are never shown together with today's ruins
 const APART = { vote: ['now'], procession: ['now'], play: ['now'], now: ['vote', 'procession', 'play'] }
+// what the staged assembly is doing: 1 while hands are up
+export const stage = { hands: 0 }
 const listeners = new Set()
 export const getState = () => state
 export const subscribeState = (fn) => {

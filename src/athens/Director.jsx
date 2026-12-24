@@ -171,7 +171,7 @@ export function Director() {
     k.hall = THREE.MathUtils.lerp(k.hall ?? 0, inHall ? 1 : 0, 1 - Math.exp(-3 * dt))
     hemi.current.color.copy(atmos.uZenith.value).lerp(WHITE, 0.45)
     hemi.current.groundColor.set('#B3A68C')
-    if (k.hall > 0.01) { hemi.current.intensity *= 1 + (PHONE ? 0.7 : 0.05) * k.hall; hemi.current.color.lerp(HALL, 0.7 * k.hall); hemi.current.groundColor.lerp(HALL, 0.6 * k.hall) }
+    if (k.hall > 0.01) { hemi.current.intensity *= 1 - (PHONE ? 0.1 : 0.48) * k.hall; scene.environmentIntensity = 0.55 - 0.2 * k.hall; hemi.current.color.lerp(HALL, 0.7 * k.hall); hemi.current.groundColor.lerp(HALL, 0.6 * k.hall) }
     skyEnvironment(gl, scene, sunState)
     updateSound(pos, dt)
 

@@ -162,7 +162,7 @@ function square(q, cols, put, trees) {
   inFrame(ground(TYRANTS), () => { q.lime.box(-1.8, -1.2, 1.8, 1.2, -0.5, 0.25, POROS); q.marble.box(-1.4, -0.85, 1.4, 0.85, 0.25, 1.2, PENTELIC); put('tyrant', 'bronze', placeStatue(0, 1.2, 0, 1.15, 0)) })
   { const f = ground(HERMS); inFrame(f, () => { for (let i = 0; i < 13; i++) herm(put, q, -12 + i * 1.9, heightAt(...toWorld(f, -12 + i * 1.9, 0)) - f.y, 0, 0) }) }
   // plane trees planted by Kimon, a generation old (Plutarch, Kimon 13)
-  for (const [x, z, s] of [[-318, -430, 1.05], [-300, -404, 0.95], [-330, -394, 1.1], [-286, -372, 1], [-352, -424, 0.9], [-300, -350, 0.95], [-262, -330, 1.0], [-344, -352, 0.85], [-362, -452, 0.9], [-280, -438, 0.85], [-318, -330, 0.9]]) trees.push([x, heightAt(x, z) - 0.1, z, s, s, s, x, '#ffffff', 4])
+  for (const [x, z, s] of [[-318, -430, 1.05], [-300, -404, 0.95], [-330, -394, 1.1], [-286, -372, 1], [-352, -424, 0.9], [-300, -350, 0.95], [-262, -330, 1.0], [-344, -352, 0.85], [-362, -452, 0.9], [-280, -438, 0.85], [-318, -330, 0.9], [-270, -400, 0.95], [-250, -372, 0.8], [-300, -378, 1.1], [-342, -410, 1.0], [-334, -452, 0.95], [-232, -330, 0.9], [-216, -300, 0.85], [-352, -310, 0.95], [-296, -300, 0.9], [-256, -300, 1.0], [-372, -336, 0.8]]) trees.push([x, heightAt(x, z) - 0.1, z, s, s, s, x, '#ffffff', 4])
   for (let i = 0; i < 16; i++) { const a = [-462, -446], x = a[0] - 28 + (i % 8) * 8.5, z = a[1] + (i < 8 ? 21 : -19) + r() * 2; trees.push([x, heightAt(x, z), z, 0.55, 0.55, 0.55, i, '#ffffff', i % 3 ? 0 : 3]) }
   // stalls, in rings by trade; wicker screens and cloths
   const kinds = ['pots', 'food', 'fish', 'cloth', 'bronze', 'food', 'pots', 'food']

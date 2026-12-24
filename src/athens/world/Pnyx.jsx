@@ -38,7 +38,7 @@ export function Pnyx() {
 // A person seen from far away: a few triangles, with the same moving arm.
 export function speck(sit, arm) {
   const b = new Batch(), d = sit ? -0.58 : 0, info = [], tag = (role, limb) => { while (info.length < b.n * 4) info.push(role, limb, 235, 0) }
-  if (sit) { b.box(-0.21, -0.18, 0.21, 0.40, 0, 0.5, '#fff', { solid: false }); b.cyl(0, 0.36, 0, 0.21, 0.17, 0.5, '#fff', 5, {}) } else b.cyl(0, 0.03, 0, 0.22, 0.17, 1.4, '#fff', 6, {}); tag(0, 0)
+  if (sit) { b.cyl(0, 0.0, 0.12, 0.27, 0.22, 0.46, '#fff', 6, {}); b.beam([-0.1, 0.42, 0.05], [-0.12, 0.46, 0.38], 0.2, 0.16, '#fff'); b.beam([0.1, 0.42, 0.05], [0.12, 0.46, 0.38], 0.2, 0.16, '#fff'); b.cyl(0, 0.36, 0, 0.2, 0.18, 0.5, '#fff', 6, {}) } else b.cyl(0, 0.03, 0, 0.22, 0.17, 1.4, '#fff', 6, {}); tag(0, 0)
   b.cyl(0, 1.38 + d, 0, 0.12, 0.05, 0.1, '#fff', 5, {}); b.cyl(0, 1.48 + d, 0, 0.075, 0.09, 0.13, '#fff', 5, { cap: false }); tag(1, 0); b.cyl(0, 1.61 + d, -0.01, 0.1, 0.05, 0.14, '#fff', 5, {}); tag(2, 0)
   if (arm) { b.beam([-0.19, 1.39 + d, 0], [-0.22, 1.95 + d, 0.05], 0.075, 0.075, '#fff'); tag(1, sit ? 12 : 11) }
   const g = b.geometry(); g.deleteAttribute('color'); g.deleteAttribute('aRot'); g.setAttribute('aInfo', new (g.attributes.position.constructor)(new Float32Array(info), 4)); return g

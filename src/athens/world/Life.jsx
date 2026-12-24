@@ -14,7 +14,7 @@ import { F as PF, seats, speck } from './Pnyx'
 import { benches } from './Theatre'
 import { STALLS, pot } from './Agora'
 import { WHEELS } from './Quarter'
-import { getState } from '../state'
+import { getState, stage } from '../state'
 
 const ROBES = ['#DCD2BC', '#D2C5A6', '#E2DACA', '#C9B791', '#B98F62', '#A6644A', '#8A4335', '#5C6E86', '#47597A', '#7C7D52', '#C79E4C', '#6E4A5A', '#D8CDB4', '#BFA57C', '#93745A', '#E4DCCB', '#7E5A44', '#D0BE98']
 const TRIMS = ['#8A3B2E', '#3F5878', '#B98A3C', '#D9CDB4', '#6B3A44', '#5E6A3C', '#8E6238', '#2E4666']
@@ -79,9 +79,9 @@ function cast() {
 
   // ---------- the Agora ----------
   const pan = new Path(PANATHENAIC.slice(1, 11), 3.6, { way: 1 })
-  walk(pan, [...crowd, 'donkey', 'porter', 'ox'], 90)
+  walk(pan, [...crowd, 'donkey', 'porter', 'ox'], 130)
   walk(new Path([...PANATHENAIC.slice(0, 2)].reverse(), 3.4), ['donkey', 'donkey', 'worker', 'porter', 'citizen', 'ox', 'horse'], 26)
-  for (const [pts, n] of [[[[-368, -520], [-374, -470], [-384, -410], [-398, -345], [-402, -318]], 34], [[[-366, -500], [-330, -470], [-290, -430], [-240, -390]], 24], [[[-392, -400], [-340, -400], [-290, -372], [-236, -350]], 24], [[[-392, -350], [-340, -330], [-290, -300], [-254, -276]], 20], [[[-352, -520], [-310, -505], [-280, -488]], 18], [[[-346, -440], [-330, -380], [-318, -320], [-330, -290]], 18]]) walk(new Path(pts, 4.5), crowd, n)
+  for (const [pts, n] of [[[[-368, -520], [-374, -470], [-384, -410], [-398, -345], [-402, -318]], 34], [[[-366, -500], [-330, -470], [-290, -430], [-240, -390]], 24], [[[-392, -400], [-340, -400], [-290, -372], [-236, -350]], 24], [[[-392, -350], [-340, -330], [-290, -300], [-254, -276]], 20], [[[-352, -520], [-310, -505], [-280, -488]], 18], [[[-346, -440], [-330, -380], [-318, -320], [-330, -290]], 18]]) walk(new Path(pts, 5.5), crowd, Math.round(n * 1.5))
   for (const [x, z, a, k] of STALLS) {
     const f = frame(x, z, a), y = heightAt(x, z), seller = { pots: 'worker', food: 'seatedwoman', fish: 'worker', cloth: 'citizen', bronze: 'worker' }[k]
     put(f, r() < 0.5 ? seller : pick(['woman', 'worker', 'citizen']), (r() - 0.5) * 1.2, -0.35, 0, { y0: y }); const n = Math.floor(r() * (LITE ? 2.2 : 4))
@@ -202,16 +202,17 @@ function crowdOf(P, mat, spots, kind, o) {
   let last = null, share = -1
   return { meshes: m, update(cp, part) {
     const d = Math.hypot(cp.x - c[0], cp.z - c[1])
-    if (d > (LITE ? 900 : 1500)) { if (last !== 'off') { m.forEach((q) => { q.count = 0; q.visible = false }); last = 'off' } return }
+    if (d > (LITE ? 520 : 1500)) { if (last !== 'off') { m.forEach((q) => { q.count = 0; q.visible = false }); last = 'off' } return }
     if (last && last !== 'off' && share === part && cp.distanceToSquared(last) < (d < 90 ? 1.5 : 60)) return
     last = cp.clone(); share = part; m.forEach((q) => (q.count = 0))
-    const a = LITE ? 9 : 17, b = LITE ? 26 : 52
+    m[2].castShadow = d < 260 && !LITE
+    const a = LITE ? 8 : 15, b = LITE ? 26 : 56
     for (const p of people) { if (p.k > part) continue; const e = Math.hypot(p.x - cp.x, p.y - cp.y, p.z - cp.z), i = e < a && m[0].count < m[0].instanceMatrix.count ? 0 : e < b && m[1].count < m[1].instanceMatrix.count ? 1 : 2; if (e < 1.3) continue; pushTo(m[i], p, p.x, p.y, p.z, p.yaw) }
     m.forEach(flush)
   } }
 }
 
-const NEAR = LITE ? 200 : 1100
+const NEAR = LITE ? 170 : 480
 export function Life() {
   const [P, setP] = useState(null)
   useEffect(() => { let on = true; loadPeople().then((p) => on && setP(p)); return () => { on = false } }, [])
@@ -219,7 +220,7 @@ export function Life() {
     if (!P) return null
     const mat = figureMaterial(), group = new THREE.Group(), meshes = {}, c = cast()
     for (const name in P) { const im = meshFor(P[name], mat, CAP); meshes[name] = im; group.add(im) }
-    const pnyx = crowdOf(P, mat, seats(LITE ? 1000 : 2600), 'sitvoter', { seed: 6, far: speck(true, true) }), all = benches(), aud = crowdOf(P, mat, LITE ? all.filter((_, i) => i % 2) : all, 'seated', { seed: 9, far: speck(true, false) })
+    const pnyx = crowdOf(P, mat, seats(LITE ? 1100 : 3600), 'sitvoter', { seed: 6, far: speck(true, true) }), all = benches(), aud = crowdOf(P, mat, LITE ? all.filter((_, i) => i % 2) : all, 'seated', { seed: 9, far: speck(true, false) })
     group.add(...pnyx.meshes, ...aud.meshes)
     const ship = new THREE.Mesh(shipShape(), MATS.plain); ship.castShadow = true; ship.visible = false; group.add(ship)
     const wheels = wheelGroup(); group.add(wheels)
@@ -231,7 +232,7 @@ export function Life() {
     if (!d || world.now) return
     const dt = Math.min(dt0, 0.1), cp = camera.position, o = { x: 0, z: 0, dx: 0, dz: 0 }, far = LITE ? 150 : 300, dir = camera.getWorldDirection(tmp.d), st = getState()
     d.t += dt
-    vote.value += ((st.vote ? 1 : 0) - vote.value) * (1 - Math.exp(-2.4 * dt))
+    vote.value += ((st.vote ? stage.hands : 0) - vote.value) * (1 - Math.exp(-2.4 * dt))
     d.pnyx.update(cp, 1); d.aud.update(cp, st.play ? 0.97 : 0.16)
     d.wheels.children.forEach((w, i) => { w.rotation.y = -d.t * (5.2 + i); const g = 0.62 + 0.38 * Math.sin(d.t * 0.22 + i * 2); w.children[1].scale.set(1.15 - g * 0.15, g, 1.15 - g * 0.15) })
     for (const k in d.meshes) d.meshes[k].count = 0

@@ -246,7 +246,10 @@ function acropolis(x, z, h) {
   const rag = 3 + 7 * noise(x * 0.06 + 7, z * 0.06), top = plateau(x, z) - WALLED(a) - 1.5
   const cliff = lerp(top, slope, smoothstep(0, rag, d) ** 0.7)
   const step = (noise(x * 0.22, z * 0.22) - 0.5) * 2.6 * smoothstep(0, 2, d) * smoothstep(16, 4, d)
-  return Math.max(cliff + step, slope)
+  // the hollow of the theatre and the floor of the Odeion are cut into this slope
+  let keep = 0
+  if (x > -10 && z > 20) { const [ox, oz] = toLocal(ODEION, x, z), od = Math.max(Math.abs(ox) - 38, Math.abs(oz) - 36); keep = Math.max(smoothstep(70, 46, Math.hypot(x - THEATRE.x, z - THEATRE.z)), smoothstep(14, 0, od)); if (z > 118 && x > 40 && x < 175) keep = 1 }
+  return lerp(Math.max(cliff + step, slope), h, keep)
 }
 function ramp(x, z, h) {
   const P = RAMP.pts

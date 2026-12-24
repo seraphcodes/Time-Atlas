@@ -132,5 +132,6 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
 export function Land({ now }) {
   const tiles = useMemo(() => landGeometries(), [])
   const mat = useMemo(() => landMaterial(now), [now])
-  return <group>{tiles.map((g, i) => <mesh key={i} geometry={g} material={mat} receiveShadow castShadow />)}</group>
+  // only the steep middle (the Acropolis) throws a shadow worth drawing
+  return <group>{tiles.map((g, i) => <mesh key={i} geometry={g} material={mat} receiveShadow castShadow={g.boundingSphere.radius < 900 && g.boundingBox.max.y - g.boundingBox.min.y > 38} />)}</group>
 }

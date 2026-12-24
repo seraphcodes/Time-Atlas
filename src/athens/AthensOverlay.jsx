@@ -1,11 +1,11 @@
 // Words, markers and controls over the 3D city.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { athens, MARKERS, SPOTS, NOW_SPOTS } from './content/athens'
+import { athens, MARKERS, NOW_SPOTS, SCENES, SPOTS } from './content/athens'
 import { journey, subscribe, getView, T_END } from './journey'
 import { events, flyTo, flyHome, framing, walkHere, flyUp } from './rig'
 import { soundSupported, setSound, soundOn } from './sound'
 import { calm } from '../design/calm'
-import { getState, subscribeState, toggle } from './state'
+import { getState, stage, subscribeState, toggle } from './state'
 
 const TOUCH = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
 
@@ -75,9 +75,31 @@ for (const m of MARKERS) if (m.pair) {
 const STATUS_TODAY = { Ruin: 'A ruin today', Standing: 'Standing today', 'Built later': 'Built in modern times', Rebuilt: 'Rebuilt in modern times' }
 
 const ACTIONS = {
-  vote: ['Call a vote', 'Lower the hands'],
+  vote: ['Hear a debate and vote', 'End the debate'],
   procession: ['Start the festival procession', 'End the procession'],
   play: ['Start the scene', 'End the scene'],
+}
+
+// A short staged scene: its lines appear one after another in the card.
+function Scene({ id }) {
+  const s = SCENES[id]
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (id === 'vote') stage.hands = n === 3 ? 1 : n === 4 ? 0.36 : 0
+    if (n >= s.lines.length - 1) return
+    const t = setTimeout(() => setN(n + 1), 3200 + s.lines[n][1].length * 38)
+    return () => clearTimeout(t)
+  }, [id, n, s])
+  useEffect(() => () => { stage.hands = 0 }, [])
+  return (
+    <div className="ath-scene">
+      <p className="ath-scene-title">{s.title}</p>
+      <ol aria-live="polite">
+        {s.lines.slice(0, n + 1).map(([who, line], i) => <li key={i}><span>{who}</span> {line}</li>)}
+      </ol>
+      <p className="note">{s.note}</p>
+    </div>
+  )
 }
 
 function Sheet({ m, onClose }) {
@@ -111,6 +133,7 @@ function Sheet({ m, onClose }) {
           ))}
         </p>
       )}
+      {m.scene && st[m.scene] && <Scene id={m.scene} />}
       <p>{m.text}</p>
       {m.note && <p className="note">{m.note}</p>}
       {m.sources?.length > 0 && (

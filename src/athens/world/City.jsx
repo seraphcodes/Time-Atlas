@@ -138,8 +138,8 @@ export function City() {
   const kinds = useMemo(treeKinds, [])
   return (
     <group>
-      <Many kinds={d.bk} items={d.body} material={MATS.plaster} near={LITE ? 90 : 230} radius={12} />
-      <Many kinds={d.rk} items={d.roof} material={MATS.tiles} near={LITE ? 90 : 230} radius={12} />
+      <Many kinds={d.bk} items={d.body} material={MATS.plaster} near={LITE ? 70 : 170} radius={12} farCast={!LITE} />
+      <Many kinds={d.rk} items={d.roof} material={MATS.tiles} near={LITE ? 70 : 170} radius={12} farCast={!LITE} />
       <Many kinds={kinds} items={d.trees} material={treeMaterial} near={LITE ? 60 : 150} max={LITE ? 2600 : 5200} radius={8} farCast={false} />
       {d.geo.flatMap(([k, gs]) => gs.map((g, i) => <mesh key={k + i} geometry={g} material={MATS[k]} castShadow receiveShadow />))}
     </group>

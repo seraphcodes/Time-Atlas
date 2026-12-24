@@ -5,7 +5,7 @@
 import * as THREE from 'three'
 import { NOISE_GLSL, atmos } from '../../design/glsl'
 
-// roles: 0 cloth, 1 skin, 2 hair, 3 trim, 4 leather and basket, 5 bronze, 6 wood, 7 clay, 8 white
+// roles: 0 cloth, 1 skin, 2 hair, 3 trim, 4 leather and basket, 5 bronze, 6 wood, 7 clay, 8 white, 9 rock
 export const vote = { value: 0 } // how high the voters' hands are raised, 0 to 1
 export function figureMaterial() {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.92 })
@@ -27,7 +27,8 @@ export function figureMaterial() {
         else if (role < 5.5) { k = vec3(0.60, 0.40, 0.17); vShine = 1.0; }
         else if (role < 6.5) k = vec3(0.24, 0.15, 0.085);
         else if (role < 7.5) k = vec3(0.46, 0.21, 0.115);
-        else k = vec3(0.80, 0.77, 0.70);
+        else if (role < 8.5) k = vec3(0.80, 0.77, 0.70);
+        else k = vec3(0.33, 0.30, 0.25);
         vCol = k * mix(0.34, 1.06, ao * ao); }`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
       float limb = aInfo.y, ph = uTime * (aVar.y > 0.0 ? 6.2 : 1.3) + aVar.x * 6.283, sw = sin(ph) * aVar.y;
