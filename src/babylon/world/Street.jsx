@@ -18,7 +18,7 @@ const JAR = [[0.1, 0], [0.24, 0.18], [0.3, 0.42], [0.22, 0.66], [0.12, 0.74], [0
 const BIG = [[0.12, 0], [0.42, 0.3], [0.5, 0.75], [0.4, 1.15], [0.24, 1.3], [0.3, 1.42]]
 const BOWL = [[0.07, 0], [0.2, 0.1], [0.24, 0.16]]
 const BASKET = [[0.24, 0], [0.33, 0.2], [0.36, 0.38]]
-const CLAY = ['#B98258', '#C39168', '#A8744C', '#CDA27A', '#B77A50']
+const CLAY = ['#A98262', '#B8967A', '#96705A', '#C2A586', '#A47C62']
 
 export function buildStreet() {
   const b = batches('mud', 'plain', 'wood', 'cloth', 'baked', 'plaster')

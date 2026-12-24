@@ -84,6 +84,12 @@ const landMaterial = () => patchStandard(new THREE.MeshStandardMaterial({ color:
     dirt *= 0.86 + 0.26 * n2;
     dirt *= mix(1.0, 0.86 + 0.24 * n3, near);
     dirt = mix(dirt, vec3(0.30, 0.21, 0.13), 0.35 * smoothstep(0.62, 0.72, fbm(P * 0.35 + 9.0)) * mid);
+    // up close: grit, straw and trodden prints
+    float close_ = 1.0 - smoothstep(0.004, 0.035, fw);
+    float g1 = vnoise(P * 13.0), g2 = vnoise(P * 47.0), g3 = vnoise(P * vec2(31.0, 5.0) + n2 * 6.0);
+    dirt *= mix(1.0, 0.80 + 0.26 * g1 + 0.16 * g2, close_);
+    dirt = mix(dirt, vec3(0.62, 0.50, 0.32), close_ * 0.5 * smoothstep(0.78, 0.86, g3));
+    dirt = mix(dirt, dirt * 0.62, close_ * 0.7 * smoothstep(0.80, 0.90, g2 * 0.6 + g1 * 0.45));
     // farmland: long plots running down from the canals, each with its own crop.
     // Early summer: barley is stubble, the date gardens and sesame are green.
     vec2 warp = P + 60.0 * (vec2(vnoise(P * 0.0021), vnoise(P * 0.0021 + 7.0)) - 0.5);
@@ -127,7 +133,7 @@ const landMaterial = () => patchStandard(new THREE.MeshStandardMaterial({ color:
     }
     diffuseColor.rgb = col;`,
   fragmentNormal: /* glsl */ `
-    { float h = (n2 * 0.22 + n3 * 0.02 * near) * mid;
+    { float h = (n2 * 0.22 + n3 * 0.02 * near) * mid + close_ * (g1 * 0.012 + g2 * 0.004);
       vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition);
       vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1);
       normal = normalize(abs(det) * normal - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2)); }`,

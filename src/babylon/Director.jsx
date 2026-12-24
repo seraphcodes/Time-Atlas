@@ -17,7 +17,7 @@ const DEG = Math.PI / 180
 const PHONE = LITE
 const SHADOW_SIZE = PHONE ? 1024 : 2048
 const SKY = {
-  late: { zenith: '#3F6C9C', horizon: '#D8C6A4', glow: '#F6CB90', sun: '#FFD7A8', sunI: 4.0, amb: 0.95 },
+  late: { zenith: '#3F6C9C', horizon: '#D8C6A4', glow: '#F6CB90', sun: '#FFDFBA', sunI: 3.9, amb: 0.95 },
   day: { zenith: '#4577AE', horizon: '#D3D2C4', glow: '#F3E2BE', sun: '#FFEBCB', sunI: 3.4, amb: 0.95 },
 }
 
