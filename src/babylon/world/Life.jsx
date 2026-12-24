@@ -99,6 +99,11 @@ function cast() {
   const king = stand('staff', mid, T.z1 - 0.95, Math.PI, { size: 1.04, king: true }); king.robe = [0.50, 0.13, 0.12]; king.trim = [0.78, 0.55, 0.20]; king.v = [0.2, 0, 0.3, 0.1]
   for (let i = 0; i < 5; i++) for (const s of [-1, 1]) stand(pick(['man', 'staff', 'man', 'priest']), mid + s * (3.6 + r() * 0.5), T.z1 - 4 - i * 2.3, -s * 1.57)
   for (let i = 0; i < 4; i++) stand(pick(['porter', 'man', 'jarwoman']), mid - 1.4 + (i % 2) * 2.6, T.z0 + 2 + Math.floor(i / 2) * 2, 0)
+  // worshippers, animals for the altars and carriers on the paved way
+  walk(new Path([[322, -4], [16, 126]], 5), ['man', 'woman', 'woman', 'staff', 'porter', 'jarwoman', 'priest'], 46)
+  walk(new Path([[4, 232], [4, 130]], 6), ['priest', 'man', 'woman', 'porter'], 22)
+  for (const [x, z] of [[238, 22], [204, 48], [176, 30], [142, 70], [120, 56], [92, 100], [58, 92], [36, 146], [-26, 142], [-44, 108], [20, 176], [-18, 190], [262, -22], [298, 14], [180, -40], [96, -30]]) chat(x, z, 3 + Math.floor(r() * (LITE ? 1 : 4)), ['man', 'woman', 'staff', 'woman', 'priest', 'child'])
+  for (let i = 0; i < 12; i++) stand('sheep', 156 + r() * 9, 8 + r() * 6, r() * 6.28); stand('worker', 153.5, 10, 1.4); stand('ox', 162, 17, 2.8); stand('ox', 164.5, 18, 2.6); stand('worker', 160, 19.5, 2.2)
   // priests at the altars
   for (const [x, z] of [[150, -6], [0, 112], [-60, -120]]) for (let i = 0; i < 5; i++) { const a = i * 1.257 + 0.4, q = 4.9; stand('priest', x + Math.cos(a) * q, z + Math.sin(a) * q, Math.atan2(-Math.cos(a), -Math.sin(a))) }
   // Esagila: the daily meal of the god

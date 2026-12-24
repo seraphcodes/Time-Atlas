@@ -73,7 +73,6 @@ export const ledger = [
   ['The gate’s height, about 15 m in front and 20 m behind', 'inferred', 'Reconstructions compared by Pedersén'],
   ['About 120 lions along the Processional Way', 'inferred', 'Koldewey’s calculation from the wall panels'],
   ['Sizes of the lions, bulls and dragons', 'documented', 'Koldewey; Vorderasiatisches Museum'],
-  ['The throne-room lions here are copies of the street lion; the originals held their tails raised', 'invented', 'A simplification of ours'],
   ['Late-afternoon light on the gate', 'inferred', 'The front faces north and is only sunlit then, in summer'],
   ['Etemenanki: base 91.5 m, three stairs on the south side', 'documented', 'Excavated foundations'],
   ['Etemenanki: seven stages, about 90 m high', 'inferred', 'The Esagila Tablet, copied in 229 BC; A. R. George reads it as an ideal, not a survey'],

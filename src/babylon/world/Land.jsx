@@ -152,6 +152,14 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
       vec2 f = fract(b); float j = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
       float id = hash21(floor(b));
       col = vec3(0.50, 0.375, 0.245) * (0.86 + 0.26 * n1 + 0.10 * n2) * mix(1.0, (0.88 + 0.22 * id) * (0.72 + 0.28 * smoothstep(0.02, 0.07, j)), near);
+      // the paved way from the east gate to the foot of the great stair, dust drifts, worn tracks
+      vec2 A = vec2(327.0, -6.0), B = vec2(16.0, 126.0), ab = B - A; float tw = clamp(dot(P - A, ab) / dot(ab, ab), 0.0, 1.0);
+      float dW = length(P - (A + ab * tw)), dS = max(abs(P.x) - 9.0, 0.0) + max(abs(P.y - 160.0) - 74.0, 0.0);
+      float way = 1.0 - smoothstep(6.6, 6.6 + 0.3 + fw, min(dW, dS)), rim = (1.0 - smoothstep(7.4, 7.4 + 0.3 + fw, min(dW, dS))) - way;
+      col = mix(col, vec3(0.62, 0.52, 0.385) * (0.88 + 0.2 * n2) * mix(1.0, (0.92 + 0.14 * id) * (0.78 + 0.22 * smoothstep(0.02, 0.07, j)), near), way * 0.85);
+      col = mix(col, vec3(0.36, 0.20, 0.13), rim * 0.7);
+      col = mix(col, vec3(0.57, 0.44, 0.30), 0.55 * smoothstep(0.50, 0.72, fbm(P * 0.045 + 17.0)) * (1.0 - 0.6 * way));
+      col *= 1.0 - 0.10 * smoothstep(0.45, 0.62, fbm(P * vec2(0.02, 0.06) + 5.0));
     }
     diffuseColor.rgb = col;`,
   fragmentNormal: /* glsl */ `

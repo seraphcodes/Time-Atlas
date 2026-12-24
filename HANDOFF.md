@@ -26,7 +26,7 @@ Read with: `HISTORICAL_SOURCES.md` (evidence), `ASSET_REGISTRY.md` (assets and l
 ## Next steps
 1. Sayed's phone check: smoothness, touch, readability, and sound (never listened to).
 2. Fact-check pass over the 32 cards against `HISTORICAL_SOURCES.md` by a fresh reader.
-3. Visual: ground close-ups, richer courts and doors, throne-room lions with raised tails, cloth variety.
+3. Visual: ground close-ups, richer courts and doors, cloth variety.
 4. Decide on push, merge and deploy (Sayed only).
 5. Athens, c. 430 BC: not started. See `OVERNIGHT_PLAN.md`.
 

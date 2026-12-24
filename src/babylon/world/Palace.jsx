@@ -185,8 +185,8 @@ export function Palace() {
       {d.geos.map(([k, g]) => <mesh key={k} geometry={g} material={MATS[k]} castShadow receiveShadow />)}
       <mesh geometry={d.strips} material={bands} receiveShadow />
       <mesh geometry={d.front} material={throne} receiveShadow />
-      <Reliefs name="lion" flip={false} items={d.l0} />
-      <Reliefs name="lion" flip items={d.l1} />
+      <Reliefs name="lionT" flip={false} items={d.l0} />
+      <Reliefs name="lionT" flip items={d.l1} />
     </group>
   )
 }

@@ -133,7 +133,7 @@ export const MARKERS = [
     id: 'throneFront', at: [152.5, 28, -564], range: 700, near: 90, pick: [54, 13, 3],
     title: 'The throne-room front', when: 'South side of the main court', status: 'Standing', evidence: 'Documented',
     text: 'Fifty metres of glazed brick, turned to the north so that the king’s guests stood in the shade. Yellow columns with pale blue scrolls stand on a dark blue ground, joined by palmettes, over a line of walking lions.',
-    note: 'The pattern was put back together from fragments. The top of the wall is not known. The original lions here held their tails raised; ours use the lion of the street.',
+    note: 'The pattern was put back together from fragments. The top of the wall is not known. These lions carry their tails raised, unlike the lions of the street.',
     sources: [KOL, P],
     view: { stand: [152.5, -596, 12.2], az: 180, pol: 97, sun: [212, 34] },
   },

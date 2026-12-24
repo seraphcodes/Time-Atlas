@@ -122,15 +122,20 @@ class Panel:
         c *= np.clip(1 - np.clip(ao, 0, .05) * 9, .55, 1)[..., None]
         return np.clip(c, 0, 1), n * .5 + .5, cv2.GaussianBlur(s.height, (0, 0), 4)
 
-def lion():
-    p = Panel(2.31, 1.2, 11); o = lambda x, y, r: (x + .17, y + .1, r)
+def lion(raised=False):
+    """raised: the throne-room lions, which carry their tails up"""
+    p = Panel(2.31, 1.2, 51 if raised else 11); o = lambda x, y, r: (x + .17, y + .1, r)
     body, mane, dark = '#E8DDC4', '#D69A2E', '#8A6420'
     # far legs first, flatter
     far = [p.chain([o(1.36, .50, .10), o(1.27, .32, .062), o(1.17, .15, .046), o(1.14, .06, .042), o(1.23, .042, .036)]),
            p.chain([o(.50, .54, .14), o(.44, .37, .08), o(.29, .23, .046), o(.21, .09, .038), o(.31, .042, .036)])]
     for d in far: p.add(d, body, .030, round_=.05)
-    p.add(p.chain([o(.40, .70, .036), o(.24, .69, .030), o(.12, .58, .026), o(.07, .42, .024), o(.075, .28, .024)]), body, .035, round_=.03)
-    p.add(p.union([p.cap(o(.075, .28, 0), o(.05, .16, 0), .03, .046), p.cap(o(.05, .16, 0), o(.055, .09, 0), .046, .01)]), mane, .04, round_=.03)
+    if raised:
+        p.add(p.chain([o(.42, .70, .038), o(.28, .70, .032), o(.17, .75, .028), o(.10, .85, .025), o(.10, .96, .023), o(.17, 1.01, .022)]), body, .035, round_=.03)
+        p.add(p.union([p.cap(o(.17, 1.01, 0), o(.24, .995, 0), .028, .044), p.cap(o(.24, .995, 0), o(.32, .95, 0), .044, .010)]), mane, .04, round_=.03)
+    else:
+        p.add(p.chain([o(.40, .70, .036), o(.24, .69, .030), o(.12, .58, .026), o(.07, .42, .024), o(.075, .28, .024)]), body, .035, round_=.03)
+        p.add(p.union([p.cap(o(.075, .28, 0), o(.05, .16, 0), .03, .046), p.cap(o(.05, .16, 0), o(.055, .09, 0), .046, .01)]), mane, .04, round_=.03)
     trunk = p.union([p.chain([o(1.42, .60, .195), o(1.12, .585, .150), o(.86, .60, .132), o(.56, .62, .168)], .08),
         p.chain([o(1.45, .50, .115), o(1.52, .33, .068), o(1.62, .17, .048), o(1.68, .065, .044), o(1.79, .042, .038)]),
         p.chain([o(.62, .52, .155), o(.76, .36, .085), o(.68, .20, .048), o(.72, .07, .042), o(.83, .042, .038)])], .05)
@@ -230,7 +235,7 @@ def dragon():
 
 W = 1024
 cols, nrms, meta, y = [], [], {}, 0
-for name, fn, ground in (('lion', lion, '#255A82'), ('bull', bull, '#22547E'), ('dragon', dragon, '#22547E')):
+for name, fn, ground in (('lion', lion, '#255A82'), ('bull', bull, '#22547E'), ('dragon', dragon, '#22547E'), ('lionT', lambda: lion(True), '#255A82')):
     p = fn(); c, n, h = p.finish(ground)
     hh = int(round(W * p.h / p.w))
     c = cv2.resize(c, (W, hh), interpolation=cv2.INTER_AREA); n = cv2.resize(n, (W, hh), interpolation=cv2.INTER_AREA)
@@ -239,10 +244,11 @@ for name, fn, ground in (('lion', lion, '#255A82'), ('bull', bull, '#22547E'), (
     grid[0] = grid[-1] = 0; grid[:, 0] = grid[:, -1] = 0
     meta[name] = dict(w=p.w, h=p.h, y0=y, y1=y + hh, gw=gw, gh=gh, z=[int(round(v * 1000)) for v in grid.ravel()])
     cols.append(c); nrms.append(n); y += hh
-pad = 2048 - y
+SIDE = 2560
+pad = SIDE - y
 c = np.vstack(cols); n = np.vstack(nrms)
 c = np.vstack([c, np.repeat(c[-1:], pad, 0)]); n = np.vstack([n, np.repeat(n[-1:], pad, 0)])
-for m in meta.values(): m['v1'] = round(1 - m.pop('y0') / 2048, 5); m['v0'] = round(1 - m.pop('y1') / 2048, 5)
+for m in meta.values(): m['v1'] = round(1 - m.pop('y0') / SIDE, 5); m['v0'] = round(1 - m.pop('y1') / SIDE, 5)
 to8 = lambda a: np.clip(a * 255 + .5, 0, 255).astype(np.uint8)[..., ::-1]
 cv2.imwrite(OUT + '/relief-color.webp', to8(c), [cv2.IMWRITE_WEBP_QUALITY, 82])
 cv2.imwrite(OUT + '/relief-normal.webp', to8(n), [cv2.IMWRITE_WEBP_QUALITY, 84])
