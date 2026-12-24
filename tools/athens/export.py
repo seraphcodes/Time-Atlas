@@ -23,4 +23,6 @@ if __name__ == '__main__':
     for k in ('horse', 'donkey', 'ox', 'goat', 'dog'):
         m = statues.STATUES[k](); P.append((k, m))
         P.append((k + '~', statues.multi([(pr, res * 1.6, max(60, n // 7)) for pr, res, n in statues.beast(k)])))
-    pack(P, O + '/people'); S = [k for k in statues.STATUES if k not in ('horse', 'donkey', 'ox', 'goat', 'dog')]; pack([(k, statues.STATUES[k]()) for k in S], O + '/statues')
+    pack(P, O + '/people'); S = [k for k in statues.STATUES if k not in ('horse', 'donkey', 'ox', 'goat', 'dog')]; Q = [(k, statues.STATUES[k]()) for k in S]
+    # simple versions for statues seen from further away
+    full = statues.multi; statues.multi = lambda g: full([(pr, res * 1.7, max(50, int(n * .17))) for pr, res, n in g]); Q += [(k + '~', statues.STATUES[k]()) for k in S]; pack(Q, O + '/statues')

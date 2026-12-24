@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import { Batch } from './build'
 import { NOISE_GLSL, atmos } from '../../design/glsl'
-import { rng } from './plan'
+import { LITE, rng } from './plan'
 
 function leaves(b, r, blobs, n, size, cols, up = 0.25) {
   for (const [x, y, z, R, H = R * 0.8] of blobs) for (let i = 0; i < n; i++) {
@@ -31,12 +31,12 @@ function make(kind, far) {
     const v = kind === 'olive' ? 0 : 0.6, B = [[0.9, 3.0 + v, 0.2, 1.35], [-0.8, 3.2, 0.7, 1.3], [0.05, 3.9 + v, -0.6, 1.3], [-0.5, 2.9, -1.0, 1.05], [0.5, 3.5, 1.1, 1.0]]
     if (!far) for (const [x, y, z] of B) { b.beam([0.12 * x, 1.0, 0.12 * z], [x * 0.75, y - 0.5, z * 0.75], 0.17, 0.17, TR) }
     b.cyl(0, -0.4, 0, 0.42, 0.26, 1.7, TR, far ? 4 : 8); if (!far) { b.cyl(0.16, -0.3, 0.12, 0.26, 0.12, 1.3, TR, 6); b.cyl(-0.18, -0.3, -0.06, 0.24, 0.13, 1.1, [0.23, 0.185, 0.145], 6) }
-    if (far) for (const [x, y, z, R] of [[0.35, 3.3 + v, 0.3, 1.9], [-0.7, 2.9, -0.3, 1.5]]) lump(b, x, y, z, R, R * 0.72, OL[1], 5); else leaves(b, r, B, 78, 0.34, OL)
+    if (far) for (const [x, y, z, R] of [[0.35, 3.3 + v, 0.3, 1.9], [-0.7, 2.9, -0.3, 1.5]]) lump(b, x, y, z, R, R * 0.72, OL[1], 5); else leaves(b, r, B, LITE ? 78 : 170, LITE ? 0.34 : 0.215, OL)
   } else if (kind === 'pine') {
     const B = [[0, 8.2, 0, 2.7, 1.5], [1.7, 7.2, 0.8, 1.9, 1.1], [-1.6, 7.4, -0.7, 2.0, 1.1], [0.3, 6.8, -1.9, 1.6, 0.9]]
     b.beam([0, -0.4, 0], [0.35, 4.2, 0.1], 0.42, 0.42, [0.30, 0.20, 0.14]); b.beam([0.35, 4.1, 0.1], [0.05, 8.0, 0], 0.3, 0.3, [0.32, 0.22, 0.15])
     if (!far) for (const [x, y, z] of B.slice(1)) b.beam([0.25, 5.2, 0.05], [x, y - 0.4, z], 0.15, 0.15, [0.30, 0.20, 0.14])
-    if (far) for (const [x, y, z, R, H] of B.slice(0, 3)) lump(b, x, y, z, R * 1.08, H * 1.05, PI[1], 7); else leaves(b, r, B, 110, 0.42, PI, 0.4)
+    if (far) for (const [x, y, z, R, H] of B.slice(0, 3)) lump(b, x, y, z, R * 1.08, H * 1.05, PI[1], 7); else leaves(b, r, B, LITE ? 110 : 220, LITE ? 0.42 : 0.28, PI, 0.4)
   } else if (kind === 'cypress') {
     b.cyl(0, -0.4, 0, 0.18, 0.12, 1.6, TR, 5)
     if (far) { b.cyl(0, 0.8, 0, 0.75, 1.05, 2.4, CY[1], 6, { cap: false }); b.cyl(0, 3.2, 0, 1.05, 0.02, 7.4, CY[1], 6, { cap: false }) }
@@ -44,7 +44,7 @@ function make(kind, far) {
   } else if (kind === 'plane') {
     const B = [[0, 7.6, 0, 2.6, 2.0], [2.3, 6.4, 0.9, 2.1, 1.6], [-2.2, 6.6, 1.1, 2.1, 1.6], [0.5, 6.2, -2.4, 2.1, 1.5], [-1.4, 5.6, -1.6, 1.7, 1.2]]
     b.cyl(0, -0.4, 0, 0.5, 0.36, 3.6, [0.50, 0.46, 0.37], far ? 5 : 9); if (!far) for (const [x, y, z] of B) b.beam([0, 2.9, 0], [x * 0.8, y - 0.8, z * 0.8], 0.24, 0.24, [0.52, 0.48, 0.39])
-    if (far) for (const [x, y, z, R, H] of B.slice(0, 4)) lump(b, x, y, z, R * 1.1, H * 1.08, PL[1], 7); else leaves(b, r, B, 120, 0.46, PL)
+    if (far) for (const [x, y, z, R, H] of B.slice(0, 4)) lump(b, x, y, z, R * 1.1, H * 1.08, PL[1], 7); else leaves(b, r, B, LITE ? 120 : 280, LITE ? 0.46 : 0.27, PL)
   }
   return b.geometry()
 }

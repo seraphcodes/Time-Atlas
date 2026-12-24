@@ -1,5 +1,5 @@
-// The way in: one number (t) says where the visitor is. Over the sea at first
-// light, along the Long Walls to the city, round the Acropolis, down to the
+// The way in: one number (t) says where the visitor is. The rock at first light,
+// back over the Long Walls and the sea, in again over the city, round the Acropolis, down to the
 // Sacred Way and up to the gate. Then the visitor takes the camera.
 import * as THREE from 'three'
 import { calm } from '../design/calm'
@@ -29,8 +29,8 @@ export function track(keys) {
 
 // The camera rail: positions and look-at points, smoothed with a spline.
 const KEYS = [
-  [0.0, [-3350, 62, 2280], [-300, 150, 120]],
-  [0.45, [-2500, 150, 1540], [-100, 150, 40]],
+  [0.0, [-1010, 152, 470], [10, 158, -40]],
+  [0.5, [-2050, 285, 1230], [-150, 110, 60]],
   [0.9, [-1330, 250, 720], [-60, 140, 0]],
   [1.3, [-560, 262, 560], [0, 146, 10]],
   [1.7, [330, 236, 330], [10, 148, 0]],
@@ -54,10 +54,10 @@ export function cameraAt(t, pos, look) {
 const tracks = {
   day: track([[0, 0], [1.4, 0.55], [3, 1]]),
   fog: track([[0, 0.00005], [1.0, 0.000045], [3, 0.00006]]),
-  fov: track([[0, 40], [0.6, 42], [1.4, 44], [2.6, 50], [3.05, 52], [3.6, 52]]),
+  fov: track([[0, 21], [0.5, 42], [1.4, 44], [2.6, 50], [3.05, 52], [3.6, 52]]),
   // the sun: azimuth in the model (0 east, 90 south, 180 west) and height
-  sunAz: track([[0, 12], [0.6, 22], [1.2, 60], [1.9, 120], [2.6, 176], [3.1, 196]]),
-  sunEl: track([[0, 9], [0.6, 17], [1.2, 44], [1.9, 54], [2.6, 40], [3.1, 30]]),
+  sunAz: track([[0, -8], [0.6, 20], [1.2, 60], [1.9, 120], [2.6, 176], [3.1, 196]]),
+  sunEl: track([[0, 8], [0.6, 17], [1.2, 44], [1.9, 54], [2.6, 40], [3.1, 30]]),
   orbit: track([[ORBIT_FROM, 0], [T_END, 1]]),
 }
 

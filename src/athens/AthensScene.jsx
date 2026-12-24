@@ -85,7 +85,7 @@ export default function AthensScene({ onReady }) {
       shadows="percentage"
       dpr={LADDER[step]}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
-      camera={{ fov: 42, near: 2, far: 60000, position: [-3350, 62, 2280] }}
+      camera={{ fov: 42, near: 2, far: 60000, position: [-1010, 152, 470] }}
     >
       <PerformanceMonitor flipflops={3} onDecline={() => move(1)} onIncline={() => move(-1)} />
       <Director />

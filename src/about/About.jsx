@@ -1,6 +1,6 @@
 import Nav from '../home/Nav'
 import Footer from '../site/Footer'
-import { babylonSources, imageCredits, romeSources, softwareCredits } from '../site/credits'
+import { athensSources, babylonSources, imageCredits, romeSources, softwareCredits } from '../site/credits'
 import { how, imprint, intro, marks, privacy } from './about-content'
 import bgWideWebp from '../home/img/second-wide.webp'
 import bgWideJpg from '../home/img/second-wide.jpg'
@@ -78,6 +78,12 @@ export default function About() {
                 ))}
               </tbody>
             </table>
+
+            <h3>Sources for Athens</h3>
+            <p className="doc-note">What the Athens reconstruction and its texts are built from. Every building, person, statue and picture in it is made by our own scripts; only the shape of the land comes from outside.</p>
+            <ul className="doc-list">
+              {athensSources.map((s) => <li key={s}>{s}</li>)}
+            </ul>
 
             <h3>Sources for Babylon</h3>
             <p className="doc-note">What the Babylon reconstruction and its texts are built from. Its relief animals, ornament and plants are drawn by our own scripts; no outside model, photo or sound is used.</p>

@@ -3,7 +3,7 @@
 // temple of Athena Nike and the Erechtheion do not stand yet.
 import { useMemo } from 'react'
 import { inFrame, shade } from './build'
-import { CIRCUIT, addSolid, LITE, PARTHENON, PROPYLAIA as F, WALLED_AT, frame, heightAt, onRock, rng, toWorld } from './plan'
+import { CIRCUIT, addSolid, LITE, PARTHENON, PROPYLAIA as F, RAMP, WALLED_AT, frame, heightAt, onRock, rng, toWorld } from './plan'
 import { PENTELIC, PENTELIC2, POROS, RED, colKind, columns, doric, pile, placeStatue, triglyphs } from './greek'
 import { MATS, shaft } from './materials'
 import { bronzeStatue, paintedStatue, stoneStatue } from './figures'
@@ -113,6 +113,16 @@ function propylaia(q, cols, put) {
 }
 const addRamp = (x0, z0, x1, z1, y0, y1) => addSolid(x0, z0, x1, z1, y0 - 2, y1, ['x', y0, y1])
 
+// the way up from the west: a paved ramp between low walls, and fallen rock under the cliffs
+function approach(q, trees) {
+  const r = rng(566), P = RAMP.pts
+  for (let i = 0; i < P.length - 1; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az), n = Math.round(L / 5), nx = -(bz - az) / L, nz = (bx - ax) / L, w = RAMP.w - 4.4
+    for (let k = 0; k < n; k++) { const p = (t, s) => [ax + (bx - ax) * t + nx * s, az + (bz - az) * t + nz * s], u = k / n, v = (k + 1) / n; if (i || k > 2) for (const s of [-1, 1]) { const a = p(u, s * w), b = p(v, s * w), y = Math.max(heightAt(...a), heightAt(...b)); q.lime.wall(...a, ...b, 0.9, y - 5, y + 0.55, shade('#BFB091', 0.94 + r() * 0.1), { over: 0.05 }) }
+      // cross ribs cut for the feet of animals
+      const a = p((u + v) / 2, -w + 1.2), b = p((u + v) / 2, w - 1.2), ya = heightAt(...a), yb = heightAt(...b); q.lime.beam([a[0], ya + 0.01, a[1]], [b[0], yb + 0.01, b[1]], 0.45, 0.07, '#C2B294', {}) } }
+  for (let i = 0; i < (LITE ? 150 : 420); i++) { const a = r() * 6.283, n = CIRCUIT.length, j = Math.floor(r() * n), [px, pz] = CIRCUIT[j], [qx, qz] = CIRCUIT[(j + 1) % n], t = r(), L = Math.hypot(qx - px, qz - pz), d = 9 + r() ** 1.6 * 34, x = px + (qx - px) * t + ((qz - pz) / L) * d, z = pz + (qz - pz) * t - ((qx - px) / L) * d; if (x < -128 && Math.abs(z + 8) < 34) continue; if (Math.hypot(x - 100, z - 128) < 50 || Math.hypot(x - 179, z - 102) < 55) continue; const s = 0.4 + r() ** 3 * 2.6; q.rock.lathe(x, heightAt(x, z) - s * 0.4, z, [[s, 0], [s * 1.02, s * 0.35], [s * 0.72, s * 0.8], [s * 0.2, s * 1.0]], ['#A9A294', '#B8B0A0', '#988F80'][i % 3], 5 + (i % 3), 1, '#B8B0A0'); if (i % 5 === 0) trees.push([x + 2, heightAt(x + 2, z) - 0.1, z, 0.5 + r() * 0.4, 0.45 + r() * 0.3, 0.5 + r() * 0.4, a, '#ffffff', [0, 1, 3][i % 3]]) }
+}
+
 function sanctuaries(q, cols, put, trees) {
   const G = (x, z) => heightAt(x, z), here = (px, py, a = -8) => { const f = onRock(px, py, a); f.y = G(f.x, f.z); return f }, r = rng(55)
   // Athena Promachos, bronze, some nine metres (Pheidias, about 456 BC). Her look is known from coins.
@@ -170,9 +180,9 @@ export const ACRO_KINDS = [
 ]
 export function Acropolis() {
   const d = useMemo(() => {
-    const q = pile('marble', 'marbleBig', 'paint', 'marbleTiles', 'tiles', 'wood', 'gold', 'bronze', 'coffer', 'plain', 'lime', 'eleusis', 'cloth'), cols = [], st = {}, trees = []
+    const q = pile('marble', 'marbleBig', 'paint', 'marbleTiles', 'tiles', 'wood', 'gold', 'bronze', 'coffer', 'plain', 'lime', 'eleusis', 'cloth', 'rock'), cols = [], st = {}, trees = []
     const put = (name, mat, a) => { const k = name + mat; (st[k] ||= { name, material: { paint: paintedStatue, bronze: bronzeStatue, stone: stoneStatue }[mat], at: [], range: 900 }).at.push(a) }
-    circuit(q); propylaia(q, cols, put); sanctuaries(q, cols, put, trees)
+    circuit(q); propylaia(q, cols, put); sanctuaries(q, cols, put, trees); approach(q, trees)
     return { geo: Object.entries(q).filter(([, b]) => b.n).map(([k, b]) => [k, b.geometry()]), cols, groups: Object.values(st), trees }
   }, [])
   const kinds = useMemo(treeKinds, [])

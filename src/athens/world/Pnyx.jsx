@@ -29,7 +29,7 @@ export function Pnyx() {
       // a low wall holds the fill behind the platform
       for (let i = 0; i < 16; i++) { const v = -32 + i * 4, y = H(-9, v + 2); q.lime.box(-9.6 + Math.abs(v + 2) * 0.05, v, -8.9 + Math.abs(v + 2) * 0.05, v + 4.05, y - 2, y + 0.55, ['#BFB091', '#B8A88A'][i % 2]) }
       // outcrops
-      for (let i = 0; i < 120; i++) { const u = 12 + r() * 52, v = (r() - 0.5) * 100, s = 0.3 + r() * 0.9, y = H(u, v); q.rock.lathe(u, y - 0.25 * s, v, [[s, 0], [s * 0.9, 0.18 * s + 0.08], [s * 0.5, 0.3 * s + 0.1]], ['#A79F8F', '#B5AC9A', '#989080'][i % 3], 5 + (i % 3)) }
+      for (let i = 0; i < 120; i++) { const u = 12 + r() * 52, v = (r() - 0.5) * 100, s = 0.3 + r() * 0.9, y = H(u, v); q.rock.lathe(u, y - 0.25 * s, v, [[s, 0], [s * 0.9, 0.18 * s + 0.08], [s * 0.5, 0.3 * s + 0.1]], ['#A79F8F', '#B5AC9A', '#989080'][i % 3], 5 + (i % 3), 1, '#B5AC9A') }
     })
     return Object.entries(q).filter(([, b]) => b.n).map(([k, b]) => [k, b.geometry()])
   }, [])

@@ -34,6 +34,7 @@ export default defineConfig({
         gizaPage: resolve(import.meta.dirname, 'destinations/giza/index.html'),
         romePage: resolve(import.meta.dirname, 'destinations/rome/index.html'),
         babylonPage: resolve(import.meta.dirname, 'destinations/babylon/index.html'),
+        athensPage: resolve(import.meta.dirname, 'destinations/athens/index.html'),
         giza: resolve(import.meta.dirname, 'experience/giza/index.html'),
         rome: resolve(import.meta.dirname, 'experience/rome-100-ad/index.html'),
         babylon: resolve(import.meta.dirname, 'experience/babylon-575-bc/index.html'),

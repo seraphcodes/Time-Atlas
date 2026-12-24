@@ -14,8 +14,8 @@ import romeThumb from './img/rome-open-thumb.webp'
 import romeOpen from './img/rome-open-s.webp'
 import babylonThumb from './img/babylon-thumb.webp'
 import babylonGate from './img/babylon-gate-s.webp'
-import athensThumb from './img/athens-thumb.webp'
-import athensToday from './img/athens-today.webp'
+import athensThumb from './img/athens-open-thumb.webp'
+import athensOpen from './img/athens-open-s.webp'
 import angkorThumb from './img/angkor-thumb.webp'
 import angkorToday from './img/angkor-today.webp'
 
@@ -61,14 +61,20 @@ export const places = [
   {
     id: 'athens',
     name: 'Athens',
-    year: '432 BC',
-    at: -432,
-    status: 'idea',
+    year: '430 BC',
+    at: -430,
+    status: 'open',
     thumb: athensThumb,
-    image: athensToday,
-    imageAlt: 'The Parthenon on the Acropolis of Athens at dusk, seen today with scaffolding between its columns.',
-    credit: 'The Parthenon today. Photo: George E. Koronaios, CC BY-SA 2.0 (cropped)',
-    blurb: 'Not built yet. Athens in 432 BC is one of the places we are thinking about.',
+    image: athensOpen,
+    imageAlt: 'The Acropolis from the west in 3D: people on the ramp, the marble gate, and the Parthenon behind the wall.',
+    blurb: 'Climb to the Parthenon while it is two years old and still painted, stand before the gold and ivory Athena, listen to Socrates in the Agora, and watch the people vote on the Pnyx. Then see what is left.',
+    facts: [
+      ['Parthenon', '69.5 × 30.9 m'],
+      ['Athena inside it', 'about 11.5 m'],
+      ['Quorum for great decisions', '6,000 citizens'],
+    ],
+    experience: 'experience/athens-430-bc/',
+    page: 'destinations/athens/',
   },
   {
     id: 'rome',

@@ -44,7 +44,7 @@ function build() {
     doric(P, 'x', -eX, eX, 14.44, 1, y, tx, o); doric(P, 'x', -eX, eX, -14.44, -1, y, tx, o)
     doric(P, 'z', -eZ, eZ, 33.75, 1, y, tz, o); doric(P, 'z', -eZ, eZ, -33.75, -1, y, tz, o)
     // metopes: Lapiths against centaurs on the south, Troy, Amazons, giants on the other sides
-    const my = y + 1.36, r = rng(92), near = 420
+    const my = y + 1.36, r = rng(92), near = LITE ? 120 : 420
     for (let i = 0; i < tx.length - 1; i++) { const x = (tx[i] + tx[i + 1]) / 2; put(i % 3 === 1 ? 'duel' : 'centaur', 'paint', { ...placeStatue(x, my + 0.13, eZ - 0.09, 0.66, r() < 0.5 ? 0 : 0, 0.5), sx: r() < 0.5 ? 0.78 : -0.78 * -1 }, near); put(i % 4 ? 'duel' : 'fight_m', 'paint', placeStatue(x, my + 0.1, -eZ + 0.09, 0.66, 180, 0.5), near) }
     for (let i = 0; i < tz.length - 1; i++) { const z = (tz[i] + tz[i + 1]) / 2; put(i % 2 ? 'duel' : 'fight_m', 'paint', placeStatue(eX - 0.09, my + 0.1, z, 0.66, 90, 0.5), near); put(i % 3 ? 'duel' : 'team', 'paint', placeStatue(-eX + 0.09, my + 0.1, z, i % 3 ? 0.66 : 0.52, -90, 0.5), near) }
     const ROBE = ['#C08470', '#6F8296', '#D9CDB4', '#A9713F', '#8D4B3A', '#7C8560', '#CDB68A', '#5D6F92']; let ri = 0
@@ -55,7 +55,7 @@ function build() {
       // raking cornice
       for (const t of [-1, 1]) for (let k = 0; k < 6; k++) { const a = k / 6, b = (k + 1) / 6, A = [0, y0 + RISE * (1 - a), t * W * a], B = [0, y0 + RISE * (1 - b), t * W * b]; q.marble.beam([s * (eX + 0.2), A[1] + 0.1, A[2]], [s * (eX + 0.2), B[1] + 0.1, B[2]], 1.65, 0.34, PENTELIC); q.paint.beam([s * (eX + 1.04), A[1] + 0.14, A[2]], [s * (eX + 1.04), B[1] + 0.14, B[2]], 0.03, 0.12, k % 2 ? RED : RED, { ends: false }); q.marble.beam([s * (eX + 0.32), A[1] + 0.36, A[2]], [s * (eX + 0.32), B[1] + 0.36, B[2]], 1.75, 0.2, PENTELIC2) }
       palmette(q.marble, s * (eX + 0.35), y0 + RISE + 0.4, 0, 2.5, 'z', PENTELIC, '#E6D7B4'); for (const t of [-1, 1]) palmette(q.marble, s * (eX + 0.35), y0 + 0.4, t * (W - 0.5), 1.35, 'z', PENTELIC, '#E6D7B4')
-      const f = (name, z, k = 1, dy = 0, flip = 1) => put(name, 'paint', { ...placeStatue(X + s * 0.62, y0 + dy, -s * z, k * 1.62, s * 90, 0.95), cloth: ROBE[(ri++ * 7) % ROBE.length] }, 700)
+      const f = (name, z, k = 1, dy = 0, flip = 1) => put(name, 'paint', { ...placeStatue(X + s * 0.62, y0 + dy, -s * z, k * 1.62, s * 90, 0.95), cloth: /team|horse/.test(name) ? '#DCCFB8' : ROBE[(ri++ * 7) % ROBE.length] }, 700)
       if (s > 0) { // east: the birth of Athena from the head of Zeus
         f('zeus', -0.9, 1.10); f('stride_f', 1.5, 1.06); f('stand_f', 3.3, 0.96); f('poseidon', -3.1, 0.90); f('stand_f', -4.7, 0.88); f('stride_f', 5.0, 0.82); f('sit_f', -6.4, 1.0); f('sit_f', 6.6, 1.0); f('sit_m', -7.9, 0.90); f('recline_m', 9.6, 0.95); f('recline_f', -9.9, 1.0); f('sit_f', 8.1, 0.82); f('horsehead', 13.0, 0.78, -1.25); f('horsehead', 12.1, 0.8, -1.15); f('horsehead', -12.7, 0.78, -1.2); f('horsehead', -13.4, 0.72, -1.2)
       } else { // west: Athena and Poseidon quarrel over the land

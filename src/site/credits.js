@@ -6,9 +6,9 @@
 export const imageCredits = [
   { what: 'Home page, first screen', work: 'Thomas Cole, The Architect’s Dream (1840)', licence: 'Painting in the public domain. Digital image from Wikimedia Commons.' },
   { what: 'Home page, second screen, and the background of Explore, Timeline and About', work: 'Thomas Cole, The Course of Empire: The Arcadian or Pastoral State (1834)', licence: 'Painting in the public domain. Digital image from Wikimedia Commons. Darkened by us.' },
-  { what: 'Giza and Rome pictures, and the whole Giza and Rome experiences', work: 'Made by TimeAtlas. Stills from our own 3D reconstruction.', licence: 'Not photographs. Our own work.' },
+  { what: 'Pictures of Giza, Babylon, Athens and Rome, and the experiences themselves', work: 'Made by TimeAtlas. Stills from our own 3D reconstruction.', licence: 'Not photographs. Our own work.' },
   { what: 'Rome field guide, the Colosseum today (and Explore until Rome opened)', work: 'FeaturedPics / Paris Orlando, “Colosseo 2020.jpg”, Wikimedia Commons', licence: 'CC BY-SA 4.0. Cropped and resized by us.' },
-  { what: 'Athens, the Parthenon today', work: 'George E. Koronaios, “The East Facade of the Parthenon on March 22, 2021.jpg”, Wikimedia Commons', licence: 'CC BY-SA 2.0. Cropped and resized by us.' },
+  { what: 'Shape of the land in the Athens experience', work: 'EU-DEM v1.1 elevation model, European Union, Copernicus Land Monitoring Service, read through OpenTopoData', licence: 'Free use with this notice. Resampled and reshaped by us.' },
   { what: 'Angkor, Angkor Wat today', work: 'Satdeep Gill, “Angkor Wat with its reflection.jpg”, Wikimedia Commons', licence: 'CC BY-SA 4.0. Cropped and resized by us.' },
 ]
 
@@ -34,6 +34,20 @@ export const romeSources = [
   'Museo dei Fori Imperiali, “Forum of Trajan”; Parco archeologico del Colosseo; Digitales Forum Romanum',
   'Stanford Digital Forma Urbis Romae Project; Pleiades gazetteer; Smarthistory',
   'For Rome today: World History Encyclopedia (Temple of Saturn, Temple of Castor & Pollux, Triumphal Arch); Structurae, “Basilica of Maxentius”; Turismo Roma (Curia Iulia, San Lorenzo in Miranda, Via dei Fori Imperiali, Vittoriano); VIVE Vittoriano e Palazzo Venezia; C. Siwicki, Art & Object (2022) on Giacomo Boni; Giuseppe Vasi, Parte di Campo Vaccino (Stanford, Imago Urbis); Wanted in Rome on the Velia; The Open University, “Hadrian’s Rome”',
+]
+
+// What the Athens experience is built from. `athensSources` lists first what was
+// opened for the work, then the standard works named on the cards. The full
+// table is in HISTORICAL_SOURCES.md.
+export const athensSources = [
+  'Opened for this work: Hesperia reports on the Royal Stoa, the Pnyx and the city walls (T. L. Shear Jr. 1971; A. M. Theocharaki 2011), American School of Classical Studies',
+  'Opened: M. H. Hansen on the first Pnyx and the quorum of the assembly, Greek, Roman and Byzantine Studies; M. Lech on the shape of the early theatre, the same journal 49 (2009)',
+  'Opened: Acropolis Museum, the Propylaia; World History Encyclopedia, “Athena Parthenos by Phidias”; the stoa.org page on the Pnyx; LOGEION 10 (2020) on the theatre of Dionysos',
+  'Opened: Wikipedia articles with their references on the Parthenon, Propylaia, Stoa Poikile, Temple of Hephaestus, Odeon of Pericles and Theatre of Dionysus',
+  'Opened for positions: plans of ancient Athens (Singinglemon, public domain), the Acropolis and the fifth-century Agora (Madmedea, CC BY-SA 3.0) on Wikimedia Commons, checked against coordinates of the ruins',
+  'Standard works: J. M. Camp, The Athenian Agora; J. M. Hurwit, The Athenian Acropolis; M. Korres on the Parthenon; J. Travlos, Pictorial Dictionary of Ancient Athens; J. Neils, The Parthenon Frieze',
+  'Standard works: M. H. Hansen, The Athenian Democracy; R. Parker, Polytheism and Society at Athens; L. Nevett, House and Society in the Ancient Greek World; J. V. Noble, The Techniques of Painted Attic Pottery',
+  'Ancient writers: Thucydides 1–2; Plutarch, Pericles and Kimon; Pausanias 1; Herodotus 5 and 8; Aristotle, Constitution of the Athenians; Xenophon; Plato; Aristophanes; Diogenes Laertius 2.122',
 ]
 
 // What the Babylon experience is built from. The full table, with what each

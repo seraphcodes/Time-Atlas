@@ -3,7 +3,7 @@
 import { Batch, columnGeometry, shade } from './build'
 import { addSolid, currentFrame, toWorld } from './plan'
 
-export const PENTELIC = '#E9DFCB', PENTELIC2 = '#E2D6BF', POROS = '#CDBB98', BLUE = '#3A5A88', RED = '#8E4432', GOLD = '#D9A441', DEEP = '#1B2A4A'
+export const PENTELIC = '#E0D5BE', PENTELIC2 = '#D9CCB2', POROS = '#CDBB98', BLUE = '#3A5A88', RED = '#8E4432', GOLD = '#D9A441', DEEP = '#1B2A4A'
 
 // all the piles of triangles for one building, one per material
 export const pile = (...names) => Object.fromEntries(names.map((n) => [n, new Batch()]))

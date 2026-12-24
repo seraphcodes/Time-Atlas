@@ -4,7 +4,7 @@
 // Walls register themselves as solid (see plan.js), so what you see is what
 // stops you.
 import * as THREE from 'three'
-import { addSolid, currentFrame, inFrame } from './plan'
+import { LITE, addSolid, currentFrame, inFrame } from './plan'
 
 export { inFrame }
 
@@ -114,8 +114,8 @@ export class Batch {
     return this
   }
   // a turned shape: profile [[radius, height], ...], for jars
-  lathe(x, y, z, prof, col, seg = 8, s = 1) {
-    for (let i = 0; i < prof.length - 1; i++) this.cyl(x, y + prof[i][1] * s, z, prof[i][0] * s, prof[i + 1][0] * s, (prof[i + 1][1] - prof[i][1]) * s, col, seg, { cap: i === prof.length - 2, top: '#2A1C12' })
+  lathe(x, y, z, prof, col, seg = 8, s = 1, top = '#2A1C12') {
+    for (let i = 0; i < prof.length - 1; i++) this.cyl(x, y + prof[i][1] * s, z, prof[i][0] * s, prof[i + 1][0] * s, (prof[i + 1][1] - prof[i][1]) * s, col, seg, { cap: i === prof.length - 2, top })
     return this
   }
   // Steps rising along an axis from y0 to y1. dir +1: up towards the high side.
@@ -277,8 +277,8 @@ export function batches(...names) {
 // A Greek column as one shape: shaft with real flutes, swelling (entasis) and a
 // capital, 1 unit = 1 m. o: { h, r0, r1, flutes, order: 'doric'|'ionic', cap, seg, base }
 export function columnGeometry(o) {
-  const { h, r0, r1, flutes = 20, seg = 3, rings = 7, cap = 0.86, order = 'doric', abacus = 2, lite = false } = o
-  const b = new Batch(), white = [1, 1, 1], paint = o.paint || null, F = lite ? 10 : flutes * seg, hs = h - cap
+  const { h, r0, r1, flutes = 20, seg = 3, rings: R0 = 7, cap = 0.86, order = 'doric', abacus = 2, lite = false } = o
+  const rings = LITE && !lite ? Math.min(4, R0) : R0, b = new Batch(), white = [1, 1, 1], paint = o.paint || null, F = lite ? 10 : flutes * seg, hs = h - cap
   const R = (t) => r0 + (r1 - r0) * t + (r0 - r1) * 0.06 * Math.sin(Math.PI * t) // the swelling, slightly stronger than life so it reads
   const y0 = o.base || 0, sharp = order === 'doric'
   const ringAt = (k) => { const t = k / rings, y = y0 + (hs - y0) * t, r = R(t), out = []
@@ -296,7 +296,7 @@ export function columnGeometry(o) {
     b.vert(B, nB, sB); b.vert(A, nA, sA); b.vert(D, nA, sA); b.vert(B, nB, sB); b.vert(D, nA, sA); b.vert(C, nB, sB)
   }
   if (order === 'doric') {
-    const S = lite ? 8 : 28, p = [[r1, 0], [r1 * 1.05, 0.02], [r1 * 1.30, cap * 0.32], [abacus * 0.485, cap * 0.55], [abacus * 0.5, cap * 0.62], [abacus * 0.47, cap * 0.66]]
+    const S = lite ? 8 : o.round || (LITE ? 14 : 28), p = [[r1, 0], [r1 * 1.05, 0.02], [r1 * 1.30, cap * 0.32], [abacus * 0.485, cap * 0.55], [abacus * 0.5, cap * 0.62], [abacus * 0.47, cap * 0.66]]
     for (let i = 0; i < p.length - 1; i++) b.cyl(0, hs + p[i][1], 0, p[i][0], p[i + 1][0], p[i + 1][1] - p[i][1], paint?.echinus && i > 2 ? paint.echinus : white, S, { cap: false })
     b.box(-abacus / 2, -abacus / 2, abacus / 2, abacus / 2, hs + cap * 0.6, h, paint?.abacus || white, { solid: false, faces: 'nsewtb' })
   } else {

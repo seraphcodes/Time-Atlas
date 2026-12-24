@@ -17,7 +17,7 @@ function lines(bands, end0, end1) {
   return out
 }
 export function landGeometries() {
-  const c = LITE ? 16 : 9, f = LITE ? 4 : 2.4, g = LITE ? 9 : 5
+  const c = LITE ? 20 : 12, f = LITE ? 4.5 : 2.8, g = LITE ? 10 : 6.5
   const xs = lines([[-1180, -760, c], [-760, -290, g], [-290, 200, f], [200, 300, g], [300, 880, c]], -17000, 17500)
   const zs = lines([[-1150, -620, c], [-620, -130, g], [-130, 170, f], [170, 260, g], [260, 660, c]], -24000, 11500)
   const nx = xs.length, nz = zs.length, pos = new Float32Array(nx * nz * 3), info = new Float32Array(nx * nz * 3)

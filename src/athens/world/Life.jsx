@@ -233,12 +233,12 @@ export function Life() {
     const dt = Math.min(dt0, 0.1), cp = camera.position, o = { x: 0, z: 0, dx: 0, dz: 0 }, far = LITE ? 150 : 300, dir = camera.getWorldDirection(tmp.d), st = getState()
     d.t += dt
     vote.value += ((st.vote ? stage.hands : 0) - vote.value) * (1 - Math.exp(-2.4 * dt))
-    d.pnyx.update(cp, 1); d.aud.update(cp, st.play ? 0.97 : 0.4)
+    d.pnyx.update(cp, Math.hypot(cp.x - PF.x, cp.z - PF.z) > 340 ? 0.5 : 1); d.aud.update(cp, st.play ? 0.97 : 0.4)
     d.wheels.children.forEach((w, i) => { w.rotation.y = -d.t * (5.2 + i); const g = 0.62 + 0.38 * Math.sin(d.t * 0.22 + i * 2); w.children[1].scale.set(1.15 - g * 0.15, g, 1.15 - g * 0.15) })
     for (const k in d.meshes) d.meshes[k].count = 0
     const push = (a, x, y, z, yaw) => pushTo(d.meshes[(x - cp.x) ** 2 + (z - cp.z) ** 2 < NEAR ? a.kind : a.kind + '~'], a, x, y, z, yaw)
     const show = st.procession
-    if (show !== d.on) { d.on = show; d.head = 330; d.ship.visible = show }
+    if (show !== d.on) { d.on = show; d.head = 500; d.ship.visible = show }
     if (show) {
       d.head += 1.05 * dt
       if (d.head > d.route.total + 190) d.head = 40

@@ -17,9 +17,9 @@ const DEG = Math.PI / 180
 const PHONE = LITE
 const SHADOW_SIZE = PHONE ? 1024 : 2048
 const SKY = {
-  late: { zenith: '#2F66A6', horizon: '#CFCDC0', glow: '#F4D5A6', sun: '#FFE0BC', sunI: 3.7, amb: 0.95 },
+  late: { zenith: '#2F66A6', horizon: '#CFCDC0', glow: '#F4D5A6', sun: '#FFE0BC', sunI: 4.1, amb: 0.8 },
   dawn: { zenith: '#3E5F94', horizon: '#DDB99A', glow: '#FFBE78', sun: '#FFB878', sunI: 3.1, amb: 0.8 },
-  day: { zenith: '#3A73B4', horizon: '#C6D3DB', glow: '#EFE6D0', sun: '#FFF0D8', sunI: 3.2, amb: 0.78 },
+  day: { zenith: '#3A73B4', horizon: '#C6D3DB', glow: '#EFE6D0', sun: '#FFF0D8', sunI: 3.7, amb: 0.62 },
 }
 
 // Marker world positions, worked out once.

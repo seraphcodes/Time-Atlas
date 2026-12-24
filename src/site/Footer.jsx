@@ -6,6 +6,7 @@ const TIMELINE = 'timeline/'
 const GIZA = 'destinations/giza/'
 const ROME = 'destinations/rome/'
 const BABYLON = 'destinations/babylon/'
+const ATHENS = 'destinations/athens/'
 
 // Plain line icons, drawn for this footer. Each one says what the link is:
 // compass, hourglass, pyramid, info, camera, shield, scales.
@@ -32,6 +33,12 @@ const ICONS = {
     <>
       <path d="M4 20V6h2V4h2v2h2V4h4v2h2V4h2v2h2v14" />
       <path d="M9.5 20v-5a2.5 2.5 0 0 1 5 0v5M3 20h18" />
+    </>
+  ),
+  athens: (
+    <>
+      <path d="M12 4 3.5 9h17zM4 20h16M5 17.5h14" />
+      <path d="M7 9v8.5M12 9v8.5M17 9v8.5" />
     </>
   ),
   rome: (
@@ -91,6 +98,7 @@ export default function Footer({ root = './', note }) {
           <a href={root + TIMELINE}><Icon name="timeline" />Timeline</a>
           <a href={root + GIZA}><Icon name="giza" />Giza field guide</a>
           <a href={root + BABYLON}><Icon name="babylon" />Babylon field guide</a>
+          <a href={root + ATHENS}><Icon name="athens" />Athens field guide</a>
           <a href={root + ROME}><Icon name="rome" />Rome field guide</a>
         </nav>
         <nav className="foot-col" aria-label="About this site">
