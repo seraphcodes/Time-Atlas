@@ -264,6 +264,11 @@ function ramp(x, z, h) {
   }
   return lerp(RAMP.y(at), h, smoothstep(RAMP.w - 4, RAMP.w + 34, best))
 }
+// level ground up to the Parthenon's steps, except on the south, where the rock falls away
+function templeGround(x, z, h) {
+  const [u, v] = toLocal(PARTHENON, x, z), d = Math.max(Math.abs(u) - 36.8, Math.abs(v) - 17.3)
+  return d > 16 || v > 17 ? h : lerp(PARTHENON.y - 0.04, h, smoothstep(0, 16, d))
+}
 function gateGround(x, z, h) {
   const [u, v] = toLocal(PROPYLAIA, x, z), w = Math.abs(v)
   if (u < -14 || u > 36 || w > 24) return h
@@ -289,7 +294,7 @@ export function ancientHeight(x, z) {
     const c = core(), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, p = j * G.n + i
     h = lerp(lerp(c[p], c[p + 1], f), lerp(c[p + G.n], c[p + G.n + 1], f), g)
   } else h = landAt(x, z)
-  if (x > -300 && x < 300 && z > -240 && z < 220) { h = acropolis(x, z, h); h = ramp(x, z, h); h = gateGround(x, z, h) }
+  if (x > -300 && x < 300 && z > -240 && z < 220) { h = acropolis(x, z, h); h = ramp(x, z, h); h = gateGround(x, z, h); h = templeGround(x, z, h) }
   return h
 }
 // Today the same rock and hills; the excavated Agora lies a few metres below the modern town.

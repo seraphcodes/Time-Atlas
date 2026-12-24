@@ -38,7 +38,7 @@ function propylaia(q, cols, put) {
     // west flight of four steps, the lowest of darker stone
     const h0 = 1.6, front = -10.6, dw = 4.2, east = 12.6, HW = 10.1, L1 = h0 + 1.35
     q.lime.box(-12, -11, 14, 11, -9, 0.05, POROS, { solid: true })
-    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) q[i ? 'marble' : 'eleusis'].box(front - 1.05 - (3 - i) * 0.36, s * 1.95, dw - 1.4, s * 10.6, i * 0.4, (i + 1) * 0.4, i ? PENTELIC : '#5C646C', { solid: i === 3, faces: 'nswt' })
+    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) q[i ? 'marble' : 'eleusis'].box(front - 1.05 - (3 - i) * 0.36, s * 1.95, dw - 1.4, s * 10.6, i * 0.4, (i + 1) * 0.4, i ? PENTELIC : '#5C646C', { solid: true, faces: 'nswt' })
     // the way for animals and carts through the middle, a plain ramp
     q.lime.quad([front - 2.2, 0, 1.95], [dw + 1, L1, 1.95], [dw + 1, L1, -1.95], [front - 2.2, 0, -1.95], '#CDBD9A'); import_ramp(front - 2.2, dw + 1, 0, L1)
     // west porch: six Doric columns, the middle span wider; behind them two rows of three Ionic ones
@@ -161,7 +161,7 @@ function sanctuaries(q, cols, put, trees) {
   const way = [[430, 338], [470, 330], [520, 330], [575, 332], [640, 330], [700, 330], [745, 335]].map(([a, b]) => { const f = onRock(a, b); return [f.x, f.z] })
   for (let i = 0; i < way.length - 1; i++) for (let k = 0; k < 9; k++) {
     const t = (k + r() * 0.6) / 9, s = r() < 0.5 ? -1 : 1, dx = way[i + 1][0] - way[i][0], dz = way[i + 1][1] - way[i][1], L = Math.hypot(dx, dz), off = s * (4.6 + r() * 4.2), x = way[i][0] + dx * t - (dz / L) * off, z = way[i][1] + dz * t + (dx / L) * off
-    const [lx, lz] = [x - PARTHENON.x, z - PARTHENON.z]; if (Math.abs(lx * 0.974 - lz * 0.225) < 39 && Math.abs(lx * 0.225 + lz * 0.974) < 20) continue
+    const [lx, lz] = [x - PARTHENON.x, z - PARTHENON.z]; if (Math.abs(lx * 0.974 - lz * 0.225) < 39 && Math.abs(lx * 0.225 + lz * 0.974) < 20) continue; if (lx * 0.974 - lz * 0.225 > 36 && Math.abs(lx * 0.225 + lz * 0.974) < 9) continue
     if (Math.hypot(x - pf.x, z - pf.z) < 7 || Math.hypot(x - of.x, z - of.z) < 15) continue
     const f = frame(x, z, r() * 40 - 20, G(x, z)), kind = r(), face = s > 0 ? 180 : 0
     inFrame(f, () => {

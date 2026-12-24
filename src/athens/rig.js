@@ -6,6 +6,7 @@
 // The camera is held inside limits so the visitor can never get lost.
 import * as THREE from 'three'
 import { calm } from '../design/calm'
+import * as plan from './world/plan'
 import { groundAt, floorAt, blocked, openSpot } from './world/plan'
 
 const DEG = Math.PI / 180
@@ -407,5 +408,5 @@ if (typeof window !== 'undefined') {
   window.__orbit = orbit
   window.__walk = walk
   window.__sun = sun
-  window.__plan = { floorAt, blocked, groundAt }
+  window.__plan = plan
 }
