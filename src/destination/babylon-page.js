@@ -15,7 +15,7 @@ export const intro = {
     ['Inner city', 'about 1.8 × 2.7 km'],
     ['Ziggurat, base', '91.5 × 91.5 m'],
     ['Ziggurat, height', 'about 90 m, disputed'],
-    ['Places you can open', '31'],
+    ['Places you can open', '32'],
   ],
 }
 
@@ -27,7 +27,7 @@ export const stops = [
   },
   {
     title: 'The Ishtar Gate and the lions',
-    text: 'About 120 lions walk along the street walls towards you. Behind them rise bulls and dragons on blue glazed brick. The reliefs here are drawn from the measurements of the originals, as raised shapes with light falling across them, not flat pictures.',
+    text: 'About 120 lions walk along the street walls towards you. Behind them rise bulls and dragons on blue glazed brick. Start the New Year procession and watch the gods ride out through the gate. The reliefs here are drawn from the measurements of the originals, as raised shapes with light falling across them, not flat pictures.',
     marks: [['documented', 'The plan, the animals, the paving, the 3% ramp'], ['inferred', 'Heights, arches, battlements and the rows on the lost upper part']],
   },
   {
@@ -88,6 +88,8 @@ export const ledger = [
   ['The faces, colours and movements of the people', 'invented', 'Simplified figures'],
   ['Round boats of hides carrying jars', 'documented', 'Herodotus 1.194'],
   ['The market, the potters’ yard and the farm', 'invented', 'Typical of the region; not excavated at these spots'],
+  ['The New Year procession: the gods left by this gate, the king at Marduk’s side', 'documented', 'Ritual texts and inscriptions, through Livius.org and ASOR'],
+  ['The order of march, the wagons, the statues and the crowd', 'invented', 'Our staging'],
   ['The Hanging Gardens', 'invented', 'Never found; shown only when you ask for them'],
   ['Today: the water-filled square of the ziggurat, the mounds, the walls rebuilt in the 1980s', 'documented', 'Pedersén 2021; UNESCO 2009'],
   ['Today: the line of the modern river and paths, the palace on its hill', 'inferred', 'Approximate positions'],

@@ -45,6 +45,7 @@ export const babylonSources = [
   'A. R. George, “The Tower of Babel: Archaeology, History and Cuneiform Texts” (2005), through Pedersén; the Esagila Tablet (Louvre AO 6555)',
   'Heather Baker on Babylonian houses, Thin End of the Wedge podcast, episode 23',
   'Herodotus, Histories 1.178–200; Diodorus Siculus 2.10; Strabo 16.1.5; Berossos as quoted by Josephus',
+  'On the New Year festival: Livius.org, “Akitu festival”; ASOR, The Ancient Near East Today, September 2022; J. Bidmead, The Akītu Festival (2002), through later works',
   'Stephanie Dalley, The Mystery of the Hanging Garden of Babylon (2013), through Pedersén',
   'For Babylon today: UNESCO, Final Report on Damage Assessment in Babylon (2009), and World Heritage List no. 278; The Art Newspaper, 12 September 2025',
 ]

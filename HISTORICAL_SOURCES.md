@@ -43,6 +43,8 @@ UTM 38N from P, turned 15° into the model frame (origin = centre of the ziggura
 | Dress | Linen tunic to the feet, wool tunic over it, white cloak; long hair, headband; staff and seal | Colours | Women's and labourers' dress | Herodotus 1.195 (a century later) |
 | River craft | Round boats of willow and hides carrying goods downstream | | How common in the city | Herodotus 1.194 |
 | Farming | Barley and dates, canals and irrigation | Field pattern | Position of each field | Herodotus 1.193; Penn/ISAC general works |
+| New Year festival (akītu) | About twelve days in the month Nisannu; statues of Marduk, Nabu and other gods left by the Ishtar Gate on day 8 with the king; not held when the king stayed away; the king humbled before Marduk | Wagons and boats for the gods | Order of march, form of wagons and statues, the watching crowd | Livius.org “Akitu”; ASOR ANE Today, Sept 2022; J. Bidmead 2002 (not read directly) |
+| Esagila court fittings | Court and paving; daily meals for the god; the spade as Marduk's sign | Gold on the shrine by the king's own words | Altar, basin, tables and standards in our court | P 141–152; general works |
 | Tower of Babel | Etemenanki is the likely inspiration for many scholars | | Not proven; never state as fact | Encyclopaedic consensus |
 | Hanging Gardens | Not found. Berossos (3rd c. BC) names Nebuchadnezzar; Herodotus and the king's own inscriptions do not mention them | Candidates: North Palace, vaulted building, West Fortification | S. Dalley: Nineveh, Sennacherib. Others: no real garden | P 121–125; Dalley 2013 via P |
 

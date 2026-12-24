@@ -113,6 +113,15 @@ export const MARKERS = [
     view: { stand: [335.5, -846], az: 78, pol: 94 },
   },
   {
+    id: 'procession', at: [337, 17, -790], range: 900, near: 110, pick: [8, 6, 10], box: [337, 16, -775],
+    title: 'The New Year procession', when: 'Spring, the eighth day of the month Nisannu', status: 'Standing', evidence: 'Inferred',
+    text: 'Once a year the gods used this street. For about twelve days in spring Babylon celebrated the akītu. The king first had to stand before Marduk without crown or sceptre, and the high priest slapped his face. Then he “took Marduk by the hand”, and the statues of Marduk, his son Nabû and other gods left through the Ishtar Gate for a festival house outside the walls. If the king was away from the city, there was no festival.',
+    note: 'The festival, its route and the king’s part are known from ritual texts and inscriptions. The order of march, the wagons shaped like boats, the statues and the crowd are our reconstruction. ' + STREET,
+    sources: ['J. Bidmead, The Akītu Festival (2002), through later works', 'Livius.org, “Akitu festival”', 'American Society of Overseas Research, “A Babylonian festival and ritual humiliation” (2022)', P],
+    actions: ['procession'],
+    view: { stand: [331.4, -775], az: 201, pol: 92 },
+  },
+  {
     id: 'animals', at: [329, 25, -742.4], range: 420, near: 60, pick: [9, 12, 3],
     title: 'Bulls and dragons', when: 'Animals of the gods', status: 'Standing', evidence: 'Documented',
     text: 'The bull belongs to Adad, god of storms. The other animal is the mušhuššu, dragon of Marduk: scaly body, snake’s head with a horn, a lion’s front paws, an eagle’s hind feet. Each was built from dozens of bricks. The relief was moulded, cut up, fired, outlined, glazed and fired again, and marks on the bricks told the builders the order.',
@@ -299,7 +308,7 @@ export const MARKERS = [
 ]
 
 export const SPOTS = [
-  { label: 'City' }, { label: 'Gate', marker: 'gate' }, { label: 'Lions', marker: 'lions' }, { label: 'Ziggurat', marker: 'ziggurat' }, { label: 'Palace', marker: 'palace' }, { label: 'Throne', marker: 'throne' },
+  { label: 'City' }, { label: 'Gate', marker: 'gate' }, { label: 'Lions', marker: 'lions' }, { label: 'Procession', marker: 'procession' }, { label: 'Ziggurat', marker: 'ziggurat' }, { label: 'Palace', marker: 'palace' }, { label: 'Throne', marker: 'throne' },
   { label: 'Market', marker: 'market' }, { label: 'House', marker: 'house' }, { label: 'River', marker: 'euphrates' }, { label: 'Farm', marker: 'farm' }, { label: 'Gardens?', marker: 'gardens' },
 ]
 export const NOW_SPOTS = [

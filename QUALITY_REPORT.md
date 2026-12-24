@@ -7,7 +7,7 @@ All checks ran in a cloud workspace **without a graphics card** (Chrome with sof
 |---|---|
 | Production build | passes; Vite notes one chunk over 500 kB (three.js, as before) |
 | 11 addresses of the site, phone and desktop size (22 loads), Giza and Rome included | no console errors, no failed requests, no sideways overflow |
-| 31 places (23 in 575 BC, 8 today) opened through the real interface | each opens its card and view |
+| 32 places (24 in 575 BC, 8 today) opened through the real interface | each opens its card and view |
 | 14 walking routes: road, both gates, precinct, ziggurat stairs, terrace, Esagila, palace to throne, market, house and its roof, bridge, quay, temple, potters, city gate | walkable end to end |
 | Accessibility (axe, WCAG 2.2 AA and best practice): field guide, title, explore, card, today | 0 violations. Text over the moving 3D picture cannot be judged by the tool |
 | Memory: era switched 6 times, garden 6 times | stable after one leak was found and fixed |
@@ -37,6 +37,7 @@ Rome's phone tier was 0.7 to 0.9 million, so phones should feel similar. That is
 - Stylised, not photoreal. People have simple modelled faces and hands, no skin or cloth textures.
 - Jumps into rooms and between streets now fade; long flights from the air can still brush past walls.
 - The throne-room lions reuse the street lion (the originals raise their tails).
+- The procession loops along the street; wagons do not turn and pass through walkers if you stand in the way.
 - Hero lines such as "about 120 lions" are Koldewey's calculation; our street shows 60 a side.
 - Line of the outer wall, farm canals, Summer Palace position and today's river are simplified.
 - Sound was tested for errors, not listened to.

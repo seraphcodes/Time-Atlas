@@ -76,6 +76,7 @@ const STATUS_TODAY = { Ruin: 'A ruin today', Standing: 'Standing today', 'Built 
 
 const ACTIONS = {
   gardens: ['Show an imagined garden', 'Take the garden away'],
+  procession: ['Start the procession', 'End the procession'],
 }
 
 function Sheet({ m, onClose }) {

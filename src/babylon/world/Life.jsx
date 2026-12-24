@@ -12,6 +12,8 @@ import { FARM, LITE, RIVER, STREETS, WATER_Y, floorAt, heightAt, lerp, riverHalf
 import { KILNS, street } from './Street'
 import { THRONE } from './Palace'
 import { TERRACE, ZY } from './Ziggurat'
+import { HEAD_AGAIN, HEAD_FROM, HEAD_TO, SPEED, WAGONS, order, wagonGroup, watchers } from './procession'
+import { getState } from '../state'
 
 const ROBES = ['#CFC3AA', '#C4B493', '#DAD0BA', '#AE9A7A', '#8E6A54', '#7A4A3A', '#626E7C', '#465872', '#857650', '#6B6C54', '#A38658', '#6F5140', '#C4B090', '#54465A', '#B59F7C', '#DDD4C2']
 const TRIMS = ['#74332B', '#32506E', '#9A7A40', '#C9BEA6', '#5E372E', '#4C5A3A', '#80582F', '#2A4058']
@@ -120,7 +122,13 @@ function cast() {
   for (let i = 0; i < 22; i++) stand('sheep', -380 + r() * 26, -1350 + r() * 22, r() * 6.28)
   for (let i = 0; i < 9; i++) stand('sheep', 533.4 + r() * 9, -195 + r() * 5, r() * 6.28)
   for (const [x, z, a] of [[452, -199, 1.2], [528, -186.4, 2.2], [530, -198, 0.5], [-131, 258, 1], [-134, 342, 2.6], [345.6, -640, 3], [402, -188, 0.4]]) stand('donkey', x, z, a)
-  return actors
+  for (const a of actors) a.street = a.path ? !!a.path.way : Math.abs(a.x - 337) < 10 && a.z < -755 && a.z > -1060 && a.kind !== 'guard'
+  // the New Year procession and those who watch it (shown only on request)
+  const all = actors.slice(), take = (fn) => { const from = actors.length; fn(); return actors.splice(from) }
+  const rp = rng(88)
+  const march = take(() => { for (const [k, back, off, o = {}] of order(rp, LITE)) { const a = add(k === 'king' ? 'staff' : k, { back, off, ...o }); a.v = [rp(), 0.82, rp(), a.v[3]]; if (o.pull) a.robe = [0.66, 0.60, 0.48]; if (k === 'king') { a.robe = [0.50, 0.13, 0.12]; a.trim = [0.78, 0.55, 0.20]; a.size = 1.06; a.v[3] = 0.1 } } })
+  const crowdLine = take(() => { for (const [k, x, z, s] of watchers(rp, LITE)) { const a = add(k, { x, z, yaw: -s * (1.57 + (rp() - 0.5) * 0.7) }); a.v = [rp(), 0, rp(), a.v[3]] } })
+  return { actors: all, march, crowdLine }
 }
 
 // ---------- boats ----------
@@ -167,13 +175,15 @@ export function Life() {
     }
     const shapes = boatShapes(), boats = fleet(), bm = {}
     for (const k of ['quffa', 'long', 'sail']) { const im = new THREE.InstancedMesh(shapes[k], plain, boats.length); im.count = 0; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; bm[k] = im; group.add(im) }
-    const actors = cast()
+    const { actors, march, crowdLine } = cast()
+    const wagons = WAGONS.map((w) => { const g = wagonGroup(); g.scale.setScalar(w.s); g.visible = false; group.add(g); return g })
     if (typeof window !== 'undefined') { window.__actors = actors.length; window.__crowd = actors }
     // crews
     const r = rng(5)
     for (const b of boats) { const n = b.type === 'quffa' ? 2 : 3; b.crew = Array.from({ length: n }, (_, i) => ({ kind: b.moored ? (i ? 'worker' : 'seated') : 'boat', robe: R16[Math.floor(r() * 16)], trim: T8[Math.floor(r() * 8)], v: [r(), 0, r(), 0], size: 1, l: b.type === 'quffa' ? [[-1.05, 0.62], [0.95, -0.75]][i] : [[0.1, -3.9], [-0.1, 3.7], [0.2, 2.7]][i], a: b.type === 'quffa' ? [-0.8, 2.3][i] : [0, 0, 3][i] })) }
-    return { meshes, group, actors, boats, bm, t: 0 }
+    return { meshes, group, actors, march, crowdLine, wagons, head: HEAD_FROM, on: false, boats, bm, t: 0 }
   }, [])
+  if (typeof window !== 'undefined') window.__procession = (m) => (d.head = HEAD_FROM - m) // for tests: set how far it has come
   useFrame(({ camera }, dt0) => {
     if (world.now) return
     const dt = Math.min(dt0, 0.1), cp = camera.position, o = { x: 0, z: 0, dx: 0, dz: 0 }, m = tmp.m, far = LITE ? 170 : 330, dir = camera.getWorldDirection(tmp.d)
@@ -188,7 +198,18 @@ export function Life() {
       A[j] = c; A[j + 1] = 0; A[j + 2] = -sn; A[j + 3] = 0; A[j + 4] = 0; A[j + 5] = s; A[j + 6] = 0; A[j + 7] = 0; A[j + 8] = sn; A[j + 9] = 0; A[j + 10] = c; A[j + 11] = 0; A[j + 12] = x; A[j + 13] = y; A[j + 14] = z; A[j + 15] = 1
       im.instanceColor.array.set(a.robe, i * 3); im.geometry.attributes.aVar.array.set(a.v, i * 4); im.geometry.attributes.aTrim.array.set(a.trim, i * 3)
     }
+    const show = getState().procession
+    if (show !== d.on) { d.on = show; d.head = HEAD_FROM; d.wagons.forEach((g) => (g.visible = show)) }
+    if (show) {
+      d.head -= SPEED * dt
+      if (d.head < HEAD_TO) d.head = HEAD_AGAIN
+      const lane = (z, off) => 337 + off * lerp(0.62, 1, squeeze(z))
+      for (const a of d.march) { const z = d.head + a.back, x = lane(z, a.off); a.x = x; a.z = z; if ((x - cp.x) ** 2 + (z - cp.z) ** 2 < far * far) push(a, x, wayY(z) + 0.05, z, Math.PI) }
+      for (const a of d.crowdLine) if ((a.x - cp.x) ** 2 + (a.z - cp.z) ** 2 < far * far && (a.x - cp.x) ** 2 + (a.z - cp.z) ** 2 > 7) push(a, a.x, wayY(a.z) + 0.04, a.z, a.yaw + clamp((d.head + 30 - a.z) * 0.02, -0.8, 0.8) * Math.sign(337 - a.x) * -1)
+      d.wagons.forEach((g, i) => { const z = d.head + WAGONS[i].back; g.position.set(337, wayY(z) + 0.04, z); g.rotation.x = Math.atan2(wayY(z - 2) - wayY(z + 2), 4) })
+    }
     if (cp.y < 420) for (const a of d.actors) {
+      if (show && a.street) continue
       if (a.path) {
         a.s += a.dir * a.speed * dt
         if (a.s > a.path.total) { if (a.path.oneway) a.s -= a.path.total; else { a.s = a.path.total; a.dir = -1; a.off = -a.off } } else if (a.s < 0) { a.s = 0; a.dir = 1; a.off = -a.off }

@@ -7,10 +7,11 @@ Read with: `HISTORICAL_SOURCES.md` (evidence), `ASSET_REGISTRY.md` (assets and l
 `npm install`, `npm run dev`, open `/experience/babylon-575-bc/`. `?q=low` forces the phone tier, `?q=high` the desktop tier, `?today` opens the ruins, `?cam=x,y,z,lookx,looky,lookz,fov[,sunAz,sunEl]` fixes the camera.
 
 ## What is there
-- Arrival flight, 31 places with cards (23 in 575 BC, 8 today), free walking with stairs, terraces, one house and its roof.
+- Arrival flight, 32 places with cards (24 in 575 BC, 8 today), free walking with stairs, terraces, one house and its roof.
 - Ishtar Gate, North Gate and lion walls; double city wall, moat, river wall, bridge; Etemenanki (climbable) with precinct; Esagila; six smaller temples; Summer Palace.
 - South Palace with courts and throne room; North Palace; about 3,700 houses; Merkes market; enterable house; potters' yard; quay; farm.
 - People, guards, priests, animals, boats, smoke, fire, dust, birds, procedural sound (off until tapped).
+- The New Year procession, started from its card (`world/procession.js`, driven in `Life.jsx`).
 - Then and now; the Hanging Gardens as a switch marked as imagined, off by default.
 - Destination page, Explore and Timeline entries, footer link, sources on the About page, share image.
 
@@ -24,7 +25,7 @@ Read with: `HISTORICAL_SOURCES.md` (evidence), `ASSET_REGISTRY.md` (assets and l
 
 ## Next steps
 1. Sayed's phone check: smoothness, touch, readability, and sound (never listened to).
-2. Fact-check pass over the 31 cards against `HISTORICAL_SOURCES.md` by a fresh reader.
+2. Fact-check pass over the 32 cards against `HISTORICAL_SOURCES.md` by a fresh reader.
 3. Visual: ground close-ups, richer courts and doors, throne-room lions with raised tails, cloth variety.
 4. Decide on push, merge and deploy (Sayed only).
 5. Athens, c. 430 BC: not started. See `OVERNIGHT_PLAN.md`.
