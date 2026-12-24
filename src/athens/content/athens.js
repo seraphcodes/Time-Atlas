@@ -54,10 +54,11 @@ export const MARKERS = [
   },
   {
     id: 'frieze', title: 'The frieze', at: P(PARTHENON, -30.4, 13.6, 0), look: P(PARTHENON, -29, 13, 0), near: 40, range: 80, pick: [3, 2, 12], box: P(PARTHENON, -29.6, 13.4, 0), status: 'New', evidence: 'Documented',
-    view: standAt(PARTHENON, -36.3, 4.2, -29.4, -1.4, { h: 1, pol: 139, sun: [190, 20] }),
+    view: standAt(PARTHENON, -37, -6, -29.4, 3, { h: 0.6, pol: 130, sun: [190, 15] }),
     when: 'Carved about 442–438 BC',
     text: 'A band of marble 160 m long runs round the inner building, high up behind the columns: riders, chariots, elders, animals for sacrifice, women with jars, and the seated gods. Most scholars see the procession of the Panathenaia, the great festival of Athena.',
-    note: 'Our frieze has the same subjects and order but is our own carving, not a copy of the slabs. The subject is still debated.',
+    strip: 'Three stretches of our frieze: riders, people with animals, and the seated gods.',
+    note: 'From below it is hard to see, then as now. Our frieze has the same subjects and order but is our own carving, not a copy of the slabs. The subject is still debated.',
     sources: ['Neils, The Parthenon Frieze', 'Acropolis Museum, Athens; British Museum, London'],
   },
   {

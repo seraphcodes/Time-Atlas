@@ -83,7 +83,7 @@ function propylaia(q, cols, put) {
     // north-west wing: the room of the painted panels, with three columns between piers
     const wy = h0
     const wing = (s, x0, x1, zf, zb, room) => {
-      q.lime.box(x0 - 0.9, s * (zf - 0.9), x1, s * zb, -17, 0.4, POROS, { solid: true }); for (let i = 0; i < 3; i++) M.box(x0 - 0.7 + i * 0.35, s * (zf - 0.7 + i * 0.35), x1, s * zb, 0.4 + i * 0.4, 0.8 + i * 0.4, PENTELIC, { solid: true })
+      q.lime.box(x0 - 0.9, s * (zf - 1.25), x1, s * zb, -17, 0.4, POROS, { solid: true }); for (let i = 0; i < 3; i++) M.box(x0 - 0.7 + i * 0.35, s * (zf - 0.7 + i * 0.35), x1, s * zb, 0.4 + i * 0.4, 0.8 + i * 0.4, PENTELIC, { solid: true })
       const Hc = 5.85, y = wy, n = 3, W = x1 - x0
       M.box(x0, s * zf, x0 + 0.9, s * zb, y, y + Hc + 1.5, PENTELIC); M.box(x0, s * (zb - 0.9), x1, s * zb, y, y + Hc + 1.5, PENTELIC); M.box(x1 - 0.9, s * zf, x1, s * zb, y, y + Hc + 1.5, PENTELIC)
       const cx = Array.from({ length: n }, (_, i) => x0 + 0.45 + ((i + 1) * (W - 0.9)) / (n + 1))

@@ -24,3 +24,6 @@
 .ath-scene .note { margin: 0.5em 0 0; }
 @keyframes ath-line { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ath-scene li { animation: none; } }
+/* the frieze as a strip to slide along */
+.ath-strip { display: flex; overflow-x: auto; margin: 0 0 1em; border-radius: 4px; scrollbar-width: thin; }
+.ath-strip span { flex: none; width: 540px; height: 89px; background-size: 540px 270px; }

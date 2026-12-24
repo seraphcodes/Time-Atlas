@@ -68,7 +68,7 @@ function build() {
     for (let k = 0; k < 16; k++) { const a = -eX + (2 * eX * k) / 16, b = -eX + (2 * eX * (k + 1)) / 16; q.marbleTiles.gable(a, -E, b, E, EAVE + 0.12, RISE, 'x', PENTELIC, { thick: 0.12, under: '#8A6A48' }) }
     for (let i = 0; i < (LITE ? 34 : 98); i++) { const x = -eX + (2 * eX * (i + 0.5)) / (LITE ? 34 : 98); for (const s of [-1, 1]) if (LITE) q.marble.box(x - 0.13, s * E - 0.04, x + 0.13, s * E + 0.04, EAVE + 0.1, EAVE + 0.48, PENTELIC2, { solid: false }); else palmette(q.marble, x, EAVE + 0.08, s * E, 0.46, 'x', i % 2 ? PENTELIC : '#E2CDA2', '#C98A5A') }
     // ceiling of the walk round the temple
-    const cy = S + COL + 1.35 + 0.9
+    const cy = S + COL + 1.35 + 1.3
     const ceil = (x0, z0, x1, z1) => { for (let x = x0; x < x1 - 0.1; x += 6) q.coffer.box(x, z0, Math.min(x + 6, x1), z1, cy, cy + 0.3, '#ffffff', { faces: 'b', solid: false }) }
     ceil(-eX + 1, -eZ + 1, eX - 1, -10.86); ceil(-eX + 1, 10.86, eX - 1, eZ - 1); ceil(-eX + 1, -10.86, -23, 10.86); ceil(23, -10.86, eX - 1, 10.86)
 

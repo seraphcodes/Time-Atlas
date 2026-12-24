@@ -115,7 +115,7 @@ export const acroIn = (x, z) => x > ACRO_BOX[0] && x < ACRO_BOX[2] && z > ACRO_B
 
 // The ramp up to the gate and its approach from the west
 export const onRock = (px, py, a = -7, y = 0) => { const [x, z] = S(px, py); return frame(x, z, a, y) }
-export const RAMP = { pts: [[-262, 12], [-224, 1], [-186, -7.6], [-138.4, -18.6]], y: track([[0, 119], [40, 124.5], [79, 132.5], [122, 143.3]]), w: 10.5 }
+export const RAMP = { pts: [[-262, 12], [-224, 1], [-186, -7.6], [-138.4, -18.6]], y: track([[0, 119], [40, 124.5], [79, 132.5], [122, 143.35]]), w: 10.5 }
 
 // ---------- flattened building ground ----------
 // [frame, half length, half width, height, softness]
@@ -272,7 +272,7 @@ function templeGround(x, z, h) {
 function gateGround(x, z, h) {
   const [u, v] = toLocal(PROPYLAIA, x, z), w = Math.abs(v)
   if (u < -14 || u > 36 || w > 24) return h
-  const y = u < 13.6 ? PROPYLAIA.y - 0.5 : PROPYLAIA.y + 2.5, e = smoothstep(11.5, 22, w)
+  const y = u < 13.6 ? PROPYLAIA.y - 0.08 : PROPYLAIA.y + 2.5, e = smoothstep(11.5, 22, w)
   return u < 13.6 ? lerp(y, h, Math.max(e, smoothstep(-12, -14, u))) : lerp(y, h, Math.max(e, smoothstep(15, 36, u)))
 }
 

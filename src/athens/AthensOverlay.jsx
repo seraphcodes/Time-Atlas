@@ -5,6 +5,7 @@ import { journey, subscribe, getView, T_END } from './journey'
 import { events, flyTo, flyHome, framing, walkHere, flyUp } from './rig'
 import { soundSupported, setSound, soundOn } from './sound'
 import { calm } from '../design/calm'
+import friezeUrl from './img/frieze-color.webp'
 import { getState, stage, subscribeState, toggle } from './state'
 
 const TOUCH = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
@@ -134,6 +135,11 @@ function Sheet({ m, onClose }) {
         </p>
       )}
       {m.scene && st[m.scene] && <Scene id={m.scene} />}
+      {m.strip && (
+        <div className="ath-strip" tabIndex={0} role="img" aria-label={m.strip}>
+          {[0, 1, 2].map((r) => <span key={r} style={{ backgroundImage: `url(${friezeUrl})`, backgroundPositionY: `${-r * 90}px` }} />)}
+        </div>
+      )}
       <p>{m.text}</p>
       {m.note && <p className="note">{m.note}</p>}
       {m.sources?.length > 0 && (
