@@ -85,6 +85,7 @@ export default function AthensScene({ onReady }) {
       shadows="percentage"
       dpr={LADDER[step]}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
+      onCreated={({ gl: r }) => { r.debug.checkShaderErrors = import.meta.env.DEV }} // checking makes the page wait for the graphics card
       camera={{ fov: 42, near: 2, far: 60000, position: [-1010, 152, 470] }}
     >
       <PerformanceMonitor flipflops={3} onDecline={() => move(1)} onIncline={() => move(-1)} />

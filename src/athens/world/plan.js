@@ -56,19 +56,30 @@ export const toLocal = (f, x, z) => { const dx = x - f.x, dz = z - f.z; return [
 
 // ---------- distances ----------
 export function segDist(pts, x, z) {
-  let d = 1e9
+  let d = 1e18
   for (let i = 0; i < pts.length - 1; i++) {
-    const [ax, az] = pts[i], [bx, bz] = pts[i + 1], vx = bx - ax, vz = bz - az
-    const t = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1), 0, 1)
-    d = Math.min(d, Math.hypot(x - ax - vx * t, z - az - vz * t))
+    const p = pts[i], q = pts[i + 1], ax = p[0], az = p[1], bx = q[0], bz = q[1]
+    // too far away to matter: skip the exact sum
+    const ex = x < ax && x < bx ? (ax < bx ? ax : bx) - x : x > ax && x > bx ? x - (ax > bx ? ax : bx) : 0
+    const ez = z < az && z < bz ? (az < bz ? az : bz) - z : z > az && z > bz ? z - (az > bz ? az : bz) : 0
+    if (ex * ex + ez * ez >= d) continue
+    const vx = bx - ax, vz = bz - az
+    let t = ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1)
+    t = t < 0 ? 0 : t > 1 ? 1 : t
+    const ux = x - ax - vx * t, uz = z - az - vz * t, e = ux * ux + uz * uz
+    if (e < d) d = e
   }
-  return d
+  return Math.sqrt(d)
 }
+const boxes = new WeakMap()
 export function inside(poly, x, z) {
+  let k = boxes.get(poly)
+  if (!k) { k = [1e9, 1e9, -1e9, -1e9]; for (const [a, b] of poly) { k[0] = Math.min(k[0], a); k[1] = Math.min(k[1], b); k[2] = Math.max(k[2], a); k[3] = Math.max(k[3], b) } boxes.set(poly, k) }
+  if (x < k[0] || x > k[2] || z < k[1] || z > k[3]) return false
   let r = false
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, zi] = poly[i], [xj, zj] = poly[j]
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) r = !r
+    const p = poly[i], q = poly[j]
+    if (p[1] > z !== q[1] > z && x < ((q[0] - p[0]) * (z - p[1])) / (q[1] - p[1]) + p[0]) r = !r
   }
   return r
 }
@@ -277,7 +288,7 @@ function gateGround(x, z, h) {
 }
 
 // The core is worked out once on a grid (and read back smoothly); far land directly.
-const CELL_H = 4, G = { x0: -1240, z0: -1160, n: 620, m: 580 }
+const CELL_H = LITE ? 6 : 4, G = { x0: -1240, z0: -1160, n: LITE ? 414 : 620, m: LITE ? 387 : 580 }
 let cache
 function core() {
   if (cache) return cache
