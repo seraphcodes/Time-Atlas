@@ -230,7 +230,7 @@ def dragon():
 
 W = 1024
 cols, nrms, meta, y = [], [], {}, 0
-for name, fn, ground in (('lion', lion, '#265C84'), ('bull', bull, '#1F4B7C'), ('dragon', dragon, '#1F4B7C')):
+for name, fn, ground in (('lion', lion, '#2A6388'), ('bull', bull, '#22547E'), ('dragon', dragon, '#22547E')):
     p = fn(); c, n, h = p.finish(ground)
     hh = int(round(W * p.h / p.w))
     c = cv2.resize(c, (W, hh), interpolation=cv2.INTER_AREA); n = cv2.resize(n, (W, hh), interpolation=cv2.INTER_AREA)

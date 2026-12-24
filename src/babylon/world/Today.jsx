@@ -20,11 +20,11 @@ function build() {
   const b = batches('baked', 'mud', 'plaster', 'glaze', 'wood', 'plain', 'gold'), r = rng(1987), R = { bull0: [], bull1: [], dragon0: [], dragon1: [] }
   const NEW = '#CDB086', OLD = '#A98463'
   // the rebuilt palace: rooms open to the sky between thick new walls
-  const { x0, x1, zS } = PALACE, y = 9, courts = [[268, -648, 304, -587], [206, -640, 243, -603], [125, -624, 180, -563], [71, -606, 102, -573], [30, -608, 58, -573], [126.5, -557, 178.5, -539.5], [145, -563, 160, -557]]
+  const { x0, x1, zS } = PALACE, y = 9.08, courts = [[268, -648, 304, -587], [206, -640, 243, -603], [125, -624, 180, -563], [71, -606, 102, -573], [30, -608, 58, -573], [126.5, -557, 178.5, -539.5], [145, -563, 160, -557]]
   const holes = courts.slice()
   for (let x = x0 + 4; x < x1 - 12;) { const w = 7 + r() * 8; for (let z = zS - 4; z > palaceNorth(x) + 14;) { const d = 8 + r() * 9, q = [x, z - d, Math.min(x + w, x1 - 4), z]; if (q[1] > palaceNorth(x) + 4 && !courts.some((c) => q[2] > c[0] - 2.4 && q[0] < c[2] + 2.4 && q[3] > c[1] - 2.4 && q[1] < c[3] + 2.4)) holes.push(q); z -= d + 2.6 } x += w + 2.6 }
   const strips = 10, sw = (x1 - x0) / strips, pass = [[304, -619, 322, -615], [243, -619, 268, -615], [180, -615, 206, -611], [102, -592, 125, -588], [58, -592, 71, -588]]
-  for (let i = 0; i < strips; i++) { const a = x0 + i * sw, c = a + sw, zN = palaceNorth(a + sw / 2), clip = (h) => [Math.max(h[0], a), h[1], Math.min(h[2], c), h[3]]; block(b.baked, [a, zN, c, zS], { y, h: 11, base: 2, color: NEW, roof: shade(NEW, 0.95), parapet: 0, holes: [...holes, ...pass].filter((h) => h[2] > a && h[0] < c).map(clip), floor: '#B79F7A' }); b.baked.merlons(a, zN + 0.4, c, zN + 0.4, y + 11, NEW, { w: 1.6, h: 1.3, d: 0.6, gap: 1 }) }
+  for (let i = 0; i < strips; i++) { const a = x0 + i * sw, c = a + sw, zN = palaceNorth(a + sw / 2), clip = (h) => [Math.max(h[0], a), h[1], Math.min(h[2], c), h[3]]; block(b.baked, [a, zN, c, zS], { y, h: 11, base: 2, color: NEW, roof: shade(NEW, 0.95), parapet: 0,  holes: [...holes, ...pass].filter((h) => h[2] > a && h[0] < c).map(clip), floor: '#B79F7A' }); b.baked.merlons(a, zN + 0.4, c, zN + 0.4, y + 11, NEW, { w: 1.6, h: 1.3, d: 0.6, gap: 1 }) }
   b.baked.merlons(x0, zS - 0.4, x1, zS - 0.4, y + 11, NEW, { w: 1.6, h: 1.3, d: 0.6, gap: 1 }); b.baked.merlons(x1 - 0.4, -711, x1 - 0.4, zS, y + 11, NEW, { w: 1.6, h: 1.3, d: 0.6, gap: 1 })
   // foundations of the first gate: broken piers of brick with unglazed animals
   const X = 337, piers = [[323, -742, 331.9, -729], [342.1, -742, 351, -729], [322, -725, 331.9, -692], [342.1, -725, 352, -692]]
@@ -36,8 +36,8 @@ function build() {
     if (i < 2) for (let row = 0; row < 4; row++) for (const x of [a + 2.4, c - 2.4]) R[(row % 2 ? 'bull' : 'dragon') + (i ? 0 : 1)].push([x, 4.4 + row * 2.15, p - 0.03, Math.PI])
   })
   // the street: low walls and patches of old brick paving
-  for (const s of [-1, 1]) for (let z = -950; z < -756; z += 7) { const h = 1.2 + noise(z * 0.09, s * 5) * 3.4, xf = X + s * 10.6; b.baked.box(xf, z, xf + s * (2.4 + r()), z + 7, 6, 9 + h, shade(OLD, 0.95 + r() * 0.14), { top: '#B8956F' }) }
-  for (let i = 0; i < 150; i++) { const x = X - 8 + r() * 16, z = -940 + r() * 178, w = 1 + r() * 2.6; b.baked.box(x, z, x + w, z + 1 + r() * 2, 8.6, 9.05 + r() * 0.05, shade('#8E7458', 0.85 + r() * 0.3), { solid: false }) }
+  for (const s of [-1, 1]) for (let z = -950; z < -796; z += 7) { const h = 1.2 + noise(z * 0.09, s * 5) * 3.4, xf = X + s * 10.6; b.baked.box(xf, z, xf + s * (2.4 + r()), z + 7, 6, 9 + h, shade(OLD, 0.95 + r() * 0.14), { top: '#B8956F' }) }
+  for (let i = 0; i < 150; i++) { const x = X - 8 + r() * 16, z = -940 + r() * 142, w = 1 + r() * 2.6; b.baked.box(x, z, x + w, z + 1 + r() * 2, 8.6, 9.05 + r() * 0.05, shade('#8E7458', 0.85 + r() * 0.3), { solid: false }) }
   // the small blue copy of the gate at the entrance
   const cx = 470, cz = -1010, cy = todayHeight(cx, cz)
   for (const s of [-1, 1]) { b.glaze.box(cx + s * 2.2, cz - 1.6, cx + s * 6.2, cz + 1.6, cy - 1, cy + 9, '#1F5A9C'); b.glaze.crown(Math.min(cx + s * 2.2, cx + s * 6.2), cz - 1.6, Math.max(cx + s * 2.2, cx + s * 6.2), cz + 1.6, cy + 9, '#1F5A9C', { w: 0.9, h: 0.8, d: 0.35, gap: 0.45 }) }
@@ -74,7 +74,7 @@ function plants() {
   return { palms, reeds }
 }
 // Unglazed reliefs: the same animals in bare brick.
-const bare = () => { const m = MATS.relief.clone(); m.map = null; m.color = new THREE.Color('#A98463'); m.roughness = 0.95; m.envMapIntensity = 0.3; return m }
+const bare = () => { const m = MATS.relief.clone(); m.map = null; m.color = new THREE.Color('#B08B68'); m.normalScale = new THREE.Vector2(2.2, 2.2); m.roughness = 0.95; m.envMapIntensity = 0.3; return m }
 
 export function Today({ water }) {
   const d = useMemo(() => buildNow(() => {

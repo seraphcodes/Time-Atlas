@@ -117,8 +117,8 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
     if (uNow > 0.5) {
       // today: bare, salty mounds with camel thorn; gardens only near the river
       float scrub = smoothstep(0.56, 0.72, fbm(P * 0.16 + 3.0)) * (0.5 + 0.5 * n3);
-      vec3 mnd = mix(vec3(0.50, 0.41, 0.285), vec3(0.62, 0.53, 0.39), n1); mnd = mix(mnd, vec3(0.74, 0.70, 0.62), 0.5 * smoothstep(0.62, 0.8, fbm(P * 0.03 + 11.0)) * (1.0 - smoothstep(2.0, 7.0, vWPos.y)));
-      mnd = mix(mnd, vec3(0.33, 0.33, 0.185), scrub * 0.6); mnd *= 0.86 + 0.24 * n2; mnd *= mix(1.0, 0.82 + 0.3 * vnoise(P * 9.0), near);
+      vec3 mnd = mix(vec3(0.45, 0.35, 0.225), vec3(0.56, 0.45, 0.30), n1); mnd = mix(mnd, vec3(0.74, 0.70, 0.62), 0.5 * smoothstep(0.62, 0.8, fbm(P * 0.03 + 11.0)) * (1.0 - smoothstep(2.0, 7.0, vWPos.y)));
+      mnd = mix(mnd, vec3(0.27, 0.275, 0.14), scrub * 0.8); mnd *= 0.86 + 0.24 * n2; mnd *= mix(1.0, 0.82 + 0.3 * vnoise(P * 9.0), near);
       field = mix(field, mnd, smoothstep(330.0, 470.0, vInfo.x + 120.0 * (n1 - 0.5)) * 0.0 + (P.x > -260.0 ? smoothstep(-260.0, -150.0, P.x + 90.0 * (n1 - 0.5)) : 0.0) * (1.0 - smoothstep(3300.0, 4200.0, r)));
     }
     // inside or outside the inner walls

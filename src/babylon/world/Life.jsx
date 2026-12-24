@@ -14,7 +14,7 @@ import { THRONE } from './Palace'
 import { TERRACE, ZY } from './Ziggurat'
 
 const ROBES = ['#CFC3AA', '#C4B493', '#DAD0BA', '#AE9A7A', '#8E6A54', '#7A4A3A', '#626E7C', '#465872', '#857650', '#6B6C54', '#A38658', '#6F5140', '#C4B090', '#54465A', '#B59F7C', '#DDD4C2']
-const TRIMS = ['#8A3B32', '#3A5A7E', '#C49A4A', '#E0D6C0', '#6B3E34', '#57683F', '#9C6A3A', '#2F4866']
+const TRIMS = ['#74332B', '#32506E', '#9A7A40', '#C9BEA6', '#5E372E', '#4C5A3A', '#80582F', '#2A4058']
 const rgbOf = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b] }
 const R16 = ROBES.map(rgbOf), T8 = TRIMS.map(rgbOf)
 
@@ -45,7 +45,7 @@ function cast() {
   const r = rng(604), pick = (a) => a[Math.floor(r() * a.length)], actors = []
   const look = () => ({ robe: pick(R16).map((v) => v * (0.74 + r() * 0.26)), trim: pick(T8), v: [r(), 0, r(), r() < 0.14 ? 0.5 + r() * 0.5 : r() * 0.08], size: 0.93 + r() * 0.13 })
   const crowd = ['man', 'man', 'woman', 'woman', 'worker', 'worker', 'staff', 'porter', 'jarwoman', 'child']
-  const add = (kind, o) => { const l = look(), child = kind === 'child'; const a = { kind: child ? 'worker' : kind, ...l, y: null, ...o }; if (child) a.size *= 0.66; if (kind === 'priest') a.robe = [0.80, 0.76, 0.68]; if (kind === 'guard') a.robe = pick([[0.42, 0.16, 0.12], [0.16, 0.24, 0.36]]); if (kind === 'donkey') { a.robe = pick([[0.30, 0.26, 0.22], [0.36, 0.29, 0.22], [0.22, 0.18, 0.15]]); a.v[3] = 0 } if (kind === 'sheep') a.robe = pick([[0.62, 0.55, 0.44], [0.52, 0.45, 0.35], [0.25, 0.18, 0.13]]); if (kind === 'ox') { a.robe = pick([[0.36, 0.22, 0.13], [0.52, 0.40, 0.27]]); a.v[3] = 0 } actors.push(a); return a }
+  const add = (kind, o) => { const l = look(), child = kind === 'child'; const a = { kind: child ? 'worker' : kind, ...l, y: null, ...o }; if (child) { a.size *= 0.66; a.v = [a.v[0], a.v[1], a.v[2], 0] } if (kind === 'priest') a.robe = [0.80, 0.76, 0.68]; if (kind === 'guard') a.robe = pick([[0.42, 0.16, 0.12], [0.16, 0.24, 0.36]]); if (kind === 'donkey') { a.robe = pick([[0.30, 0.26, 0.22], [0.36, 0.29, 0.22], [0.22, 0.18, 0.15]]); a.v[3] = 0 } if (kind === 'sheep') a.robe = pick([[0.62, 0.55, 0.44], [0.52, 0.45, 0.35], [0.25, 0.18, 0.13]]); if (kind === 'ox') { a.robe = pick([[0.36, 0.22, 0.13], [0.52, 0.40, 0.27]]); a.v[3] = 0 } actors.push(a); return a }
   const walk = (path, kinds, n, o = {}) => {
     n = Math.round(n * (LITE ? 0.45 : 1))
     for (let i = 0; i < n; i++) {

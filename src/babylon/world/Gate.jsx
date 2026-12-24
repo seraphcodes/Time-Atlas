@@ -11,7 +11,7 @@ import { GATE, LITE, WAY, wayY, addSolid } from './plan'
 import { ghosts } from './ghosts'
 import reliefs from '../img/reliefs.json'
 
-export const BLUE = '#1F4B7C', STREET_BLUE = '#265C84', BAKED = '#B59778', MUD = '#BEA587'
+export const BLUE = '#22547E', STREET_BLUE = '#2A6388', BAKED = '#B59778', MUD = '#BEA587'
 const X = WAY.x
 
 // ---------- the animals ----------
