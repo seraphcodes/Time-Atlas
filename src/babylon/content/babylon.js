@@ -77,7 +77,7 @@ export const MARKERS = [
     text: 'The house of the god himself, about 86 by 79 metres, round a paved court. Marduk’s statue lived in the room on the west side. He was fed and clothed each day like a king, and at the New Year he left in procession. Nebuchadnezzar boasts of covering the walls of the shrine with gold.',
     note: 'The plan was traced through tunnels under 20 metres of rubble. White plaster, height and towers follow other temples in the city.',
     sources: [P, KOL, 'Inscriptions of Nebuchadnezzar II'],
-    view: { stand: [-41, 321], az: 90, pol: 100, sun: MORNING },
+    view: { indoor: true, stand: [-41, 321], az: 90, pol: 100, sun: MORNING },
   },
   {
     id: 'gardens', at: [96, 26, -858], look: [96, 18, -858], range: 2600, near: 300, pick: [90, 12, 180], box: [96, 14, -858],
@@ -134,7 +134,7 @@ export const MARKERS = [
     text: 'The largest room of the palace: 52 by 17 metres, behind walls up to six metres thick. A deep niche faces the middle door, so the king on his throne could be seen from the court. A story set in a hall like this one tells of a hand that wrote on the wall at Belshazzar’s feast, forty years from now.',
     note: 'The room, the niche and the white plaster are excavated. The ceiling follows beam holes found in the palace. The throne, rugs, hangings, braziers and people are invented.',
     sources: [P, KOL, 'Book of Daniel 5'],
-    view: { stand: [152.5, -555.2, 12.2], az: 180, pol: 93 },
+    view: { indoor: true, stand: [152.5, -555.2, 12.2], az: 180, pol: 93 },
   },
   {
     id: 'stairs', at: [0, 14, 99], range: 700, near: 130, pick: [12, 8, 20],
@@ -166,7 +166,7 @@ export const MARKERS = [
     text: 'Thick mud walls, no windows, one door to the street, and an entrance that bends so nobody can look in. Light and air came from the court. Look for the grinding stone, the loom and the bread oven, and the drain in the brick floor.',
     note: 'The type is well known from Merkes, where houses covered 330 to 1,900 square metres. The main room was usually on the south side of the court; in this invented house it lies to the north, so you see it lit. ' + STREET,
     sources: [P, BAKER],
-    view: { stand: [478.5, -218.4], az: 4, pol: 93 },
+    view: { indoor: true, stand: [478.5, -218.4], az: 4, pol: 93 },
   },
   {
     id: 'lane', at: [432, 10, -160], range: 420, near: 60, pick: [6, 5, 30],

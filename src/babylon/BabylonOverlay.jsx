@@ -136,6 +136,7 @@ export function BabylonOverlay() {
   const close = useCallback(() => setOpen(null), [])
 
   const [walking, setWalking] = useState(false)
+  const [blink, setBlink] = useState(0)
   const [sound, setSoundOn] = useState(soundOn())
   useEffect(() => {
     const pick = (e) => openMarker(e.detail)
@@ -144,10 +145,13 @@ export function BabylonOverlay() {
     events.addEventListener('pick', pick)
     events.addEventListener('home', home)
     events.addEventListener('walk', onWalk)
+    const onBlink = () => setBlink((n) => n + 1)
+    events.addEventListener('blink', onBlink)
     return () => {
       events.removeEventListener('pick', pick)
       events.removeEventListener('home', home)
       events.removeEventListener('walk', onWalk)
+      events.removeEventListener('blink', onBlink)
     }
   }, [openMarker])
 
@@ -177,6 +181,7 @@ export function BabylonOverlay() {
 
   return (
     <div className={`overlay rome-overlay ${m ? 'has-sheet' : ''}`}>
+      {blink > 0 && <div key={blink} className="bab-blink" aria-hidden="true" />}
       <div className="scrim" aria-hidden="true" />
       <div className="scrim-top" aria-hidden="true" />
       <p className="sr-only" aria-live="polite">{live}</p>

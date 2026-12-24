@@ -8,3 +8,6 @@
 @media (min-width: 641px) {
   .babylon .rome-dock { width: min(68rem, calc(100vw - var(--edge) * 2)); }
 }
+/* a short fade when the visitor jumps into a room or to another street */
+.bab-blink { position: absolute; inset: 0; background: #101418; opacity: 0; pointer-events: none; animation: bab-blink 0.95s ease-in-out; }
+@keyframes bab-blink { 0% { opacity: 0; } 30% { opacity: 1; } 48% { opacity: 1; } 100% { opacity: 0; } }

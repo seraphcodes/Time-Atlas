@@ -107,6 +107,7 @@ export const LATE = [210, 24] // degrees: 0 = east, 90 = south, 180 = west, 210 
 export const sun = { az: LATE[0], el: LATE[1], want: LATE }
 export const setSun = (s) => (sun.want = s || LATE)
 
+let cutTimer
 export function flyTo(view, target) {
   const wasFree = walk.free
   walk.dest = null
@@ -118,19 +119,36 @@ export function flyTo(view, target) {
   if (view.stand) {
     // step down to a chosen spot, then walk freely from there
     const [x, z, y] = view.stand
-    walk.path = FREE
-    walk.free = true
-    walk.y = null
-    walk.x = x
-    walk.z = z
-    walk.f = floorAt(x, z, y ?? groundAt(x, z) + 0.4)
     const az = view.az * DEG, pol = view.pol * DEG
-    const eye = new THREE.Vector3(x, walk.f + EYE, z)
-    orbit.goal = { target: eye.clone().addScaledVector(lookDir(az, pol), AHEAD), radius: AHEAD, az, pol }
-    orbit.vAz = orbit.vPol = 0
-    if (!wasFree) walkEvent()
+    const arrive = (cut) => {
+      walk.path = FREE
+      walk.free = true
+      walk.y = null
+      walk.x = x
+      walk.z = z
+      walk.f = floorAt(x, z, y ?? groundAt(x, z) + 0.4)
+      const eye = new THREE.Vector3(x, walk.f + EYE, z), t = eye.clone().addScaledVector(lookDir(az, pol), AHEAD)
+      orbit.vAz = orbit.vPol = 0
+      if (cut) {
+        orbit.goal = null
+        orbit.az = az; orbit.pol = pol; orbit.radius = AHEAD
+        orbit.target.copy(t)
+        walk.eye.copy(eye)
+        sun.az = sun.want[0]; sun.el = sun.want[1]
+      } else orbit.goal = { target: t, radius: AHEAD, az, pol }
+      if (!wasFree) walkEvent()
+    }
+    // From street to street, or into a room, the way would lead through walls:
+    // a short fade instead of a flight.
+    const from = picking.camera?.position
+    clearTimeout(cutTimer)
+    if (from && (wasFree || view.indoor) && Math.hypot(from.x - x, from.z - z) > 12) {
+      events.dispatchEvent(new CustomEvent('blink'))
+      cutTimer = setTimeout(() => arrive(true), 300)
+    } else arrive(false)
     return
   }
+  clearTimeout(cutTimer)
   walk.path = null
   const t = new THREE.Vector3(...target)
   orbit.lift = Math.max(4, t.y - groundAt(t.x, t.z))
