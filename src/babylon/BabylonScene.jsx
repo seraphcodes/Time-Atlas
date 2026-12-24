@@ -11,6 +11,7 @@ import { Gate } from './world/Gate'
 import { Walls } from './world/Walls'
 import { Sacred } from './world/Ziggurat'
 import { Palace } from './world/Palace'
+import { City } from './world/City'
 import { Sky } from '../world/Sky'
 
 const COARSE = window.matchMedia('(pointer: coarse)').matches
@@ -78,6 +79,7 @@ export default function BabylonScene({ onReady }) {
       <Walls water={water} />
       <Sacred />
       <Palace />
+      <City />
       <DestRing />
       <Ready onReady={onReady} />
     </Canvas>

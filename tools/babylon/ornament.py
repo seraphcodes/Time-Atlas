@@ -4,7 +4,7 @@ excavators' description: dark blue ground, yellow columns, light-blue capitals,
 white and yellow palmettes. Colour only; brick joints are added in the shader."""
 import cairocffi as c, math, sys, numpy as np, cv2
 OUT = sys.argv[1]
-BLUE, LIGHT, WHITE, YEL, DK, GRN = '#23538A', '#5E93AE', '#EDE4CF', '#D69A2E', '#1A1D22', '#3E7A6E'
+BLUE, LIGHT, WHITE, YEL, DK, GRN = '#1F4B7C', '#5E93AE', '#EDE4CF', '#D69A2E', '#1A1D22', '#3E7A6E'
 def rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 def surf(w, h, bg):
     s = c.ImageSurface(c.FORMAT_RGB24, w, h); x = c.Context(s); x.set_source_rgb(*rgb(bg)); x.paint(); return s, x

@@ -10,7 +10,7 @@ import { MATS, bands, relief } from './materials'
 import { GATE, LITE, WAY, wayY, addSolid } from './plan'
 import reliefs from '../img/reliefs.json'
 
-export const BLUE = '#23538A', STREET_BLUE = '#29648F', BAKED = '#B8946C', MUD = '#BFA27E'
+export const BLUE = '#1F4B7C', STREET_BLUE = '#265C84', BAKED = '#B8946C', MUD = '#BFA27E'
 const X = WAY.x
 
 // ---------- the animals ----------

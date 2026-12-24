@@ -35,6 +35,9 @@ const VN = { vertexPars: 'varying vec3 vN;', vertexMain: `vN = normal;
 #ifdef USE_INSTANCING
   vN = normalize(mat3(instanceMatrix) * normal);
 #endif
+#ifdef USE_BATCHING
+  vN = normalize(mat3(batchingMatrix) * normal);
+#endif
 ` }
 
 function surface(params, { color = '', normal = '', rough = '', pars = '', uniforms = {} }) {
