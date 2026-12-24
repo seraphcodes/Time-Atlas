@@ -12,6 +12,8 @@ import gizaThumb from './img/giza-thumb.webp'
 import gizaFinished from './img/giza-finished-s.webp'
 import romeThumb from './img/rome-open-thumb.webp'
 import romeOpen from './img/rome-open-s.webp'
+import babylonThumb from './img/babylon-thumb.webp'
+import babylonGate from './img/babylon-gate-s.webp'
 import athensThumb from './img/athens-thumb.webp'
 import athensToday from './img/athens-today.webp'
 import angkorThumb from './img/angkor-thumb.webp'
@@ -37,6 +39,24 @@ export const places = [
     ],
     experience: 'experience/giza/',
     page: 'destinations/giza/',
+  },
+  {
+    id: 'babylon',
+    name: 'Babylon',
+    year: '575 BC',
+    at: -575,
+    status: 'open',
+    thumb: babylonThumb,
+    image: babylonGate,
+    imageAlt: 'The Ishtar Gate in 3D: blue glazed brick with rows of bulls and dragons, and lions along the street walls.',
+    blurb: 'Walk up the Processional Way past the lions, through the Ishtar Gate and into the city of Nebuchadnezzar II: the ziggurat, the throne room, a market, a house and the quays of the Euphrates. Then see what is left.',
+    facts: [
+      ['Ziggurat, base', '91.5 × 91.5 m'],
+      ['Ziggurat, height', 'about 90 m, disputed'],
+      ['Lions on the street walls', 'about 120'],
+    ],
+    experience: 'experience/babylon-575-bc/',
+    page: 'destinations/babylon/',
   },
   {
     id: 'athens',

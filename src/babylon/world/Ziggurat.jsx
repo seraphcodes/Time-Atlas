@@ -99,8 +99,9 @@ export function temple(b, s, { x, z, w, d }, o = {}) {
     } else b.plaster.pilasters(sd, c[sd], a0 + 0.5, a1 - 0.5, y - 1, y + h - 0.6, WHITE, { pitch: 4.4, w: 2.2, d: 0.5, rib: 0.18 })
     // a bitumen dado against the damp
     const e = 0.06, k = sd === 'n' || sd === 'w' ? -1 : 1
-    const dado = (p, q) => q - p > 3 && b.plaster.pilasters(sd, c[sd], p, q, y - 1, y + 0.9, BLACK, { pitch: 4.4, w: 2.26, d: 0.54, rib: 0.2 })
+    const dado = (p, q) => o.dado !== false && q - p > 3 && b.plaster.pilasters(sd, c[sd], p, q, y - 1, y + 0.9, BLACK, { pitch: 4.4, w: 2.26, d: 0.54, rib: 0.2 })
     if (sd === side) { dado(a0 + 0.5, m - 6.4); dado(m + 6.4, a1 - 0.5) } else dado(a0 + 0.5, a1 - 0.5)
+    if (o.dado === false) continue
     if (sd === 'n' || sd === 's') b.plaster.box(R[0], c[sd], R[2], c[sd] + k * e, y - 1, y + 0.9, BLACK, { solid: false, faces: sd })
     else b.plaster.box(c[sd], R[1], c[sd] + k * e, R[3], y - 1, y + 0.9, BLACK, { solid: false, faces: sd })
   }

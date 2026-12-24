@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { NOISE_GLSL, SKY_GLSL, atmos } from '../../design/glsl'
 import { patchStandard } from '../../design/patch'
-import { heightAt, riverEdge, riverNowEdge, LITE, WATER_Y, CITY, PRECINCT, canalEdge, moatEdge, streetEdge, clamp, sunk } from './plan'
+import { heightAt, riverEdge, riverNowEdge, roadNowEdge, LITE, WATER_Y, CITY, PRECINCT, canalEdge, moatEdge, streetEdge, clamp, sunk } from './plan'
 
 // Grid lines: close together over the city, further apart towards the horizon.
 function lines(from, to, fine, end) {
@@ -31,7 +31,7 @@ export function landGeometries(height = heightAt, now = false) {
     pos[p] = x; pos[p + 1] = height(x, z) - (now ? 0 : sunk(x, z)); pos[p + 2] = z
     // how near is water, how near a street: read by the shader
     const w = now ? riverNowEdge(x, z) : Math.min(riverEdge(x, z), canalEdge(x, z), moatEdge(x, z))
-    info[p] = clamp(w, -60, 240); info[p + 1] = now ? 60 : clamp(streetEdge(x, z), -5, 60)
+    info[p] = clamp(w, -60, 240); info[p + 1] = now ? clamp(roadNowEdge(x, z), -5, 60) : clamp(streetEdge(x, z), -5, 60)
     info[p + 2] = now ? -200 : clamp(-Math.max(CITY.x0 - x, x - CITY.x1, CITY.z0 - z, z - CITY.z1), -200, 60)
     p += 3
   }

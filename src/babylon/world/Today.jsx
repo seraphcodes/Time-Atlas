@@ -6,7 +6,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { batches, shade } from './build'
 import { MATS } from './materials'
-import { PALACE, TEMPLES, LITE, buildNow, noise, palaceNorth, riverNowEdge, rng, todayHeight } from './plan'
+import { PALACE, ROADS_NOW, TEMPLES, LITE, buildNow, noise, palaceNorth, riverNowEdge, rng, todayHeight } from './plan'
 import { Reliefs } from './Gate'
 import { block } from './mass'
 import { temple } from './Ziggurat'
@@ -49,7 +49,7 @@ function build() {
   for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { b.wood.box(hx - 27 + i * 6, hz + s * 24, hx - 23.6 + i * 6, hz + s * 24.08, hy + 0.6, hy + 4, '#3E4B54', { solid: false, faces: 'nsewt' }); if (i < 7) b.wood.box(hx - 21 + i * 6, hz + s * 18, hx - 17.6 + i * 6, hz + s * 18.08, hy + 6, hy + 9.8, '#3E4B54', { solid: false, faces: 'nsewt' }) }
   for (let i = 0; i < 7; i++) for (const s of [-1, 1]) b.wood.box(hx + s * 30, hz - 21 + i * 6, hx + s * 30.08, hz - 17.6 + i * 6, hy + 0.6, hy + 4, '#3E4B54', { solid: false, faces: 'nsewt' })
   // rebuilt temples
-  for (const [t, o] of [[TEMPLES.nabu, { side: 'e', court: [13.5, 9, 3, 3], h: 8 }], [TEMPLES.ishtar, { side: 's', court: [12, 12, 0, 1], h: 7.6 }], [TEMPLES.ninmah, { side: 'w', court: [20.4, 14, -4, 0], h: 7.4 }]]) temple(b, null, t, { ...o, y: 6, color: '#CDB48C', noAltar: true })
+  for (const [t, o] of [[TEMPLES.nabu, { side: 'e', court: [13.5, 9, 3, 3], h: 8 }], [TEMPLES.ishtar, { side: 's', court: [12, 12, 0, 1], h: 7.6 }], [TEMPLES.ninmah, { side: 'w', court: [20.4, 14, -4, 0], h: 7.4 }]]) temple(b, null, t, { ...o, y: 6, color: '#CDB48C', noAltar: true, dado: false })
   // the shrine on the mound of Amran, a few low houses of the village by the river
   const sy = todayHeight(30, 520); b.plaster.box(22, 512, 38, 528, sy - 3, sy + 5, '#D9CCAE'); b.plaster.lathe(30, sy + 5, 520, [[5, 0], [5.4, 2], [4.6, 5], [2.2, 7.6], [0, 8.6]], '#6E8E86', 14)
   for (let i = 0; i < 40; i++) { const x = -330 - r() * 60 + (r() < 0.5 ? 0 : 60), z = 640 + r() * 640, w = 9 + r() * 8, d = 8 + r() * 8; if (riverNowEdge(x, z) < 40) continue; const hy2 = todayHeight(x, z); b.plaster.box(x, z, x + w, z + d, hy2 - 2, hy2 + 3.4 + (r() < 0.3 ? 3.2 : 0), shade('#C9B796', 0.9 + r() * 0.2), { top: '#B7A788' }) }
@@ -63,6 +63,12 @@ function plants() {
     if (e < 8 || e > 330 || r() > Math.exp(-e / 130) * 1.2 || (x > -200 && z > -1000 && z < 300) || noise(x * 0.008, z * 0.008) < 0.4) continue
     const g = 0.8 + r() * 0.3
     palms.push([x, todayHeight(x, z) - 0.1, z, 0.8 + r() * 0.4, 0.8 + r() * 0.45, 0.8 + r() * 0.4, r() * 6.28, [g * 0.95, g, g * 0.9], Math.floor(r() * 2)])
+  }
+  for (let i = 0; i < 500 && i < (LITE ? 180 : 500); i++) {
+    // a few palms and tamarisks planted along the paths of the site
+    const a = ROADS_NOW[Math.floor(r() * ROADS_NOW.length)], k = Math.floor(r() * (a.length - 1)), t = r(), x = a[k][0] + (a[k + 1][0] - a[k][0]) * t + (r() < 0.5 ? -1 : 1) * (9 + r() * r() * 60), z = a[k][1] + (a[k + 1][1] - a[k][1]) * t + (r() - 0.5) * 20
+    if ((x > PALACE.x0 - 8 && x < 362 && z > -960 && z < -512) || Math.hypot(x, z - 20) < 72) continue
+    palms.push([x, todayHeight(x, z) - 0.1, z, 0.7 + r() * 0.5, 0.7 + r() * 0.5, 0.7 + r() * 0.5, r() * 6.28, [0.8, 0.86, 0.76], Math.floor(r() * 2)])
   }
   for (let i = 0; i < (LITE ? 260 : 800); i++) {
     const side = Math.floor(r() * 4), t = -46 + r() * 92, q = 43 + r() * 5, inn = r() < 0.4 ? 33 + r() * 3 : q

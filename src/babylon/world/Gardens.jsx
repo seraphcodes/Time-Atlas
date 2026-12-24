@@ -20,7 +20,7 @@ function build() {
   for (let i = 0; i < levels; i++) {
     // terraces step up from the river side towards the east
     const x0 = G.x0 + i * 14, y1 = G.y + 4 + i * 5, x1 = G.x1, z0 = G.z0 + i * 5, z1 = G.z1 - i * 5
-    b.baked.box(x0, z0, x1, z1, G.y - 1, y1, shade(BAKED, 1.03), { ...O, top: '#6E5236' })
+    b.baked.box(x0, z0, x1, z1, G.y - 1, y1, shade(BAKED, 1.03), { ...O, top: '#5B5F38' })
     // vault mouths along the front
     const n = Math.floor((z1 - z0) / 7.4)
     for (let k = 0; k < n; k++) { const z = z0 + (k + 0.5) * ((z1 - z0) / n), yb = y1 - 4.2, w = 1.9; for (let q = 0; q < 8; q++) { const a = (q / 8) * Math.PI, c = ((q + 1) / 8) * Math.PI; b.plain.tri([x0 - 0.05, yb + 1.8, z], [x0 - 0.05, yb + 1.8 + Math.sin(a) * w * 0.9, z + Math.cos(a) * w], [x0 - 0.05, yb + 1.8 + Math.sin(c) * w * 0.9, z + Math.cos(c) * w], '#2A1D12', [-1, 0, 0]) } b.plain.quad([x0 - 0.05, yb, z - w], [x0 - 0.05, yb, z + w], [x0 - 0.05, yb + 1.8, z + w], [x0 - 0.05, yb + 1.8, z - w], '#2A1D12', [-1, 0, 0]) }
@@ -28,11 +28,11 @@ function build() {
     s.add(x0 - 0.3, z0, x0 - 0.3, z1, y1 + 0.2, [-1, 0], 'rosette', 0.6)
     // a channel of water along each terrace, falling to the next
     water.push([x0 + 11.6, y1 + 0.12, (z0 + z1) / 2, 1.5, z1 - z0 - 8])
-    const count = LITE ? 16 : 34
-    for (let k = 0; k < count; k++) { const x = x0 + 2 + r() * 8.5, z = z0 + 3 + r() * (z1 - z0 - 6), g = 0.8 + r() * 0.3; if (r() < 0.3) palms.push([x, y1 - 0.2, z, 0.5 + r() * 0.25, 0.5 + r() * 0.3, 0.5 + r() * 0.25, r() * 6, [g, g, g], Math.floor(r() * 2)]); else trees.push([x, y1 - 0.1, z, 0.7 + r() * 0.6, 0.75 + r() * 0.8, 0.7 + r() * 0.6, r() * 6, [g * (0.8 + r() * 0.4), g, g * 0.8], Math.floor(r() * 2)]) }
-    for (let k = 0; k < (LITE ? 60 : 190); k++) shrubs.push([x0 + 0.7 + r() * 10, y1 - 0.1, z0 + 1 + r() * (z1 - z0 - 2), 0.4 + r() * 0.5, 0.25 + r() * 0.3, 0.4 + r() * 0.5, r() * 3, [0.7 + r() * 0.5, 0.95, 0.6 + r() * 0.3], 0])
+    const count = LITE ? 34 : 88
+    for (let k = 0; k < count; k++) { const x = x0 + 2 + r() * 8.5, z = z0 + 3 + r() * (z1 - z0 - 6), g = 0.8 + r() * 0.3; if (r() < 0.3) palms.push([x, y1 - 0.2, z, 0.5 + r() * 0.25, 0.5 + r() * 0.3, 0.5 + r() * 0.25, r() * 6, [g, g, g], Math.floor(r() * 2)]); else trees.push([x, y1 - 0.1, z, 0.9 + r() * 0.8, 0.85 + r() * 0.9, 0.9 + r() * 0.8, r() * 6, [g * (0.8 + r() * 0.4), g, g * 0.8], Math.floor(r() * 2)]) }
+    for (let k = 0; k < (LITE ? 90 : 300); k++) shrubs.push([x0 + 0.7 + r() * 10, y1 - 0.1, z0 + 1 + r() * (z1 - z0 - 2), 0.4 + r() * 0.5, 0.25 + r() * 0.3, 0.4 + r() * 0.5, r() * 3, [0.7 + r() * 0.5, 0.95, 0.6 + r() * 0.3], 0])
     // plants hanging over the edge
-    for (let k = 0; k < (LITE ? 30 : 110); k++) { const z = z0 + r() * (z1 - z0), L = 0.8 + r() * 2.6, w = 0.25 + r() * 0.5, c = shade(['#4C6A30', '#5E7A38', '#3F5C2C', '#7A8A44'][Math.floor(r() * 4)], 0.8 + r() * 0.4); b.plain.quad([x0 - 0.42, y1 + 0.9 - L, z - w * 0.4], [x0 - 0.42, y1 + 0.9 - L, z + w * 0.4], [x0 - 0.36, y1 + 0.95, z + w], [x0 - 0.36, y1 + 0.95, z - w], c) }
+    for (let k = 0; k < (LITE ? 50 : 230); k++) { const z = z0 + r() * (z1 - z0), L = 0.8 + r() * 2.6, w = 0.25 + r() * 0.5, c = shade(['#4C6A30', '#5E7A38', '#3F5C2C', '#7A8A44'][Math.floor(r() * 4)], 0.8 + r() * 0.4); b.plain.quad([x0 - 0.42, y1 + 0.9 - L, z - w * 0.4], [x0 - 0.42, y1 + 0.9 - L, z + w * 0.4], [x0 - 0.36, y1 + 0.95, z + w], [x0 - 0.36, y1 + 0.95, z - w], c) }
   }
   b.glaze.crown(G.x1 - 8, G.z0 + 22, G.x1, G.z1 - 22, G.y + 24, STREET_BLUE, { w: 1.6, h: 1.4, d: 0.5, gap: 0.8 })
   return { geos: Object.entries(b).filter(([, v]) => v.n).map(([k, v]) => [k, v.geometry()]), strips: s.geometry(), palms, shrubs, trees, water }

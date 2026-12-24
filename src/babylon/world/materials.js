@@ -105,7 +105,7 @@ diffuseColor.rgb *= 0.80 + 0.36 * big;
 diffuseColor.rgb *= mix(1.0, (0.78 + 0.40 * id) * mix(1.0, 0.45, bJ), mNear);
 diffuseColor.rgb *= mix(1.0, 0.90 + 0.18 * vnoise(q * 1.7), mMid);
 // bands of repair and the layers of reed matting every few courses
-if (!flr) { float lay = vnoise(vec2(q.x * 0.09, q.y * 1.15)); diffuseColor.rgb *= mix(1.0, 0.84 + 0.30 * lay, 1.0 - smoothstep(0.4, 1.6, mFw)); float mat = abs(fract(q.y / 0.95) - 0.5) * 0.95; diffuseColor.rgb *= 1.0 - 0.26 * (1.0 - smoothstep(0.03, 0.10, mat)) * (1.0 - smoothstep(0.08, 0.35, mFw)); diffuseColor.rgb *= 1.0 - 0.22 * smoothstep(0.35, 0.65, vnoise(vec2(q.x * 1.3, q.y * 0.07)) * vnoise(vec2(q.x * 0.45 + 9.0, 3.0)) * 1.6) * mMid; }
+if (!flr) { float lay = vnoise(vec2(q.x * 0.09, q.y * 1.15)); diffuseColor.rgb *= mix(1.0, 0.92 + 0.15 * lay, 1.0 - smoothstep(0.4, 1.6, mFw)); float mat = abs(fract(q.y / 0.95) - 0.5) * 0.95; diffuseColor.rgb *= 1.0 - 0.26 * (1.0 - smoothstep(0.03, 0.10, mat)) * (1.0 - smoothstep(0.08, 0.35, mFw)); diffuseColor.rgb *= 1.0 - 0.12 * smoothstep(0.35, 0.65, vnoise(vec2(q.x * 1.3, q.y * 0.07)) * vnoise(vec2(q.x * 0.45 + 9.0, 3.0)) * 1.6) * mMid; }
 float bWear = vnoise(q * 9.0);
 // floors: polished by feet, dusty in the corners
 if (flr) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.50, 0.40, 0.28), 0.4 * smoothstep(0.35, 0.7, fbm(q * 0.33 + 2.0)) * (1.0 - smoothstep(0.1, 0.5, mFw)));`,

@@ -36,6 +36,19 @@ export const romeSources = [
   'For Rome today: World History Encyclopedia (Temple of Saturn, Temple of Castor & Pollux, Triumphal Arch); Structurae, “Basilica of Maxentius”; Turismo Roma (Curia Iulia, San Lorenzo in Miranda, Via dei Fori Imperiali, Vittoriano); VIVE Vittoriano e Palazzo Venezia; C. Siwicki, Art & Object (2022) on Giacomo Boni; Giuseppe Vasi, Parte di Campo Vaccino (Stanford, Imago Urbis); Wanted in Rome on the Velia; The Open University, “Hadrian’s Rome”',
 ]
 
+// What the Babylon experience is built from. The full table, with what each
+// source confirms, is in HISTORICAL_SOURCES.md.
+export const babylonSources = [
+  'Olof Pedersén, Babylon: The Great City (Zaphon, Münster 2021), open access; our main source for positions and measurements',
+  'Robert Koldewey, The Excavations at Babylon (1914), mostly through later works that quote it',
+  'Staatliche Museen zu Berlin, Vorderasiatisches Museum, on the Ishtar Gate and Processional Way',
+  'A. R. George, “The Tower of Babel: Archaeology, History and Cuneiform Texts” (2005), through Pedersén; the Esagila Tablet (Louvre AO 6555)',
+  'Heather Baker on Babylonian houses, Thin End of the Wedge podcast, episode 23',
+  'Herodotus, Histories 1.178–200; Diodorus Siculus 2.10; Strabo 16.1.5; Berossos as quoted by Josephus',
+  'Stephanie Dalley, The Mystery of the Hanging Garden of Babylon (2013), through Pedersén',
+  'For Babylon today: UNESCO, Final Report on Damage Assessment in Babylon (2009), and World Heritage List no. 278; The Art Newspaper, 12 September 2025',
+]
+
 export const softwareCredits = [
   ['React, three.js, Vite', 'MIT'],
   ['GSAP with ScrollTrigger', 'GreenSock Standard “No Charge” licence'],

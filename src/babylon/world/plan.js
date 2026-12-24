@@ -206,6 +206,12 @@ const FLATS = [
 // Mounds, trenches and the river as they roughly are now. The big shapes and
 // places are real; the exact contours are ours.
 export const RIVER_NOW = [[-100, -7500], [180, -4500], [330, -3300], [150, -2300], [-260, -1400], [-440, -700], [-480, 0], [-420, 700], [-620, 1600], [-900, 3000], [-600, 5000], [-400, 8000]]
+// paths and roads of the archaeological site (simplified)
+export const ROADS_NOW = [
+  [[470, -1025], [470, -760], [420, -500], [352, -290], [150, -70], [-70, -62]], [[470, -1025], [760, -1400], [1500, -2500]],
+  [[-118, -536], [40, -470], [200, -440], [400, -470]], [[352, -290], [520, -180], [640, 60], [420, 420], [60, 560]],
+]
+export const roadNowEdge = (x, z) => Math.min(...ROADS_NOW.map((p) => segDist(p, x, z))) - 4
 export const riverNowEdge = (x, z) => segDist(RIVER_NOW, x, z) - 44
 export function todayHeight(x, z) {
   let h = 1.6 + (noise(x * 0.008, z * 0.008) - 0.5) * 1.6 + (noise(x * 0.04, z * 0.04) - 0.5) * 0.5
@@ -218,7 +224,7 @@ export function todayHeight(x, z) {
   h += mound(x, z, -118, -590, 150, 17) // the hill heaped up for the modern palace
   const { x0, x1, z0, z1 } = CITY
   const out = Math.abs(Math.max(x0 - x, x - x1, z0 - z, z - z1))
-  if (x > 300) h += 3.4 * (1 - smoothstep(6, 26, out)) * (0.5 + noise(x * 0.03, z * 0.03))
+  if (x > 300) h += 5.2 * (1 - smoothstep(6, 26, out)) * (0.5 + noise(x * 0.03, z * 0.03))
   h += 3 * (1 - smoothstep(6, 30, segDist(OUTER, x, z))) * (0.45 + noise(x * 0.02, z * 0.02))
   // the palace and the gate stand on cleared ground
   const flat = (a, b, c, d, y, e) => { const q = Math.max(a - x, x - c, b - z, z - d); if (q < e) h = lerp(y, h, smoothstep(0, e, q)) }
