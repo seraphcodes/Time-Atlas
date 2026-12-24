@@ -75,7 +75,7 @@ export const MARKERS = [
     id: 'esagila', at: [-54, 30, 317], range: 2400, near: 260, pick: [86, 18, 79], box: [-54, 11, 317], pair: 'esagilaNow',
     title: 'Esagila, temple of Marduk', when: 'The holiest place in Babylon', status: 'Standing', evidence: 'Inferred',
     text: 'The house of the god himself, about 86 by 79 metres, round a paved court. Marduk’s statue lived in the room on the west side. He was fed and clothed each day like a king, and at the New Year he left in procession. Nebuchadnezzar boasts of covering the walls of the shrine with gold.',
-    note: 'The plan was traced through tunnels under 20 metres of rubble. White plaster, height and towers follow other temples in the city.',
+    note: 'The plan was traced through tunnels under 20 metres of rubble. White plaster, height and towers follow other temples in the city. The altar, basin, tables and the two spades, the sign of Marduk, are our idea of a working court.',
     sources: [P, KOL, 'Inscriptions of Nebuchadnezzar II'],
     view: { indoor: true, stand: [-41, 321], az: 90, pol: 100, sun: MORNING },
   },

@@ -142,7 +142,7 @@ export function flyTo(view, target) {
     // a short fade instead of a flight.
     const from = picking.camera?.position
     clearTimeout(cutTimer)
-    if (from && (wasFree || view.indoor) && Math.hypot(from.x - x, from.z - z) > 12) {
+    if (from && (wasFree || view.indoor || from.y - groundAt(from.x, from.z) < 40) && Math.hypot(from.x - x, from.z - z) > 7) {
       events.dispatchEvent(new CustomEvent('blink'))
       cutTimer = setTimeout(() => arrive(true), 300)
     } else arrive(false)

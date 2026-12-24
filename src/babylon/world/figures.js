@@ -59,7 +59,7 @@ class Fig {
 // limbs: 1 left leg, 2 right leg, 3 left arm, 4 right arm (swinging), 5 robe hem,
 // 6 arm raised to a load (still), 7 working arms, 8 head
 function person(kind, lite) {
-  const f = new Fig(lite), sit = kind === 'seated' || kind === 'weaver', long = !['worker', 'porter', 'guard', 'boat'].includes(kind)
+  const f = new Fig(lite), sit = kind === 'seated' || kind === 'matron', long = !['worker', 'porter', 'guard', 'boat'].includes(kind)
   if (sit) {
     // kneeling on a mat, robe spread round the knees
     f.tube([[0, 0.02, 0.12, 0.34, 0.36], [0, 0.18, 0.10, 0.33, 0.35], [0, 0.30, 0.0, 0.25, 0.22], [0, 0.55, -0.02, 0.165, 0.13], [0, 0.80, 0, 0.20, 0.13], [0, 0.90, 0, 0.09, 0.08]], 0, 0, { seg: 10, fold: 0.03 })
@@ -87,7 +87,7 @@ function person(kind, lite) {
     f.ball(s * 0.080, S(1.625), -0.004, 0.009, 0.026, 0.017, 1, 8, { n: 3, seg: 5, col: [0.9, 0.88, 0.86] })
   }
   const bald = kind === 'priest'
-  if (kind === 'woman' || kind === 'jarwoman') f.tube([[0, S(1.20), -0.05, 0.185, 0.125], [0, S(1.44), -0.03, 0.16, 0.12], [0, S(1.58), -0.022, 0.107, 0.106], [0, S(1.70), -0.016, 0.096, 0.10], [0, S(1.757), -0.01, 0.04, 0.05]], 3, 8, { seg: 10 })
+  if (kind === 'woman' || kind === 'jarwoman' || kind === 'matron') f.tube([[0, S(1.20), -0.05, 0.185, 0.125], [0, S(1.44), -0.03, 0.16, 0.12], [0, S(1.58), -0.022, 0.107, 0.106], [0, S(1.70), -0.016, 0.096, 0.10], [0, S(1.757), -0.01, 0.04, 0.05]], 3, 8, { seg: 10 })
   else if (kind === 'guard') { f.tube([[0, S(1.64), 0, 0.10, 0.112], [0, S(1.72), -0.005, 0.094, 0.104], [0, S(1.82), -0.01, 0.055, 0.06], [0, S(1.92), -0.012, 0.012]], 4, 8, { seg: 9, col: [0.62, 0.47, 0.24] }); f.tube([[0, S(1.46), -0.075, 0.075, 0.035], [0, S(1.64), -0.06, 0.085, 0.045]], 2, 8, { seg: 7 }) }
   else if (!bald) {
     f.tube([[0, S(1.60), -0.045, 0.093, 0.075], [0, S(1.68), -0.018, 0.098, 0.103], [0, S(1.735), -0.01, 0.068, 0.076], [0, S(1.752), -0.008, 0.02]], 2, 8, { seg: 9 })
@@ -133,7 +133,7 @@ function beast(kind, lite) {
   return f.geometry()
 }
 
-export const KINDS = ['man', 'woman', 'worker', 'porter', 'jarwoman', 'guard', 'priest', 'seated', 'staff', 'boat']
+export const KINDS = ['man', 'woman', 'worker', 'porter', 'jarwoman', 'guard', 'priest', 'seated', 'matron', 'staff', 'boat']
 export const BEASTS = ['donkey', 'sheep', 'ox']
 export const makeFigure = (k, lite) => (BEASTS.includes(k) ? beast(k, lite) : person(k, lite))
 

@@ -57,6 +57,7 @@ function projectMarkers(camera, size, t, orbiting) {
   })
 }
 
+const HALL = new THREE.Color('#FFB878')
 const calmSun = (s) => Math.abs(s.want[0] - s.az) < 0.01
 
 export function Director() {
@@ -165,7 +166,12 @@ export function Director() {
     sun.current.color.copy(atmos.uSunColor.value)
     sun.current.intensity = THREE.MathUtils.lerp(pal.early.sunI, pal.day.sunI, d)
     hemi.current.intensity = THREE.MathUtils.lerp(pal.early.amb, pal.day.amb, d)
+    // phones have no lamp in the throne room: the whole room glows instead
+    const inHall = PHONE && pos.x > 126 && pos.x < 179 && pos.z > -563 && pos.z < -538 && pos.y > 11 && pos.y < 27
+    k.hall = THREE.MathUtils.lerp(k.hall ?? 0, inHall ? 1 : 0, 1 - Math.exp(-3 * dt))
     hemi.current.color.copy(atmos.uZenith.value).lerp(WHITE, 0.45)
+    hemi.current.groundColor.set('#A39174')
+    if (k.hall > 0.01) { hemi.current.intensity *= 1 + 1.5 * k.hall; hemi.current.color.lerp(HALL, 0.7 * k.hall); hemi.current.groundColor.lerp(HALL, 0.6 * k.hall) }
     skyEnvironment(gl, scene, sunState)
     updateSound(pos, dt)
 

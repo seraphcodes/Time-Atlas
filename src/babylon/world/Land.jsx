@@ -91,6 +91,14 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
     dirt *= mix(1.0, 0.80 + 0.26 * g1 + 0.16 * g2, close_);
     dirt = mix(dirt, vec3(0.62, 0.50, 0.32), close_ * 0.5 * smoothstep(0.78, 0.86, g3));
     dirt = mix(dirt, dirt * 0.62, f2 * 0.7 * smoothstep(0.80, 0.90, g2 * 0.6 + g1 * 0.45));
+    // pebbles, sherds and droppings, one to a cell
+    vec2 pc = P * 5.2, pi = floor(pc); float pr = hash21(pi + 5.0);
+    vec2 po = fract(pc) - 0.5 - 0.5 * (vec2(hash21(pi + 1.0), hash21(pi + 2.0)) - 0.5);
+    float peb = step(0.5, pr) * (1.0 - smoothstep(0.02 + 0.10 * pr * pr * pr, 0.05 + 0.14 * pr * pr * pr, length(po * vec2(1.0, 0.7 + 0.7 * hash21(pi + 8.0))) + 0.09 * (vnoise(P * 31.0) - 0.5))) * (1.0 - smoothstep(0.10, 0.34, fw * 5.2));
+    vec3 pebC = mix(vec3(0.28, 0.20, 0.13), hash21(pi + 11.0) > 0.7 ? vec3(0.55, 0.27, 0.15) : vec3(0.62, 0.53, 0.40), step(0.3, hash21(pi + 13.0)));
+    // soft footprints and hoof marks
+    float prints = smoothstep(0.55, 0.80, vnoise(P * 3.4 + 40.0)) * (1.0 - smoothstep(0.1, 0.4, fw * 3.4));
+    dirt *= 1.0 - 0.16 * prints; dirt = mix(dirt, pebC, 0.7 * peb);
     // farmland: long plots running down from the canals, each with its own crop.
     // Early summer: barley is stubble, the date gardens and sesame are green.
     vec2 warp = P + 60.0 * (vec2(vnoise(P * 0.0021), vnoise(P * 0.0021 + 7.0)) - 0.5);
@@ -147,7 +155,7 @@ export const landMaterial = (now = false) => patchStandard(new THREE.MeshStandar
     }
     diffuseColor.rgb = col;`,
   fragmentNormal: /* glsl */ `
-    { float h = (n2 * 0.22 + n3 * 0.02 * near) * mid + close_ * (g1 * 0.012 + g2 * 0.004);
+    { float h = (n2 * 0.22 + n3 * 0.02 * near) * mid + close_ * (g1 * 0.012 + g2 * 0.004) + peb * 0.006 - prints * 0.003;
       vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition);
       vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1);
       normal = normalize(abs(det) * normal - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2)); }`,

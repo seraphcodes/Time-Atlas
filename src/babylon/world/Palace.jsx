@@ -149,7 +149,17 @@ export function buildPalace() {
   for (const kx of [-0.48, 0.48]) { b.gold.cbox(mid + kx, ty, tz - 0.4, 0.1, 1.0, 0.1, '#C2923F'); b.gold.cbox(mid + kx, ty, tz + 0.4, 0.1, 0.6, 0.1, '#C2923F'); b.gold.cbox(mid + kx, ty + 0.95, tz, 0.1, 0.08, 0.9, '#C2923F') }
   b.cloth.cbox(mid, ty, tz - 1.0, 0.8, 0.22, 0.5, '#5B2A1E')
   // rug with borders
-  const rug = (x, z, w, d, y) => { b.cloth.cbox(x, y, z, w, 0.02, d, '#6E1F22'); b.cloth.cbox(x, y + 0.01, z, w * 0.88, 0.02, d * 0.965, '#1E3556'); b.cloth.cbox(x, y + 0.02, z, w * 0.72, 0.02, d * 0.92, '#7F2A26'); for (let i = 0; i < 9; i++) b.cloth.cbox(x, y + 0.03, z - d * 0.42 + (i / 8) * d * 0.84, w * 0.34, 0.015, d * 0.045, '#C49A4A') }
+  const rug = (x, z, w, d, y) => { b.cloth.cbox(x, y, z, w, 0.02, d, '#6E1F22'); b.cloth.cbox(x, y + 0.01, z, w * 0.88, 0.02, d * 0.965, '#1E3556'); b.cloth.cbox(x, y + 0.02, z, w * 0.72, 0.02, d * 0.92, '#7F2A26'); 
+    // a row of diamonds and small flowers, the kind of border the palace bricks show
+    const flat = (P, h, c) => b.cloth.quad(P[0].concat().toSpliced(1, 0, h), P[1].toSpliced(1, 0, h), P[2].toSpliced(1, 0, h), P[3].toSpliced(1, 0, h), c)
+    const dia = (cx, cz, rx, rz, h, c) => flat([[cx - rx, cz], [cx, cz + rz], [cx + rx, cz], [cx, cz - rz]], h, c)
+    const n = Math.round(d / 1.55), st = (d * 0.9) / n
+    for (let i = 0; i < n; i++) {
+      const cz = z - d * 0.45 + (i + 0.5) * st
+      dia(x, cz, w * 0.30, st * 0.47, y + 0.036, '#C49A4A'); dia(x, cz, w * 0.24, st * 0.37, y + 0.042, '#1E3556'); dia(x, cz, w * 0.13, st * 0.2, y + 0.048, '#D9CDB2'); dia(x, cz, w * 0.07, st * 0.11, y + 0.054, '#7F2A26')
+    }
+    for (const s1 of [-1, 1]) for (let i = 0; i < n * 3; i++) dia(x + s1 * w * 0.40, z - d * 0.465 + ((i + 0.5) / (n * 3)) * d * 0.93, w * 0.026, st * 0.10, y + 0.036, i % 2 ? '#D9CDB2' : '#C49A4A')
+  }
   rug(mid, (T.z0 + T.z1) / 2 - 1.6, 4, 12.4, yT)
   const fires = []
   for (const kx of [-1, 1]) for (const [fx, fz] of [[6.4, T.z1 - 2.4], [15, T.z1 - 2.4], [22.5, (T.z0 + T.z1) / 2]]) {

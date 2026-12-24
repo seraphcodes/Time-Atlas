@@ -182,6 +182,28 @@ function esagila(b, s) {
   door(b.gold, 'e', C[0], z + 4, y, 3.8, 9, '#C99A45'); door(b.wood, 'e', C[0] + 0.12, z + 4, y, 3, 8, '#22160D')
   s.add(C[0] + 0.02, z + 6.2, C[0] + 0.02, z + 1.8, y + 9.6, [1, 0], 'rosette', 0.9)
   door(b.plaster, 's', C[1], x + 9, y, 2.4, 4.6, '#1E150E', BLACK); door(b.plaster, 'n', C[3], x - 8, y, 2.4, 4.6, '#1E150E', BLACK); door(b.plaster, 'n', C[3], x + 8, y, 2.4, 4.6, '#1E150E', BLACK)
+  // the court at work. Known: a paved court, white plaster, black panels, gold by
+  // the king's own word; the spade was Marduk's sign. Invented: how it all stood.
+  const zc = z + 4, wall = { pitch: 4.6, w: 2.4, d: 0.5, rib: 0.18 }
+  b.plaster.pilasters('e', C[0], C[1] + 0.6, zc - 7.6, y, y + h - 1, WHITE, wall); b.plaster.pilasters('e', C[0], zc + 7.6, C[3] - 0.6, y, y + h - 1, WHITE, wall)
+  for (const [sd, at] of [['s', C[1]], ['n', C[3]]]) b.plaster.pilasters(sd, at, C[0] + 0.6, C[2] - 0.6, y + 5.4, y + h - 1, WHITE, wall)
+  for (const [p, q] of [[C[1], zc - 7.2], [zc + 7.2, C[3]]]) { b.plaster.pilasters('e', C[0], p + 0.6, q - 0.4, y, y + 1.5, BLACK, { ...wall, w: 2.46, d: 0.54 }); b.plaster.box(C[0], p, C[0] + 0.06, q, y, y + 1.5, BLACK, { solid: false, faces: 'e' }) }
+  const ax = x - 3
+  b.baked.box(ax - 1.5, zc - 1.5, ax + 1.5, zc + 1.5, y, y + 0.3, BAKED); b.baked.box(ax - 0.75, zc - 0.75, ax + 0.75, zc + 0.75, y + 0.3, y + 1.15, BAKED); for (const [p, q] of [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]]) b.baked.cbox(ax + p, y + 1.15, zc + q, 0.22, 0.24, 0.22, BAKED)
+  // a great bronze basin, offering tables with bread, jugs and fruit
+  for (let k = 0; k < 6; k++) { const a = (k / 6) * 6.283; b.gold.cyl(ax + 5 + Math.cos(a) * 1.0, y, zc - 8 + Math.sin(a) * 1.0, 0.12, 0.09, 0.8, '#9A6B34', 7) }
+  b.gold.lathe(ax + 5, y + 0.75, zc - 8, [[0.6, 0], [1.25, 0.2], [1.45, 0.7], [1.5, 0.95], [1.38, 0.95]], '#A9743A', 22); b.plaster.cyl(ax + 5, y + 1.58, zc - 8, 1.38, 1.38, 0.02, '#4E6E78', 22)
+  for (const k of [-1, 1]) {
+    const tx = C[0] + 7.5, tz = zc + k * 5.2
+    b.wood.cbox(tx, y + 0.72, tz, 1.1, 0.09, 2.8, '#6A4526', { solid: true }); for (const [p, q] of [[-0.45, -1.25], [0.45, -1.25], [-0.45, 1.25], [0.45, 1.25]]) b.wood.cbox(tx + p, y, tz + q, 0.1, 0.72, 0.1, '#5A3B22')
+    for (let i = 0; i < 8; i++) b.plaster.cyl(tx - 0.25 + (i % 2) * 0.42, y + 0.81, tz - 1.1 + Math.floor(i / 2) * 0.36, 0.16, 0.13, 0.08, '#C08A4A', 9)
+    for (let i = 0; i < 3; i++) b.gold.lathe(tx, y + 0.81, tz + 0.45 + i * 0.36, [[0.07, 0], [0.14, 0.12], [0.11, 0.26], [0.05, 0.33], [0.08, 0.38]], '#C99A45', 9)
+    // Marduk's spade on a pole, either side of his door
+    const px = C[0] + 2.2, pz = zc + k * 5.4
+    b.baked.box(px - 0.6, pz - 0.6, px + 0.6, pz + 0.6, y, y + 0.7, BAKED); b.gold.cyl(px, y + 0.7, pz, 0.09, 0.07, 5.2, '#B98A3E', 8)
+    for (const f of [1, -1]) { const P = [[px + f * 0.05, y + 5.9, pz - 0.55], [px + f * 0.05, y + 5.9, pz + 0.55], [px + f * 0.05, y + 7.5, pz]]; b.gold.tri(...(f > 0 ? [P[1], P[0], P[2]] : P), '#D2A64E') }
+    b.gold.cbox(px, y + 5.8, pz, 0.14, 0.14, 1.3, '#D2A64E')
+  }
   // the annex to the east: two great courts
   const A = [R[2] + 1, z - 46, R[2] + 90, z + 44], m = z + 4.2
   block(b.plaster, A, { y, h: 9, base: y - 5, color: '#DCCDB0', roof: ROOF, floorBatch: b.baked, holes: [[A[0], m - 26, A[0] + 32, m + 30], [A[0] + 46, m - 32, A[2] - 14, m + 28], [A[0] + 32, m - 1.8, A[0] + 46, m + 1.8, 1], [A[2] - 14, m - 1.8, A[2], m + 1.8, 1]] })

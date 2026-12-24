@@ -99,7 +99,17 @@ export function buildStreet() {
   // the street door: a wooden leaf standing open; lintel painted red against evil
   b.wood.box(489.2, z1 - 1.2, 489.3, z1 - 2.6, hy, hy + 2.4, '#5A3B22', { faces: 'nsewt' }); b.plain.cbox(490, hy + 2.5, z1 + 0.03, 1.9, 0.22, 0.1, '#7C2F2A')
   // court: drain, jars, a pomegranate tree in a square of earth, grinding stone
-  b.baked.box(477.4, -224.1, 478.6, -222.9, hy, hy + 0.03, '#6B5238', { solid: false }); for (let k = 0; k < 7; k++) jar(471.6 + (k % 4) * 0.62, hy, -229.3 + Math.floor(k / 4) * 0.7, 0.8 + r() * 0.35, k < 3 ? BIG : JAR)
+  b.baked.box(477.7, -221.8, 478.3, -221.2, hy, hy + 0.02, '#6B5238', { solid: false }); for (let k = 0; k < 4; k++) b.plain.cbox(477.86 + (k % 2) * 0.28, hy + 0.01, -221.64 + Math.floor(k / 2) * 0.28, 0.12, 0.02, 0.12, '#1C130C')
+  // lime wash and a red line on the north wall, a mud bench with water jars
+  for (const [a, c] of [[c0, 476.8], [479.2, c1]]) { b.plaster.box(a, e0 - 0.02, c, e0 + 0.03, hy, hy + 1.5, '#E6DAC2', { solid: false, faces: 's' }); b.plaster.box(a, e0 - 0.02, c, e0 + 0.045, hy + 1.5, hy + 1.6, '#8A3A2C', { solid: false, faces: 's' }) }
+  b.mud.box(479.6, e0, 484.6, e0 + 0.6, hy, hy + 0.45, '#C9B492'); for (let k = 0; k < 7; k++) jar(480 + k * 0.68, hy + 0.45, e0 + 0.3, 0.55 + r() * 0.3, k % 3 === 1 ? BOWL : JAR)
+  // dyed wool drying on a line, a basket of it below
+  for (const px of [479.9, 484.6]) b.wood.cbox(px, hy, -225.2, 0.09, 2.35, 0.09, '#6E5032'); b.plain.cbox(482.25, hy + 2.22, -225.2, 4.7, 0.03, 0.03, '#CDB98C')
+  for (let k = 0; k < 11; k++) { const c = ['#7C2F2A', '#2F4C6E', '#C9A35A', '#E2D6BC', '#8A4B2C', '#4A2E48'][k % 6]; b.cloth.cbox(480.2 + k * 0.41, hy + 1.35 - (k % 3) * 0.12, -225.2, 0.2, 0.88 + (k % 3) * 0.12, 0.09, shade(c, 0.9 + r() * 0.2)) }
+  basket(480.9, hy, -224.3, 0.95, '#8A3A30'); basket(481.8, hy, -224.5, 0.85, '#E2D6BC')
+  // the grinding place in the shade: a slab, a hand stone, barley and flour
+  mat(476, hy, -225.3, 1.9, 1.5); b.plain.cbox(476, hy + 0.03, -225.1, 0.42, 0.2, 0.75, '#77716A'); b.plain.cbox(476, hy + 0.23, -225.2, 0.4, 0.09, 0.15, '#8B857C'); basket(475.2, hy + 0.03, -225.0, 0.7, '#D9B873'); b.plain.lathe(476.75, hy + 0.03, -224.9, BOWL, '#A8744C', 9, 1.2); heap(476.75, hy + 0.12, -224.9, 0.2, 0.14, '#EADFC8')
+  for (let k = 0; k < 7; k++) jar(471.6 + (k % 4) * 0.62, hy, -229.3 + Math.floor(k / 4) * 0.7, 0.8 + r() * 0.35, k < 3 ? BIG : JAR)
   for (let k = 0; k < 3; k++) jar(484.3, hy, -219 - k * 0.7, 0.9, JAR)
   b.plain.cbox(482, hy, -219.2, 0.45, 0.22, 0.8, '#77716A'); b.plain.cbox(482, hy + 0.22, -219.3, 0.4, 0.09, 0.16, '#8B857C'); heap(482.9, hy, -219.1, 0.3, 0.2, '#D9B873'); mat(480.6, hy, -219.0, 1.5, 1.1)
   // kitchen in the south-west: hearth, bowls, water jar; stores of jars
@@ -125,6 +135,11 @@ export function buildStreet() {
   for (let k = 0; k < 70; k++) jar(616 + r() * 14, py, -152 + r() * 12, 0.6 + r() * 0.8, pick([JAR, JAR, BIG, BOWL]))
   for (const [x, z] of [[634, -141], [641, -139]]) { b.wood.cyl(x, py, z, 0.12, 0.1, 0.42, '#5A3B22', 7); b.wood.cyl(x, py + 0.42, z, 0.42, 0.42, 0.07, '#7A5C3A', 14); b.plain.lathe(x, py + 0.49, z, [[0.1, 0], [0.2, 0.14], [0.17, 0.3], [0.1, 0.36]], '#8E7A60', 10); heap(x + 1.3, py, z - 0.5, 0.45, 0.4, '#83705A'); b.plain.lathe(x - 0.8, py, z + 0.4, BOWL, '#A8744C', 8, 1.3) }
   b.plain.box(660, -178, 672, -168, py - 0.5, py + 0.05, '#77634C', N); heap(666, py - 0.1, -173, 3.4, 1.7, '#8A7459'); addSolid(664, -175, 668, -171, py, py + 1.2); for (let k = 0; k < 26; k++) heap(596 + r() * 5, py, -138 + r() * 7, 0.6 + r(), 0.25 + r() * 0.3, pick(CLAY))
+  // a potter working in the open, planks of fresh pots, a stack of fired ones
+  b.wood.cyl(620.4, py, -154.6, 0.12, 0.1, 0.42, '#5A3B22', 7); b.wood.cyl(620.4, py + 0.42, -154.6, 0.42, 0.42, 0.07, '#7A5C3A', 14); b.plain.lathe(620.4, py + 0.49, -154.6, [[0.1, 0], [0.21, 0.14], [0.18, 0.32], [0.11, 0.4]], '#8E7A60', 12); heap(621.6, py, -155.4, 0.5, 0.42, '#83705A'); b.plain.lathe(619.6, py, -153.9, BOWL, '#A8744C', 8, 1.3); mat(620.2, py, -155.6, 1.5, 1.3)
+  for (let q = 0; q < 4; q++) { const qz = -157.6 - q * 1.15; b.wood.box(614.6, qz, 621.4, qz + 0.5, py + 0.12, py + 0.18, '#7A5C3A', N); for (let k = 0; k < 10; k++) b.plain.lathe(615 + k * 0.67, py + 0.18, qz + 0.25, [JAR, BOWL, JAR, BIG][q], shade(q < 2 ? '#8E7A60' : '#B07A52', 0.9 + r() * 0.2), 8, q === 3 ? 0.4 : 0.6) }
+  for (let k = 0; k < 34; k++) { const lv = k < 16 ? 0 : k < 28 ? 1 : 2; b.plain.cbox(611.6 + (k % 4) * 0.4 + lv * 0.1, py + lv * 0.13 + Math.floor((k % 16) / 8) * 0, -152 + Math.floor((k % 16) / 4) * 0.4, 0.36, 0.12, 0.36, shade('#A86F4A', 0.85 + r() * 0.3)) }
+  addSolid(614.6, -161.2, 621.4, -157.4, py, py + 0.95)
   // moulded bricks drying in rows, stacks of fuel
   for (let i = 0; i < (LITE ? 60 : 190); i++) b.plain.cbox(640 + (i % 19) * 0.75, py, -168 + Math.floor(i / 19) * 1.0, 0.34, 0.12, 0.34, shade('#A08664', 0.9 + r() * 0.2)); for (let k = 0; k < 30; k++) b.plain.cyl(599 + r() * 2.5, py, -157 + r() * 6, 0.14, 0.2, 1.7 + r() * 0.5, '#9C8450', 5)
   // walls of the yard and the sheds along them
@@ -135,8 +150,14 @@ export function buildStreet() {
   const Q = QUAY, qy = 2.5
   b.baked.box(-176, Q.z0 - 10, -118, Q.z1 - 4, 0.5, qy, '#B0906C', { faces: 'newts' })
   b.baked.stairs(-176, 262, -166, 276, WATER_Y - 0.5, qy, 'x', 1, '#A98A66', { base: -8, n: 16 }); b.baked.stairs(-178, 340, -168, 356, WATER_Y - 0.5, qy, 'x', 1, '#A98A66', { base: -8, n: 16 })
-  const pile = (x, z) => { const k = Math.floor(r() * 5); if (k === 0) for (let i = 0; i < 14; i++) jar(x + (i % 5) * 0.75, qy, z + Math.floor(i / 5) * 0.75, 1, BIG); else if (k === 1) for (let i = 0; i < 9; i++) basket(x + (i % 3) * 0.9, qy + (i > 5 ? 0.3 : 0), z + (Math.floor(i / 3) % 2) * 0.9, 1.1, pick(['#5B2F16', '#D9B873', '#CDA65C'])); else if (k === 2) for (let i = 0; i < 10; i++) b.wood.box(x, z + (i % 4) * 0.5, x + 6, z + (i % 4) * 0.5 + 0.42, qy + Math.floor(i / 4) * 0.42, qy + Math.floor(i / 4) * 0.42 + 0.4, shade('#7F5B38', 0.85 + r() * 0.3), N); else if (k === 3) for (let i = 0; i < 12; i++) b.cloth.cbox(x + (i % 4) * 0.85, qy + Math.floor(i / 8) * 0.45, z + (Math.floor(i / 4) % 2) * 0.7, 0.78, 0.46, 0.6, shade('#C5B28C', 0.85 + r() * 0.25)); else for (let i = 0; i < 16; i++) b.plain.cbox(x + (i % 4) * 0.9, qy + Math.floor(i / 8) * 0.35, z + (Math.floor(i / 4) % 2) * 1.9, 0.8, 0.34, 1.8, shade('#A9925A', 0.85 + r() * 0.3)); addSolid(x - 0.4, z - 0.4, x + 3.2, z + 1.6, qy, qy + 1) }
+  const pile = (x, z) => { if (z > 246 && z < 264) return; const k = Math.floor(r() * 5); if (k === 0) for (let i = 0; i < 14; i++) jar(x + (i % 5) * 0.75, qy, z + Math.floor(i / 5) * 0.75, 1, BIG); else if (k === 1) for (let i = 0; i < 9; i++) basket(x + (i % 3) * 0.9, qy + (i > 5 ? 0.3 : 0), z + (Math.floor(i / 3) % 2) * 0.9, 1.1, pick(['#5B2F16', '#D9B873', '#CDA65C'])); else if (k === 2) for (let i = 0; i < 10; i++) b.wood.box(x, z + (i % 4) * 0.5, x + 6, z + (i % 4) * 0.5 + 0.42, qy + Math.floor(i / 4) * 0.42, qy + Math.floor(i / 4) * 0.42 + 0.4, shade('#7F5B38', 0.85 + r() * 0.3), N); else if (k === 3) for (let i = 0; i < 12; i++) b.cloth.cbox(x + (i % 4) * 0.85, qy + Math.floor(i / 8) * 0.45, z + (Math.floor(i / 4) % 2) * 0.7, 0.78, 0.46, 0.6, shade('#C5B28C', 0.85 + r() * 0.25)); else for (let i = 0; i < 16; i++) b.plain.cbox(x + (i % 4) * 0.9, qy + Math.floor(i / 8) * 0.35, z + (Math.floor(i / 4) % 2) * 1.9, 0.8, 0.34, 1.8, shade('#A9925A', 0.85 + r() * 0.3)); addSolid(x - 0.4, z - 0.4, x + 3.2, z + 1.6, qy, qy + 1) }
   for (let i = 0; i < 17; i++) { pile(-160 + r() * 8, 236 + i * 10.4); pile(-146 + r() * 12, 240 + i * 10.4) }
+  // cargo just landed: jars, date baskets, a coil of rope, the scribe's mat
+  for (let i = 0; i < 12; i++) jar(-146.4 + (i % 4) * 0.72, qy, 253 + Math.floor(i / 4) * 0.74, 0.95, BIG); addSolid(-146.8, 252.6, -143.8, 255, qy, qy + 1.3)
+  for (let i = 0; i < 8; i++) basket(-156 + (i % 4) * 0.82, qy + (i > 5 ? 0.32 : 0), 254 + (Math.floor(i / 4) % 2) * 0.85, 1.05, i % 3 ? '#6A3819' : '#D9B873'); addSolid(-156.4, 253.6, -153, 255.4, qy, qy + 0.9)
+  mat(-149.4, qy, 253.8, 1.8, 1.3); b.wood.cbox(-149.9, qy + 0.03, 253.3, 0.5, 0.16, 0.3, '#6A4526'); for (let k = 0; k < 4; k++) b.plain.cbox(-150 + k * 0.17, qy + 0.19, 253.3, 0.12, 0.05, 0.17, '#A98262')
+  for (let k = 0; k < 3; k++) b.plain.lathe(-155.2, qy + k * 0.08, 251.6, [[0.36, 0], [0.42, 0.04], [0.36, 0.08]], '#B79F62', 12)
+  for (let i = 0; i < 9; i++) { const lv = i < 5 ? 0 : i < 8 ? 1 : 2; b.wood.box(-157.5, 258 + (i % 5) * 0.5 + lv * 0.25, -150.8, 258.42 + (i % 5) * 0.5 + lv * 0.25, qy + lv * 0.42, qy + lv * 0.42 + 0.4, shade('#7F5B38', 0.85 + r() * 0.3), N) } addSolid(-157.5, 258, -150.8, 260.5, qy, qy + 1.3)
   for (let i = 0; i < 9; i++) awning(-128 - r() * 4, qy, 240 + i * 19, 5, 3.2, 2.5, pick(['#CBB079', '#BFA36C', '#D2BC8C']))
   for (let z = 236; z < 414; z += 11) b.wood.cyl(-174.6, qy - 0.4, z, 0.16, 0.14, 1.2, '#5A3B22', 7)
   // stores behind the quay
@@ -152,6 +173,8 @@ export function buildStreet() {
     const n = LITE ? 90 : 430
     for (let k = 0; k < n; k++) { const x = px + 1 + g() * 17, z = pz + 1 + g() * 65; plants.push([x, fy(x, z) - 0.03, z, 0.85 + g() * 0.5, (kind === 2 ? 0.7 : 1) * (0.8 + g() * 0.4), 0.85 + g() * 0.5, g() * 3, kind === 1 ? [0.95, 0.93, 0.85] : kind === 2 ? [0.60, 0.74, 0.52] : [0.92, 0.85, 0.72], 0]) }
   }
+  // full, ripe barley right beside the visitor
+  for (let k = 0; k < (LITE ? 300 : 700); k++) { const x = -497 + g() * 21, z = -1544.5 + g() * 22; if (Math.abs(((x - F.x0 - 5) % 21 + 21) % 21) < 1 || (x < -494.5 && z < -1542)) continue; plants.push([x, fy(x, z) - 0.03, z, 0.95 + g() * 0.45, 0.85 + g() * 0.4, 0.95 + g() * 0.4, g() * 3, [0.95, 0.89, 0.76], 0]) }
   // shadufs: a pole on a post with a bucket and a mud counterweight
   for (const [x, z] of [[-470, -1564], [-440, -1560], [-505, -1572]]) { const gy = fy(x, z); b.mud.cyl(x, gy - 0.3, z, 0.35, 0.28, 2.2, '#A08664', 7); const A = [x, gy + 1.95, z]; for (let k = 0; k < 14; k++) { const t = k / 13 - 0.32; b.wood.cbox(A[0], A[1] + t * 2.4, A[2] - t * 5.2, 0.1, 0.12, 0.45, '#7A5C3A') } b.mud.cbox(x, A[1] - 0.95, A[2] + 1.75, 0.6, 0.5, 0.6, '#8A7459'); b.plain.cbox(x, A[1] + 0.1, A[2] - 3.5, 0.03, 1.5, 0.03, '#CDB98C'); b.plain.lathe(x, A[1] - 0.3, A[2] - 3.5, BOWL, '#7F5B38', 7, 1.5) }
   // reed hut and stacks of barley

@@ -39,7 +39,7 @@ const smokeMat = () => new THREE.ShaderMaterial({
 })
 function fireGeometry() {
   const P = [], S = []
-  const at = [...FIRES.map((f) => [...f, 0.5]), ...KILNS.map(([x, y, z]) => [x + 2.3, y + 0.3, z, 0.55]), [150, 4.35, -6, 0.6], [0, 4.35, 112, 0.5], [-60, 4.35, -120, 0.45], [OVENS[0][0], OVENS[0][1] + 0.95, OVENS[0][2], 0.25], [OVENS[1][0], OVENS[1][1] + 0.95, OVENS[1][2], 0.25]]
+  const at = [...FIRES.map((f) => [...f, 0.5]), ...KILNS.map(([x, y, z]) => [x + 2.3, y + 0.3, z, 0.55]), [-57, 4.25, 321, 0.42], [150, 4.35, -6, 0.6], [0, 4.35, 112, 0.5], [-60, 4.35, -120, 0.45], [OVENS[0][0], OVENS[0][1] + 0.95, OVENS[0][2], 0.25], [OVENS[1][0], OVENS[1][1] + 0.95, OVENS[1][2], 0.25]]
   at.forEach(([x, y, z, s], k) => { for (let i = 0; i < 9; i++) { P.push(x, y, z); S.push(i / 9 + k * 0.137, s) } })
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aS', new THREE.Float32BufferAttribute(S, 2)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6)

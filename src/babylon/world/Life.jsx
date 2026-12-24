@@ -83,7 +83,7 @@ function cast() {
 
   // sellers behind their goods, buyers in front
   for (const [x, z, f] of street().stalls) {
-    stand(r() < 0.5 ? 'seated' : 'woman', x + (r() - 0.5) * 1.6, z - f * 0.95, f > 0 ? 0 : Math.PI, { size: 0.98 })
+    stand(pick(['seated', 'woman', 'matron']), x + (r() - 0.5) * 1.6, z - f * 0.95, f > 0 ? 0 : Math.PI, { size: 0.98 })
     if (r() < 0.45) stand('seated', x + 1.1, z - f * 0.8, f > 0 ? 0.3 : Math.PI - 0.3)
     const n = Math.floor(r() * (LITE ? 2 : 3.6))
     for (let i = 0; i < n; i++) stand(pick(['man', 'woman', 'staff', 'woman', 'worker', 'child']), x - 1.3 + i * 0.95 + r() * 0.3, z + f * (1.95 + r() * 0.7), (f > 0 ? Math.PI : 0) + (r() - 0.5) * 0.9)
@@ -99,16 +99,22 @@ function cast() {
   for (let i = 0; i < 4; i++) stand(pick(['porter', 'man', 'jarwoman']), mid - 1.4 + (i % 2) * 2.6, T.z0 + 2 + Math.floor(i / 2) * 2, 0)
   // priests at the altars
   for (const [x, z] of [[150, -6], [0, 112], [-60, -120]]) for (let i = 0; i < 5; i++) { const a = i * 1.257 + 0.4, q = 4.9; stand('priest', x + Math.cos(a) * q, z + Math.sin(a) * q, Math.atan2(-Math.cos(a), -Math.sin(a))) }
+  // Esagila: the daily meal of the god
+  for (const [k, x, z, a] of [['priest', -58.6, 319.6, 0.8], ['priest', -58.4, 322.6, 2.3], ['priest', -61.2, 317.2, 3.6], ['priest', -61.4, 325.6, 0.6], ['porter', -48.5, 324.6, -1.57], ['porter', -46.6, 326.2, -1.57], ['jarwoman', -50.4, 315.6, 3.4], ['priest', -53.6, 312.4, -0.9], ['priest', -65.4, 319, 1.57], ['priest', -65.4, 323, 1.57], ['staff', -52, 330, 2.8], ['man', -51, 331, -2.4], ['priest', -47, 309, 0.6]]) stand(k, x, z, a)
   // the house: grinding barley, weaving, resting, children
-  stand('seated', 482, -218.1, Math.PI); stand('seated', 493.2, -224, 1.57); stand('woman', 470.4, -210.8, -2.3); stand('seated', 476.6, -236.6, 0.7); stand('seated', 479.8, -236.4, -0.6); stand('jarwoman', 473.4, -227.4, 2.4)
+  stand('matron', 476, -225.9, 0); stand('woman', 482.6, -224.5, Math.PI); stand('man', 480.4, -228.4, 0.5); stand('matron', 493.2, -224, 1.57); stand('woman', 470.4, -210.8, -2.3); stand('seated', 476.6, -236.6, 0.7); stand('matron', 479.8, -236.4, -0.6); stand('jarwoman', 473.4, -227.4, 2.4)
   walk(new Path([[474, -228], [482, -228], [483, -221], [475, -220], [474, -228]], 0.4, { solo: true, oneway: 1 }), ['child'], LITE ? 4 : 3)
   // potters at the wheel and the kilns, moulders of bricks
+  stand('seated', 620.4, -155.4, 0); stand('worker', 617.2, -156.6, Math.PI); stand('porter', 623.4, -158.4, 2.4); stand('worker', 611.2, -153, 1.2)
+  // the scribe on the quay and the merchant who disagrees with him
+  stand('seated', -149.2, 254.4, Math.PI); stand('man', -147.9, 252.6, -0.6); stand('staff', -150.6, 252.4, 0.5); stand('donkey', -152.6, 256.8, 1.5); stand('worker', -145.2, 256.2, Math.PI); stand('porter', -152.6, 251.9, 0.3)
   stand('seated', 634, -141.8, 0); stand('seated', 641, -139.8, 0)
   for (const [kx, , kz] of KILNS) stand('worker', kx + 3.3, kz + 0.2, -1.57)
   for (let i = 0; i < 6; i++) stand(i % 2 ? 'seated' : 'worker', 641 + i * 2.1, -169.4 + (i % 3) * 0.5, r() * 6)
   // the farm: reapers in the barley, water lifters, oxen, a herd
   const F = FARM
   for (let i = 0; i < 26; i++) { const x = F.x0 + 12 + r() * 190, z = F.z0 + 12 + r() * 200; stand(pick(['worker', 'worker', 'seated', 'woman', 'porter']), x, z, r() * 6.28) }
+  for (const [x, z, a] of [[-488.5, -1538, 2.4], [-486, -1534.5, 2.6], [-492, -1532.5, 2.2]]) stand('worker', x, z, a)
   for (const [x, z] of [[-470, -1567.8], [-440, -1563.6], [-505, -1575.6]]) stand('worker', x + 0.6, z, 0.2)
   for (const [x, z] of [[-452, -1476], [-450.4, -1476]]) stand('ox', x, z, 1.4); stand('worker', -455, -1476, 1.4)
   for (let i = 0; i < 22; i++) stand('sheep', -380 + r() * 26, -1350 + r() * 22, r() * 6.28)
@@ -195,10 +201,20 @@ export function Life() {
         a.yaw += q * Math.min(1, dt * 5)
       }
       const dx = a.x - cp.x, dz = a.z - cp.z, dd = dx * dx + dz * dz
-      if (dd > far * far || (dd > 900 && dx * dir.x + dz * dir.z < 0)) { if (dd > far * far) a.y = null; continue }
+      if (dd > far * far || (dd > 900 && dx * dir.x + dz * dir.z < 0)) { if (dd > far * far) { a.y = null; a.set = false } continue }
       if (a.y === null) a.y = a.path?.way ? wayY(a.z) + 0.3 : a.z > 39 && a.z < 46 && Math.abs(a.x) < 46 ? TERRACE : a.z > 45 && a.z < 98 && Math.abs(a.x) < 4 ? lerp(TERRACE, ZY, (a.z - 45) / 53) : Math.max(heightAt(a.x, a.z), a.z < -500 && a.z > -720 && a.x < 322 ? 12.4 : 0) + 0.8
       if (a.path || !a.set) { a.y = a.path?.way ? wayY(a.z) + 0.04 : floorAt(a.x, a.z, a.y); a.set = true }
-      push(a, a.x, a.y + 0.02, a.z, a.yaw)
+      // nobody stands in the visitor's face: people right in front step aside
+      let px = a.x, pz = a.z
+      if (dd < 24 && Math.abs(a.y - cp.y) < 3) {
+        const fl = Math.hypot(dir.x, dir.z) || 1, fx = dir.x / fl, fz = dir.z / fl
+        const ahead = dx * fx + dz * fz, side = dx * -fz + dz * fx
+        if (ahead > -0.6) {
+          const need = 1.7 * (1 - THREE.MathUtils.smoothstep(ahead, 2.2, 4.8)), lack = need - Math.abs(side)
+          if (lack > 0) { const q = side < 0 ? -lack : lack; px += -fz * q; pz += fx * q }
+        }
+      }
+      push(a, px, a.y + 0.02, pz, a.yaw)
     }
     for (const k in d.bm) d.bm[k].count = 0
     for (const b of d.boats) {
