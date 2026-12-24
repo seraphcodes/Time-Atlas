@@ -11,6 +11,9 @@ import { waterMaterial } from './world/water'
 import { Acropolis } from './world/Acropolis'
 import { Agora } from './world/Agora'
 import { City } from './world/City'
+import { Quarter } from './world/Quarter'
+import { Pnyx } from './world/Pnyx'
+import { Theatre } from './world/Theatre'
 import { Parthenon } from './world/Parthenon'
 import { Picks } from './world/Picks'
 import { useNow } from './world/era'
@@ -90,6 +93,9 @@ export default function AthensScene({ onReady }) {
         <Acropolis />
         <Agora />
         <City />
+        <Quarter />
+        <Pnyx />
+        <Theatre />
       </group>
       <Picks />
       <DestRing />

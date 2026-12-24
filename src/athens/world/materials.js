@@ -181,4 +181,5 @@ export const swayCloth = (() => {
   }
   return m
 })()
-Object.assign(MATS, { sway: swayCloth, water: basin })
+const glow = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
+Object.assign(MATS, { sway: swayCloth, water: basin, glow })
