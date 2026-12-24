@@ -24,9 +24,6 @@ ${vertexMain}
   #ifdef USE_INSTANCING
     wp_ = instanceMatrix * wp_;
   #endif
-  #ifdef USE_BATCHING
-    wp_ = batchingMatrix * wp_;
-  #endif
   vWPos = (modelMatrix * wp_).xyz;
 }`,
       )

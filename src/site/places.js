@@ -10,12 +10,10 @@
 // Full licence details live in src/site/credits.js.
 import gizaThumb from './img/giza-thumb.webp'
 import gizaFinished from './img/giza-finished-s.webp'
-import romeThumb from './img/rome-open-thumb.webp'
-import romeOpen from './img/rome-open-s.webp'
-import babylonThumb from './img/babylon-thumb.webp'
-import babylonGate from './img/babylon-gate-s.webp'
-import athensThumb from './img/athens-open-thumb.webp'
-import athensOpen from './img/athens-open-s.webp'
+import romeThumb from './img/rome-thumb.webp'
+import romeToday from './img/rome-today.webp'
+import athensThumb from './img/athens-thumb.webp'
+import athensToday from './img/athens-today.webp'
 import angkorThumb from './img/angkor-thumb.webp'
 import angkorToday from './img/angkor-today.webp'
 
@@ -41,58 +39,28 @@ export const places = [
     page: 'destinations/giza/',
   },
   {
-    id: 'babylon',
-    name: 'Babylon',
-    year: '575 BC',
-    at: -575,
-    status: 'open',
-    thumb: babylonThumb,
-    image: babylonGate,
-    imageAlt: 'The Ishtar Gate in 3D: blue glazed brick with rows of bulls and dragons, and lions along the street walls.',
-    blurb: 'Walk up the Processional Way past the lions, through the Ishtar Gate and into the city of Nebuchadnezzar II: the ziggurat, the throne room, a market, a house and the quays of the Euphrates. Then see what is left.',
-    facts: [
-      ['Ziggurat, base', '91.5 × 91.5 m'],
-      ['Ziggurat, height', 'about 90 m, disputed'],
-      ['Lions on the street walls', 'about 120'],
-    ],
-    experience: 'experience/babylon-575-bc/',
-    page: 'destinations/babylon/',
-  },
-  {
     id: 'athens',
     name: 'Athens',
-    year: '430 BC',
-    at: -430,
-    status: 'open',
+    year: '432 BC',
+    at: -432,
+    status: 'idea',
     thumb: athensThumb,
-    image: athensOpen,
-    imageAlt: 'The Acropolis from the west in 3D: people on the ramp, the marble gate, and the Parthenon behind the wall.',
-    blurb: 'Climb to the Parthenon while it is two years old and still painted, stand before the gold and ivory Athena, listen to Socrates in the Agora, and watch the people vote on the Pnyx. Then see what is left.',
-    facts: [
-      ['Parthenon', '69.5 × 30.9 m'],
-      ['Athena inside it', 'about 11.5 m'],
-      ['Quorum for great decisions', '6,000 citizens'],
-    ],
-    experience: 'experience/athens-430-bc/',
-    page: 'destinations/athens/',
+    image: athensToday,
+    imageAlt: 'The Parthenon on the Acropolis of Athens at dusk, seen today with scaffolding between its columns.',
+    credit: 'The Parthenon today. Photo: George E. Koronaios, CC BY-SA 2.0 (cropped)',
+    blurb: 'Not built yet. Athens in 432 BC is one of the places we are thinking about.',
   },
   {
     id: 'rome',
     name: 'Rome',
-    year: 'AD 100',
+    year: 'c. 100 AD',
     at: 100,
-    status: 'open',
+    status: 'planned',
     thumb: romeThumb,
-    image: romeOpen,
-    imageAlt: 'The Colosseum in 3D, with a crowd around it and the red roofs of Rome behind, seen from above.',
-    blurb: 'Fly over a city of perhaps a million people, stand in the Roman Forum and beside the Colosseum, walk a crowded street in the Subura, stroll through the emperor’s palace and stand on the track of the Circus Maximus while Trajan rebuilds it.',
-    facts: [
-      ['Colosseum, size', '189 × 156 m'],
-      ['Seats, estimated', 'about 50,000'],
-      ['People in Rome, estimated', '0.5 to 1 million'],
-    ],
-    experience: 'experience/rome-100-ad/',
-    page: 'destinations/rome/',
+    image: romeToday,
+    imageAlt: 'The Colosseum in Rome in evening light, seen today.',
+    credit: 'The Colosseum today. Photo: Paris Orlando, CC BY-SA 4.0 (cropped)',
+    blurb: 'Not built yet. Rome around 100 AD is the next place we plan to build.',
   },
   {
     id: 'angkor',
